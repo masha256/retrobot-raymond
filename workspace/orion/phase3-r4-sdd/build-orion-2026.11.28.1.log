@@ -1,0 +1,50 @@
+
+added 89 packages, and audited 90 packages in 5s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+5 vulnerabilities (2 moderate, 3 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   better-sqlite3@13.0.3 (install: node-gyp rebuild)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> orion@1.0.0 build
+> tsc -p tsconfig.build.json && node scripts/build/copy-migrations.mjs
+
+copied 8 migration(s) to dist/db/pg/migrations
+
+ RUN  v5.0.1 /home/hermes/.hermes/profiles/raymond/cache/scratch/orion-build-orion-2026.11.28.1
+
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+
+ Test Files  160 passed | 1 skipped (161)
+      Tests  2177 passed | 1 skipped (2178)
+   Start at  18:38:48
+   Duration  126.95s (tests 73%, import 25%, transform 2%)
+
+    Isolate  161 workers spawned · ~99ms startup each (spawn + environment, per file)
+             at least ~7.86s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> orion@1.0.0 typecheck
+> tsc --noEmit
+
+tarball: /home/hermes/orion-releases/orion-2026.11.28.1.tgz
+sha256:  2160dbde4ea539a409549d533d089a0e2bda4fa25e1ec14b67068a1efb36760a
+RELEASE: {"tag":"orion-2026.11.28.1","commit":"dab08440b4cac0f34ee3545a92d84dfa949ccff7","schema":8,"built_at":"2026-11-28T18:38:24Z","node":"v26.7.0"}
+exit 0
