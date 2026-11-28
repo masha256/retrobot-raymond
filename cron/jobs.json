@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2000
+        "completed": 2001
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-11-28T15:15:00-08:00",
-      "last_run_at": "2026-11-28T13:15:51.478429-08:00",
+      "next_run_at": "2026-11-28T16:15:00-08:00",
+      "last_run_at": "2026-11-28T14:15:53.497913-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-28T14:15:40.174322-08:00",
-        "by": "uranus:3755508:c65aebddcb6347cb89f7bd52f889ed31"
+        "at": "2026-11-28T15:16:38.389487-08:00",
+        "by": "uranus:4095823:14a6ce0a17084d7c8d0e50f1c89ff8a4"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-28T14:15:00-08:00",
-        "dispatched_at": "2026-11-28T14:15:38.892188-08:00",
-        "lateness_seconds": 38.9,
+        "scheduled_at": "2026-11-28T15:15:00-08:00",
+        "dispatched_at": "2026-11-28T15:16:35.825714-08:00",
+        "lateness_seconds": 95.8,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "dcef04dafe724bfe9342010dfe083b8e"
+        "1c33981c154e43f98b9a90121d2c36a9"
       ],
       "last_failure": {
         "at": "2026-11-24T21:15:51.215407-08:00",
@@ -306,7 +306,59 @@
         "eb05ab11b5ec49228b96a5962af55b58"
       ],
       "catch_up": false
+    },
+    {
+      "id": "720464e4baad",
+      "name": "orion-r4-prod-report",
+      "prompt": "Report the R4 prod block verdict (script output delivered verbatim).",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "orion-r4-prod-report.sh",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2026-11-29T01:30:00-08:00",
+        "display": "once at 2026-11-29 01:30"
+      },
+      "schedule_display": "once at 2026-11-29 01:30",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-28T14:50:50.359763-08:00",
+      "next_run_at": "2026-11-29T01:30:00-08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "linear",
+        "chat_id": "d202a71b-86cb-49b3-b3db-5e645f1b5481:1",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "America/Los_Angeles",
+      "wrap_response": false
     }
   ],
-  "updated_at": "2026-11-28T14:15:40.174915-08:00"
+  "updated_at": "2026-11-28T15:16:38.390125-08:00"
 }
