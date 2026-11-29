@@ -12,6 +12,10 @@ Raymond writes host setup as scripts in `scripts/provision/` (`dev-postgres.sh`,
 - Put data on the big partition with the tool's own option, never a symlink. For Postgres, `--pg-datadir`: `pg_dropcluster --stop` plus `pg_createcluster -d <dir>`, only when the package-default cluster is fresh. Symlinks under `/var/lib/postgresql` break on upgrades and with AppArmor. Ask for `lsblk` and `df -h` before choosing paths: a small `/` means everything that grows (data dir, dumps, refresh drops) goes under the large mount.
 - A local backup repo on the same physical disk as the data gives no disk-failure protection. Say so, and keep off-box (Spaces) as the real copy.
 - A script that hands a secret (GH_PAT) only to certain children, such as `GH_PAT=$v git fetch`, must `unset` the variable at the top first. Otherwise an export in the operator's shell reaches ssh and every other child, and the "only git gets it" tests pass only because the harness scrubs the environment with `env -u`. Test under a polluted environment instead.
+- A root script or root unit must never open, stat, chown or chmod anything inside a directory owned by an unprivileged user, such as a service user's install dir. That user can swap a file for a symlink between the check and the act, and `chown`/`chmod --reference` and SQLite's open both follow it, so the target ends up owned by that user or root ends up writing through the link. That is a root escalation. A read-only SQLite open is not safe either: it creates `-wal`/`-shm` with O_CREAT and follows symlinks.
+  - Instead, run one constant script as the owner (`runuser -u <user> -- /bin/bash -c "$SNAP" snap <dir>`, with the path passed positionally and the script in a quoted heredoc) and have it stream its result to stdout. Root writes that stream only into its own `mktemp -d`.
+  - Root then checks the members with `python3 -I` `tarfile` (regular files and an allowlist of names only, no links, no `..`). It extracts only with `tar -xOf` to stdout, and runs any integrity check on its own copy.
+  - A "fix the sidecar ownership" guard is the wrong repair, because the guard itself is the race.
 - Under `set -euo pipefail`, an optional match such as `x=$(cmd | grep -E pat | tail -n1)` aborts the script with no message when nothing matches. `grep` exits 1 and pipefail passes that up. Write `{ grep -E pat || true; }` inside the substitution whenever a fallback is meant to run, and add a harness case that drives that path.
 
 ## Testing without root
@@ -76,6 +80,10 @@ Raymond writes host setup as scripts in `scripts/provision/` (`dev-postgres.sh`,
   - It reuses Orion's shared pieces read-only: the pinned Node at `/opt/node-v26`, refused if it isn't the pinned version, and the age recipient and Spaces credentials when that project's backups are enabled.
   - It leaves alone the host settings that `orion-host.sh` owns (ufw, sshd, Postgres), so the two scripts never fight over a setting.
   - healthchecks checks for a job scheduled in local time are set to that timezone, so DST needs no edit.
+  - If its forced command honours test hooks gated on an environment variable, its SELF-CHECK proves ssh can't deliver that variable:
+    - `sshd -T` reports `permituserenvironment no`;
+    - no `acceptenv` value matches the hook prefix or a wildcard;
+    - the deploy key's line carries no `environment=` option.
 - Third-party trust anchors that a script or implementer embeds (GitHub's SSH host keys for the publisher's `known_hosts`) come from the authoritative endpoint (`curl -s https://api.github.com/meta`, `ssh_keys`), fetched by you and pasted into the dispatch verbatim. Never write them from memory, and never let a subagent guess them. With the keys pinned, the publisher uses `StrictHostKeyChecking=yes`, not `accept-new`.
 - Snapshot repos (one per env): private, created EMPTY (no README, licence or .gitignore, because the publisher makes the first commit and alerts on any commit it didn't write), default branch `main`, no branch protection. Each gets its env's server publish key as a deploy key with write access.
 - A personal-account GitHub repo has no read-only collaborator role: inviting `retrobitbot` always grants write. Accept invitations with `PATCH /user/repository_invitations/<id>` using GH_PAT. If Mike wants read-only, offer a read-only deploy key from uranus instead of the collaborator.

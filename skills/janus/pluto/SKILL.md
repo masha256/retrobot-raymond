@@ -48,7 +48,8 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    local main is often behind merged ticket work, and checking files in a stale tree misleads you
    (e.g. `.hermes-linear.yaml` is already committed on main; Linear setup selects can be skipped).
 2. Worktree `.worktrees/<ticket-lower>-<slug>` (`.worktrees` is git-ignored), `npm install`, then
-   `npm test` for the baseline (vitest, ~7 s). `npm install` touches `package-lock.json`;
+   `npm test` for the baseline (vitest; ~7 s before the in-process agent layer, now 35-95 s,
+   so give the terminal call a 400 s timeout). `npm install` touches `package-lock.json`;
    `git checkout package-lock.json` so install churn never lands in a ticket commit.
 3. Tickets usually arrive as "Build with Hermes" → load `linear:manage-superpowers` and follow it,
    plus `linear-superpowers-operations` for the Hermes runtime notes.
@@ -75,11 +76,24 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
 9. A Gordon cron output reflects the code deployed at that run's time. Check when
    `/home/hermes/pluto` was last updated before treating a day's report as the reference format.
 10. Proofs against live data: copy the live install into scratch with SQLite `.backup` plus the
-   config, and never write to the live `pluto.sqlite`. The copy already holds Gordon's reads for the
-   day, so rerunning research on it needs a force flag that supersedes those reads.
-11. `npm run typecheck` covers only `src/` (`tsconfig.json` includes `src`), so test files and
-   shared test fixtures are never type-checked. After changing shared test helpers, type-check them
-   with a throwaway tsconfig that includes `tests`, and don't commit it.
+   config, and never write to the live `pluto.sqlite`. To shadow a day that Gordon already ran,
+   delete that day's `regime_reads`, `asset_reads` and `inertia_snapshots` rows from the COPY and run
+   `pluto run --no-post` without `--force`. Do not use `--force` for this: the brief's `inertia`
+   block is the latest snapshot, which on an already-computed day carries the other agent's
+   same-day catalyst/technical/macro scores in its components, so the model sees them and the
+   side-by-side agreement is inflated.
+11. `npm run typecheck` covers only `src/` (`tsconfig.json` includes `src`). Since RET-208,
+   `npm run typecheck:tests` (`tsconfig.test.json`: src + tests, `rootDir: "."`, noEmit) checks the
+   tests too; run both. On an older branch without it, use a throwaway tsconfig and don't commit it.
+17. Never value-import `@anthropic-ai/sdk` outside `src/agent/model.ts`'s lazy `import()`: the
+   deployed checkout updates by git pull + build without `npm install`, so a top-level SDK import
+   breaks `brief`/`read`/`compute`/`board` there (ERR_MODULE_NOT_FOUND). Classify SDK errors
+   structurally (`status` number, class name), not `instanceof`. `tests/agent/sdk-import.test.ts` pins it.
+18. Anything a forced run shows the model must come from before today (`withPreviousRegime`,
+   `withPreviousAssetRead`), and the dry run must apply the same substitutions, or `--dry-run`
+   previews a context the real run never sends. The inertia snapshot is still today's under
+   `--force`; that is harmless when Pluto re-reads its own day, not when shadowing another agent's
+   (see 10).
 12. The in-process system prompts are `agent/prompts/regime.md` and `agent/prompts/asset.md`. The
    regime labels, the score semantics and the catalyst rubric are copied byte for byte from
    `agent/PROMPT.md`, and a test pins the rubric. Edit the rubric in both places together. Wording
@@ -98,6 +112,11 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    `prebuilds/linux-x64.node` (glibc 2.34 or newer), with no install script. So
    `npm ci --omit=dev --ignore-scripts` works on a host with no compiler, and one prebuild serves
    every Node version.
+19. Writing or reviewing `pluto-remote` or the release and provision scripts: follow
+   `references/forced-command-verbs.md`. It covers argv and JSON rules, locks that fail closed,
+   safe file reads, the install/switch/rollback/load order, the mutating-verb flock and the deploy
+   window, the ping and backup helpers (secret URLs only through curl's stdin config), the `.env`
+   blank-key invariant, and bash `pipefail` traps.
 16. The suites outside vitest are:
    - `SHELLCHECK=<bin> bash scripts/release/test/run.sh`, for the release scripts;
    - `python3 -m unittest discover -s scripts/provision/test -p 'test_*.py'`, for `pluto-remote` and
@@ -151,6 +170,10 @@ merges second rebases. Decisions Mike made:
 - **Cutover:** load the DB the evening after Gordon's morning run, and let the next 07:00 timer fire
   be the first venus run. Keep Gordon's cron paused, not removed, for 2 verified days. That pause is
   the fallback (`timer disable`, then `cron resume`), and it costs only the venus days' reads.
+- **systemd behaviour,** checked on uranus with throwaway user units:
+  - With `SuccessExitStatus=1`, an exit of 1 gives `ExecStopPost` the values `SERVICE_RESULT=success` and `EXIT_STATUS=1`.
+    After that, `show -p ExecMainStatus` reads 0, so judge a day's outcome with `runs`, not the unit status.
+  - A `Persistent=true` timer enabled for the first time does not fire for a slot that has already passed today.
 
 ## Moving judgement into Pluto (Orion precedent)
 

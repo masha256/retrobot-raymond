@@ -54,3 +54,61 @@ Task 3: complete (commits 0b24afa..5d2ac4e, review clean)
 Ruling: runs/board/probe on a release lacking the subcommand exit 1 {ok:false,'<verb> not in this release'}, not 64 (64 = caller usage) — overrides the spec table's 'exit 64' for runs — costs a different exit code in a script if wrong.
 Ruling: pluto-remote shebang '#!/usr/bin/python3 -I' and refuses any Unix user but pluto-prod (Orion parity) — costs nothing.
 Task 4: dispatched implementer sa-0-5f50eaa3, BASE 5d2ac4e
+Task 4: implementer DONE_WITH_CONCERNS 01e55a3 (54 unittests, py3.12+3.14)
+Ruling: runs/board take --day from the caller and pass --date to the child (the real CLI flag, board.ts/RET-208 runs.ts); runs/board/probe call 'cli.js --json <cmd>' — costs a wrong flag at T13 if RET-208 renames, re-checked in Phase B.
+Ruling: lock_state's DB half needs a release; with no current release only unit state counts — no run can hold the DB lock without a release ever having run — costs nothing.
+Task 4: dispatched reviewer, range 5d2ac4e..01e55a3
+Task 4: review Needs fixes (1 Important: lock_state allow-lists locked states -> deactivating/empty count as unlocked)
+Ruling: lock unlocked only on ActiveState exactly inactive|failed; anything else locked — costs a refused deploy while a unit is in an odd state if wrong.
+Ruling: ⚠️ query-ro refuses ATTACH (not a reader), load_extension (not authorized), readfile (no such function), 2nd statement — verified by controller against the real CLI.
+Ruling: ⚠️ test hooks unreachable in prod — carry to T7: authorized_keys line has no environment=, and pluto-host.sh SELF-CHECK asserts sshd PermitUserEnvironment no and no AcceptEnv matching PLUTO_* (sshd -T).
+Ruling: wrong Unix user = refusal exit 1 (global rule), not 64.
+Task 4: fix round 1 dispatched (resume sa-0-5f50eaa3), FIX_BASE 01e55a3; minors m1-m7 included
+Task 4: fix round 1 implementer DONE 5bc2c3b (64 tests); dispatched re-reviewer, range 01e55a3..5bc2c3b
+Task 4: fix round 1/5 (8 addressed, 0 open — fail-closed lock, m1-m7; commits 01e55a3..5bc2c3b)
+Task 4: minor (deferred): open_plain leaks the fd if fstat raises; deploys tail may drop one line / no capped signal; reports dir symlink not refused (only last component O_NOFOLLOW; load (T5) refuses links); Env() failure not logged to remote.log
+Task 4: complete (commits 5d2ac4e..5bc2c3b, review clean)
+Ruling: switch reads schema_before via the TARGET release's query-ro; order lock -> predeploy -> repoint -> migrate -> schema_after; on migrate failure repoint back, log switch_failed, exit 1, name the predeploy copy (no auto DB restore) — costs a manual restore after a failed migration if wrong.
+Ruling: load requires an installed release (query-ro/counts run through it) — costs one extra deploy before a load; the plan's order already deploys first.
+Ruling: install cap 200 MiB (plan) over T4's 300 MiB placeholder.
+Task 5: dispatched implementer sa-0-c0e844ac, BASE 5bc2c3b
+Task 5: implementer DONE_WITH_CONCERNS 8d1ebf8 (102 tests)
+Ruling: load refuses any timer UnitFileState starting 'enabled' (incl enabled-runtime) — stricter than 'enabled', fail-closed — costs nothing.
+Ruling: rollback refuses 'already on <target>' (prevents double restore-predeploy); DB-without-config switch takes predeploy + reads schema, no migrate; post-commit read failures keep the change, log null, exit 1 — accepted.
+Task 5: carry to T8: load tar members must be bare names (tar -C <dir> -cf - pluto.sqlite pluto.config.json reports)
+Task 5: dispatched reviewer, range 5bc2c3b..8d1ebf8
+Task 5: review Needs fixes (1 Important: same-tag switch poisons rollback target)
+Ruling: mutating verbs take a non-blocking flock ~/.pluto-remote.lock; the systemd timer can't take it, so the 07:00 race is a runbook rule (deploy outside 06:45-09:00 PT) — carry to T8 — costs a migration racing a run if someone deploys at 07:00.
+Ruling: ⚠️ EXDEV — install/, incoming/, install.replaced-*, predeploy/ all under /home/pluto-prod (one fs).
+Task 5: fix round 1 dispatched (resume sa-0-c0e844ac), FIX_BASE 8d1ebf8; minors m1-m10 included
+Task 5: fix round 1 implementer DONE_WITH_CONCERNS 2ff2d4b (120 tests)
+Ruling: mutating-verb flock taken before arg parsing (usage error under contention reports 'another operation running') — accepted, harmless.
+Task 5: dispatched re-reviewer, range 8d1ebf8..2ff2d4b
+Task 5: fix round 1/5 (11 addressed, 0 open — same-tag switch, m1-m10; commits 8d1ebf8..2ff2d4b)
+Task 5: minor (deferred): load move-back catches OSError only (SIGTERM mid-move leaves half-moved install, no load_failed); schema_after-failure path's deploy_log isn't quiet; m6 window: old DB visible without -wal between link and replace (op lock + run lock make it unlikely); empty install.replaced dir left after a full move-back
+Task 5: complete (commits 5bc2c3b..2ff2d4b, review clean)
+Ruling: pluto-ping passes the URL to curl via --config on stdin (Orion parity), overriding the brief's argv form — URL is a credential visible in ps — costs nothing.
+Task 6: dispatched implementer sa-0-8e725bd2, BASE 2ff2d4b (steps 1-4,6; step 5 is controller)
+Task 6 step 5 (controller, uranus systemd 255 user manager, 2026-11-29): exit 1 + SuccessExitStatus=1 -> ExecStopPost sees SERVICE_RESULT=success EXIT_CODE=exited EXIT_STATUS=1, unit Result=success (show ExecMainStatus reads 0 afterwards); exit 2 -> SERVICE_RESULT=exit-code EXIT_STATUS=2, Result=exit-code; Persistent=true timer enabled with OnCalendar 2h in the past today -> did NOT fire on first enable (LastTriggerUSec empty, next = tomorrow). Both as the spec assumes. Throwaway units and stamp removed.
+Task 6: note for T8 runbook: status.service.exec_main_status can read 0 after a partial (exit 1) run; use runs for the outcome.
+Task 6: implementer DONE_WITH_CONCERNS 25fc6f3 (135 tests, shellcheck clean)
+Ruling: blank KEY= lines in env.template are safe — RET-208 treats blank as unset (nonBlank() for API key/OAuth token/version, trim()||null for the webhook) — verified in ret-208 src/agent/model.ts:37-39,62 and src/commands/run.ts:138.
+Note for Phase B T12: RET-208's resolveClaudeCodeVersion returns source 'fallback' (not 'pinned' as the plan says) — re-check names at the Phase B gate.
+Task 6: dispatched reviewer, range 2ff2d4b..25fc6f3
+Task 6: review Approved (reviewer sa-0-e3f8fa8a); ⚠️ root mode=ro open of the WAL DB can create -wal/-shm in install/ — if root-owned 600 the next pluto run fails
+Ruling: treat the WAL-sidecar ⚠️ as Important and fix now (chown/chmod --reference to pluto.sqlite after .backup and on the trap path) rather than defer — a broken 07:00 run is the cost if wrong; verify ownership on venus after the first real backup (carry to T15).
+Ruling: ⚠️ /etc/pluto/run-deadman-url readable by pluto-prod (root:pluto-prod 640) and timer-enable rules — carry to T7 dispatch; systemd-analyze verify on venus — carry to T9 handoff.
+Task 6: fix round 1 dispatched (resume sa-0-8e725bd2), FIX_BASE 25fc6f3: WAL sidecar owner guard, ping --output/--proto, stray .partial
+Task 6: fix round 1 implementer DONE 9a53864 (139 tests); dispatched re-reviewer, range 25fc6f3..9a53864
+Task 6: fix round 1/5 (3 addressed, 1 new Important — root chown/chmod --reference symlink TOCTOU in pluto-prod's dir; also root mode=ro sqlite open creates/follows -shm there; commits 25fc6f3..9a53864)
+Ruling: redesign the backup read — root never opens/stats/chowns under /home/pluto-prod; a fixed SNAP script runs as pluto-prod via runuser (.backup into a private incoming/backup.XXXXXX, tar DB+config+reports to stdout); root validates members, integrity_checks its own -xO copy, encrypts, uploads. Deviates from the spec's literal step 1 (root sqlite3 .backup) for a root-escalation fix; bundle layout unchanged — costs a spec wording update (carry to final review / spec edit).
+Task 6: fix round 2 dispatched (resume sa-0-8e725bd2), FIX_BASE 9a53864
+Task 6: fix round 2 implementer DONE_WITH_CONCERNS 4511c31 (141 tests); dispatched re-reviewer, range 9a53864..4511c31
+Task 6: fix round 2/5 (1 addressed, 0 open — runuser snapshot redesign; commits 9a53864..4511c31)
+Task 6: minor (deferred): SNAP stdout is a direct fd to root's bundle.tar (ptrace_scope=0 could rewrite after the check; harden with '| cat >'); tar -xOf failure exits 2 not 1; no stream size cap; integrity_check accepts a tiny hostile DB; a symlink under reports/ fails every backup (by design)
+Task 6: carry to T9/T10: verify on venus runuser PATH resolves sqlite3/tar and the backup bundle is pluto-prod-sourced; systemd-analyze verify the units
+Spec amended for the backup read step (Backups steps 1-3) and committed; re-sync pending.
+Task 6: complete (commits 2ff2d4b..4511c31, review clean)
+Spec re-synced after the backup amendment (718d990).
+Ruling: pluto-host.sh SELF-CHECK adds sshd -T permituserenvironment=no, no acceptenv matching PLUTO*/*, authorized_keys one restrict,command= line with no environment=, run-deadman-url root:pluto-prod 640 — closes T4's test-hook reachability ⚠️ — costs nothing.
+Task 7: dispatched implementer sa-0-6f0286c5, BASE 718d990
