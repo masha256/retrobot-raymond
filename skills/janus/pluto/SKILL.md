@@ -54,8 +54,9 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    plus `linear-superpowers-operations` for the Hermes runtime notes.
 4. Specs/plans go in `docs/superpowers/specs|plans/`; read the newest spec first, it supersedes
    older ones (the 2026-09 trading specs are historical after the inertia-only refactor).
-5. `tests/agent/docs.test.ts` checks that agent docs name only real CLI commands: when renaming or
-   adding a command, update `agent/PROMPT.md` and `agent/EXAMPLE.md` in the same change.
+5. `tests/agent/docs.test.ts` checks that `agent/PROMPT.md`, `agent/prompts/*.md`,
+   `agent/EXAMPLE.md` and `README.md` name only real CLI commands (`pluto <cmd> <sub>`) and real
+   schema files. When renaming or adding a command, update all of them in the same change.
 6. Never delete or break `agent/PROMPT.md` or the `pluto read/brief/compute/board` CLI contract while
    Gordon's cron still runs. The cron reads them from `/home/hermes/pluto`, which tracks main, so a
    merge breaks the live harness on its next checkout update. Removing them belongs to the cutover
@@ -67,7 +68,10 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    `overrides`. Add an install-wide setting as a new top-level key that defaults to `{}`, never
    inside `defaults`: anything under `defaults` feeds `scoringView`, so it would change every
    market's `config_hash`. `pluto.config.defaults.json` is not generated from `DEFAULT_CONFIG`
-   and has drifted from it. Treat `DEFAULT_CONFIG` in `src/config/schema.ts` as the truth.
+   and has drifted from it. Treat `DEFAULT_CONFIG` in `src/config/schema.ts` as the truth. The
+   agent defaults (model, effort, concurrency, per-run budgets) live in `DEFAULT_AGENT_CONFIG`.
+   `DEFAULT_CONFIG.agent` is `{}`, so `pluto init` writes an empty block and later default changes
+   still reach existing installs. Read the agent settings through `effectiveAgentConfig`.
 9. A Gordon cron output reflects the code deployed at that run's time. Check when
    `/home/hermes/pluto` was last updated before treating a day's report as the reference format.
 10. Proofs against live data: copy the live install into scratch with SQLite `.backup` plus the
@@ -76,9 +80,34 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
 11. `npm run typecheck` covers only `src/` (`tsconfig.json` includes `src`), so test files and
    shared test fixtures are never type-checked. After changing shared test helpers, type-check them
    with a throwaway tsconfig that includes `tests`, and don't commit it.
-12. Agent-layer tests drive a scripted `ModelClient` (`tests/agent/scripted.ts`: `textMsg`,
+12. The in-process system prompts are `agent/prompts/regime.md` and `agent/prompts/asset.md`. The
+   regime labels, the score semantics and the catalyst rubric are copied byte for byte from
+   `agent/PROMPT.md`, and a test pins the rubric. Edit the rubric in both places together. Wording
+   that tells the harness to use the CLI, files or schema paths is reworded in the prompts, because
+   the run supplies the symbol and date and submits through a tool.
+13. Agent-layer tests drive a scripted `ModelClient` (`tests/agent/scripted.ts`: `textMsg`,
    `toolUseMsg`, `searchMsg`, `fetchMsg`, `usage`). Extend those builders rather than hand-rolling
    message shapes; the builders match the SDK types.
+14. Every command that goes through `openInstall` (`board`, `config show`, and others) runs the
+   migrations and needs `pluto.config.json`. `config check` opens no DB. A tool that has to read
+   without side effects (forced-command verbs, comparing backups) opens the file directly with
+   better-sqlite3 `{ readonly: true, fileMustExist: true }`, through `pluto db query-ro|counts|backup`.
+   Going through `openInstall` would migrate an older DB, or fail on an install with no config yet.
+15. At runtime Pluto reads `agent/prompts/*.md` relative to `dist/`, so a release must ship
+   `agent/prompts/` next to `dist/`. better-sqlite3 13 is N-API and its npm tarball ships
+   `prebuilds/linux-x64.node` (glibc 2.34 or newer), with no install script. So
+   `npm ci --omit=dev --ignore-scripts` works on a host with no compiler, and one prebuild serves
+   every Node version.
+16. The suites outside vitest are:
+   - `SHELLCHECK=<bin> bash scripts/release/test/run.sh`, for the release scripts;
+   - `python3 -m unittest discover -s scripts/provision/test -p 'test_*.py'`, for `pluto-remote` and
+     the host files;
+   - `SHELLCHECK=<bin> bash scripts/provision/test/run.sh`, for the provisioning dry runs.
+   shellcheck comes from `pip install shellcheck-py` in a `$TMPDIR` venv. A run without it counts as
+   a FAIL, not a valid baseline. `build.sh` runs vitest, typecheck and the Python tests; run the
+   shell harnesses yourself. Python 3.12 and later's `unittest discover` exits 5 when it finds no
+   tests. So an existing `scripts/provision/test/` holding no `test_*.py` fails the build. That is
+   intended, because it means tests were lost. A harness fixture repo needs a trivial `test_ok.py`.
 
 ## Brainstorming design options with Mike
 
@@ -88,6 +117,40 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
   claim taken from docs alone has been wrong before.
 - Spell out cost and billing consequences in the question itself, e.g. metered key vs subscription,
   and whether search is billed per use.
+- Mike usually takes the recommended option and approves design sections as they are. So keep the
+  number of questions small, about five decisions, and present the design in about three sections.
+  Put any extras you added while writing the spec into the spec-review select as a short list, so
+  he can veto each one.
+
+## Production on venus (Orion's release pattern)
+
+The design is `docs/superpowers/specs/2026-11-29-pluto-on-venus-design.md`, with its plan beside it,
+split into Phase A (independent of the judgement-layer work) and Phase B (cutover). Read both before
+any deploy work. The work runs on branch `ret-209-pluto-on-venus`. A copy of its SDD ledger is in
+`workspace/pluto/ret-209-sdd/`; when resuming, trust that ledger and `git log`. The RET-208 and RET-209
+branches merge to main through separate PRs. Both add a command registration in `src/cli.ts`, so whichever
+merges second rebases. Decisions Mike made:
+
+- **Host:** user `pluto-prod` on venus, with one prod install and no staging.
+- **Releases:** an annotated tag `pluto-YYYY.MM.DD.N` on main, built on uranus by `build.sh`, then
+  `deploy.sh`, which streams it to the `pluto-remote` verbs `install`, then `switch`, with `rollback`
+  available. venus runs `npm ci --omit=dev`.
+- **Provisioning:** `scripts/provision/pluto-host.sh`, which Mike runs as root from a `git archive`
+  snapshot of a merged sha. It reuses Orion's pinned Node at `/opt/node-v26` and never touches ufw,
+  sshd or Postgres.
+- **Remote verbs:** the full set, including `sql-ro`, `run-now`, `probe` and `timer enable|disable`.
+  Ask in the thread before each paid verb (`probe`, `run-now`).
+- **Backups:** a nightly age-encrypted tar of the DB, config and reports goes to the `orion-backups`
+  Spaces bucket under `pluto/`. It reuses Orion's age recipient and the pgbackrest S3 credentials
+  read-only, and a healthchecks dead-man watches it.
+- **Run dead-man:** a healthchecks check set to timezone America/Los_Angeles, so DST needs no edit,
+  pinged from the unit's `ExecStopPost`.
+- **Claude Code version in the user-agent:** `.env` override, then `claude --version`, then the npm
+  registry `@anthropic-ai/claude-code/latest`, then the pinned constant. venus has no `claude` CLI,
+  and a stale version gets rejected.
+- **Cutover:** load the DB the evening after Gordon's morning run, and let the next 07:00 timer fire
+  be the first venus run. Keep Gordon's cron paused, not removed, for 2 verified days. That pause is
+  the fallback (`timer disable`, then `cron resume`), and it costs only the venus days' reads.
 
 ## Moving judgement into Pluto (Orion precedent)
 
@@ -107,6 +170,25 @@ tool loop with budgets. Tests use a scripted fake model and make no live calls. 
 Phase 1, its only AI run type is `disclosure`, started by the daemon's `disclosure_watch` job, so a
 long gap in Orion's `agent_runs` is expected. In that job's `jobs.result_json`, `posts` counts Slack
 posts, not disclosures found.
+
+How `pluto run` behaves, so docs and operations describe it accurately:
+
+- **Exit codes:** 0 ok, 1 partial (some reads failed, or the Slack post failed), 2 failed.
+- **Dry run:** `--dry-run` makes no model calls, takes no lock, writes no `daily_runs` or
+  `agent_runs` rows and no report. It still runs the data fetch, so it writes market-data rows and
+  exits 2 when Lighter is down. Never document it as "always exits 0" or "writes no rows".
+- **Retries:** the regime run and the asset runs each get one retry. A refusal is not retried. A
+  rejected credential (401/403) is not retried; it cancels the queued asset pool and fails the day.
+- **Resume:** without `--force`, a rerun on the same UTC day does only the missing reads. Compute,
+  board, report and post always rerun. The day is computed once at start.
+
+Submit-tool handlers must reject fields that the run sets itself. A tool's `input_schema` can omit
+`date`, or omit `symbol`, but the API does not enforce that on non-strict tools. The model can
+still send them, and `parseRegimeRead`/`parseAssetRead` accept any past date. So if the input
+has its own `date` key, or a `symbol` that is not the run's market, reject it with a fixable
+error (`DATE_SET_BY_PLUTO` / `SYMBOL_SET_BY_PLUTO` in `src/agent/`) before calling `runRead*`.
+Without this, a run can backdate a read, supersede history, and still report `completed`. Apply
+the same rule to any new submit tool.
 
 The subscription-OAuth request recipe and its pitfalls (identity block, the disguised 429, what
 server tools need, a probe) are in `references/claude-subscription-oauth.md`.
