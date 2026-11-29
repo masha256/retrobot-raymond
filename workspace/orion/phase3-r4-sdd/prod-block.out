@@ -1,3 +1,126 @@
-== R4 prod block 2026-11-28T23:15:09Z
-⛔ R4 prod block STOPPED: before 2026-11-29T04:46Z (stage backfill gate)
-(prod state: current: releases/orion-2026.11.21.1)
+== R4 prod block 2026-11-29T17:50:24Z
+stage release: orion-2026.11.28.1 last_nightly: {'tag': 'orion-2026.11.28.1', 'nightly_slot': '2026-11-29T02:45:00.000Z', 'status': 'done', 'failed_sources': []} soak: {'tag': 'orion-2026.11.28.1', 'nightly_slot': '2026-11-29T02:45:00.000Z', 'status': 'done', 'failed_sources': []}
+stage AERO rows for 2026-11-28: {'flow_usd.lp_fees': 1, 'flow_usd.pool_fees_gross': 1, 'flow_usd.protocol_subsidy': 1, 'flow_usd.vote_incentives': 1, 'flow_usd.voter_fees': 1}
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x7507518c567c185632e95ca80114ce9a660b6943 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:1:0xaca0cce4ce934cbffb836c46c884758b7706d8fe cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:1:0x8751b7494b206c73a49ba034225ef36466569545 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x14cecb8a37013853ad071fc877705a8ecc9e77b7 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x346b3e6bc9c654c5c2437e6b005e2ccd3a43ddd5 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0xe41723a9fca1eac0f18728d4583510aa7377901b cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x09328be718d89228a985471bb470988a34d0b162 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:1:0x6982508145454ce325ddbe47a25d4ec3d2311933 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0x0000006238e3c7797ae71827da303560bae1b125 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x81659867a8ce20bb57be82fd9184f2ff1f887605 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0xe95e4fdc3f666909ec06b809cd02861f0453f053 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:4663:0x8d1b33c22d6a13f7d9edc0793bfc2ddb12b37367 cross_check_mismatch 2026-11-29T17:26:56.937Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x6d127dae042a746e42f945f442afbe23fbd410ce cross_check_mismatch 2026-11-29T17:30:04.434Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0xfb35d41801893197b5a4d477d0bf6737d2ad6106 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x294666ad6a415e8c33af801225c04079bb4f1133 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x16b8228cd097865d8f5a534b95e42e17d84551b0 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0xfdd2ae1d7e30f66a68597c3d658521f333d80e1b cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x61f2123880fa27f29cd747db10ad38dd25b55ce2 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x4837db33b205cd6f3d2c7564925233942b311bea cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x579ddb21ae2ace4d0694b7fcb64491a585815959 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0xcce7aa61e7ac446ae4db52f36ee54b01dd60192d cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0xc93f7af9bd8966b5ddf1a4267a5b3b14a302c5f7 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x88bf993bbe90b0cb7fe69d6992e0e9eba8cce0bc cross_check_mismatch 2026-11-29T17:30:04.434Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:1:0xce26223d3a383e41c2315f5e360532bf290c513f cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:4663:0x44a1b514f2114962b3bf24d6f03592b6842af86a cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0xb200000000000000000000cf36d05963a3e2205c cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0xb80194e3868511b8f43e1d5d6e255cd9e7c3e7dd cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0x21a89bccbb8617bae5d963fcf5d5f13711bda090 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0x5ecb73050f35d8bd67231512c3bef91ad0b3dcc7 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0x4d5cca6bf05af4fd6c59714b2f7caa6dbfeeca79 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0x97796d80b6a1db78632f7451196b04f307329eb6 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0xdf8630be6a1c631f113f34548ec3ec872b90e4e3 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0xc15132f1ccd721ae7b4aca429d3b37bb62ed195d cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0x501a47569b9ec3041af2e85bbdf273dce6c4bf56 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x01fdfdddd59a0eded43326dfb1a0f8dd2ea7180a cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x59c7a81e752fca11b89e29fa98e56a6f2ead5fb3 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0xf38a7a2d5a05c111417146bc090ed0ff8f3c7f4b cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x20812d6c78d972eea8df85319ec721db1e67b31f cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:99901:0x180aa783d1cffc984cecb27b710686146a8905db cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:chain:8453:99901 cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x80997e422e1d03f8d41fe831a306df674128050d cross_check_mismatch 2026-11-29T17:33:13.777Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:8453:0x25b45ff27bd03dafa0c0bf458762ffd0911fa9de cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x15049835e87d0ffd78e84fc43a28b418a9906546 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x255419f287a8a08b58e1d99e7875db5a4fff18b3 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x9fb2d00c3a34f077ef89357bc7ebf6e6941821b8 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0xdc069851d5518ad3b430967a961b7ee7578168b4 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x4a6187b223045194b7bd5b0010f7102b398ba95f cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x63f3faf3c74d35407f85dae22b0b0fbbfe32ac2a cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x1ce0d0f07d7bedc8f5e406473ab0904899c81118 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x5efecb137509a5da879c754a7dd50ae3a78b2be5 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x7f0a610558f82768a261a1669d96dfc7f176a81a cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:42161:0x6a6b359fec65e644b4edec3ec2663fb12e9874aa cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:4663:0xc17fa734d36f4a5ab8091b9f58baea18acb30419 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:4663:0xbf88d2b2b0922484af03d9b0a786a1d04e9f523b cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0xcd2f22236dd9dfe2356d7c543161d4d260fd9bcb cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0xcef8db49e456f872e288e1c042f916e9ced7c781 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0x18bc5bcc660cf2b9ce3cd51a404afe1a0cbd3c22 cross_check_mismatch 2026-11-29T17:36:25.700Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:8453:0x6cd905df2ed214b22e0d48ff17cd4200c1c6d8a3 cross_check_mismatch 2026-11-29T17:40:32.379Z
+stage AERO anomaly seen in soak: pool_scan:spot_fallback:4663:0xd5f3879160bc7c32ebb4dc785f8a4f505888de68 cross_check_mismatch 2026-11-29T17:40:32.379Z
+stage AERO anomaly seen in soak: pool_scan:gauged_unregistered:1:0x26e9a8313b62db29c7aac1715e6ffc91d1f756c9 cross_check_mismatch 2026-11-29T17:40:32.379Z
+stage AERO anomaly seen in soak: pool_scan:incentives_unpriced:8453 cross_check_mismatch 2026-11-29T17:26:56.937Z
+gates ok 17:50:28
+== 1 before/ D=2026-11-27
+== 2 deploy
+== deploy report (prod)
+before: orion-2026.11.21.1
+after:  orion-2026.11.28.1
+migrations applied: none
+registry changes: none
+next: levels 2026-11-29T18:15:00.000Z
+next nightly: 2026-11-30T00:45:00.000Z
+SOAK OK: staging ran orion-2026.11.28.1 through the scheduled nightly of 2026-11-29T02:45:00.000Z; failed sources: none
+2026-11-29T17:51:09.429Z daemon started: venus-1132211-9f087b09 env prod release orion-2026.11.28.1 database orion_prod schema orion
+== 3 purge + backfill + verify 17:51:16
+fees ok (312 aero flow_usd.fees rows to purge: derived 2, third_party 310; 0 open anomalies)
+purge dry ok (observations 312 superseded 63 days 2026-03-27..2026-11-29 valueSum 81285885.21000001 fetchCursors 1 latestLevels 0 watchState 0)
+purge ok (312 rows deleted, == the dry run) export /home/orion-prod/home/purged/aero-flow_usd.fees-20261129T175122Z.json sha256 763fc326e7517864bbb61089d28c0ba541c497f3811f51f7b815ae330428b310
+zero fees ok (0 aero flow_usd.fees rows)
+plan ok (--backfill-days 38; at most ceil(38 / 7) + 1 = 7 jobs)
+progress ok (missing per metric now: voter_fees 31, lp_fees 31, pool_fees_gross 31, vote_incentives 31, protocol_subsidy 31)
+progress ok (missing per metric now: voter_fees 24, lp_fees 24, pool_fees_gross 24, vote_incentives 24, protocol_subsidy 24)
+progress ok (missing per metric now: voter_fees 17, lp_fees 17, pool_fees_gross 17, vote_incentives 17, protocol_subsidy 17)
+progress ok (missing per metric now: voter_fees 10, lp_fees 10, pool_fees_gross 10, vote_incentives 10, protocol_subsidy 10)
+progress ok (missing per metric now: voter_fees 3, lp_fees 3, pool_fees_gross 3, vote_incentives 3, protocol_subsidy 3)
+progress ok (missing per metric now: voter_fees 0, lp_fees 0, pool_fees_gross 0, vote_incentives 0, protocol_subsidy 0)
+verify ok (5 metrics x 38 days 2026-10-22..2026-11-28: exactly one active one-day row each)
+== 4 gate 18:09:20
+OK aero: 264 differing path(s), 264 allowed, 0 not allowed
+OK cake: 0 differing path(s), 0 allowed, 0 not allowed
+OK crv: 0 differing path(s), 0 allowed, 0 not allowed
+OK cvxcrv: 0 differing path(s), 0 allowed, 0 not allowed
+OK hype: 0 differing path(s), 0 allowed, 0 not allowed
+OK link: 0 differing path(s), 0 allowed, 0 not allowed
+OK lit: 0 differing path(s), 0 allowed, 0 not allowed
+OK pump: 0 differing path(s), 0 allowed, 0 not allowed
+OK sdcrv: 0 differing path(s), 0 allowed, 0 not allowed
+OK sky: 0 differing path(s), 0 allowed, 0 not allowed
+OK uni: 0 differing path(s), 0 allowed, 0 not allowed
+OK vvv: 0 differing path(s), 0 allowed, 0 not allowed
+OK ycrv: 0 differing path(s), 0 allowed, 0 not allowed
+AERO revenue 92181272 -> 99883917; holders 92181272 -> 90428615; window {'windowDays': 91, 'daysMeasured': 37, 'since': '2026-10-22'}
+✅ R4 orion-2026.11.28.1 is on prod: deploy (soak gate passed), flow_usd.fees purged, AERO backfilled 2026-10-22 -> yesterday, gate passed (12 assets byte-identical, AERO within the signed allowlist). Log: /home/hermes/.hermes/profiles/raymond/workspace/orion/phase3-r4-sdd/prod-block.log
+stage AERO rows for 2026-11-28: {'flow_usd.lp_fees': 1, 'flow_usd.pool_fees_gross': 1, 'flow_usd.protocol_subsidy': 1, 'flow_usd.vote_incentives': 1, 'flow_usd.voter_fees': 1}
+gates ok 17:50:28
+before: orion-2026.11.21.1
+after:  orion-2026.11.28.1
+migrations applied: none
+purge ok (312 rows deleted, == the dry run) export /home/orion-prod/home/purged/aero-flow_usd.fees-20261129T175122Z.json sha256 763fc326e7517864bbb61089d28c0ba541c497f3811f51f7b815ae330428b310
+verify ok (5 metrics x 38 days 2026-10-22..2026-11-28: exactly one active one-day row each)
+OK aero: 264 differing path(s), 264 allowed, 0 not allowed
+OK cake: 0 differing path(s), 0 allowed, 0 not allowed
+OK crv: 0 differing path(s), 0 allowed, 0 not allowed
+OK cvxcrv: 0 differing path(s), 0 allowed, 0 not allowed
+OK hype: 0 differing path(s), 0 allowed, 0 not allowed
+OK link: 0 differing path(s), 0 allowed, 0 not allowed
+OK lit: 0 differing path(s), 0 allowed, 0 not allowed
+OK pump: 0 differing path(s), 0 allowed, 0 not allowed
+OK sdcrv: 0 differing path(s), 0 allowed, 0 not allowed
+OK sky: 0 differing path(s), 0 allowed, 0 not allowed
+OK uni: 0 differing path(s), 0 allowed, 0 not allowed
+OK vvv: 0 differing path(s), 0 allowed, 0 not allowed
+OK ycrv: 0 differing path(s), 0 allowed, 0 not allowed
+AERO revenue 92181272 -> 99883917; holders 92181272 -> 90428615; window {'windowDays': 91, 'daysMeasured': 37, 'since': '2026-10-22'}
