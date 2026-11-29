@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2011
+        "completed": 2012
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-11-29T02:15:00-08:00",
-      "last_run_at": "2026-11-29T00:15:51.799547-08:00",
+      "next_run_at": "2026-11-29T03:15:00-08:00",
+      "last_run_at": "2026-11-29T01:15:51.822139-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-29T01:15:40.534601-08:00",
-        "by": "uranus:4097171:ec30589d7ce5481cacff818b45cf5b8c"
+        "at": "2026-11-29T02:15:40.498558-08:00",
+        "by": "uranus:4097171:69176f19ab8a419baa889a483d81dd1b"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-29T01:15:00-08:00",
-        "dispatched_at": "2026-11-29T01:15:39.108775-08:00",
+        "scheduled_at": "2026-11-29T02:15:00-08:00",
+        "dispatched_at": "2026-11-29T02:15:39.112915-08:00",
         "lateness_seconds": 39.1,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "d5d4bfa2045f4ab38c07cdfefa087577"
+        "4e52f3a96b9b471dbd4686ccfaf00218"
       ],
       "last_failure": {
         "at": "2026-11-24T21:15:51.215407-08:00",
@@ -330,16 +330,16 @@
       "schedule_display": "once at 2026-11-29 01:30",
       "repeat": {
         "times": 1,
-        "completed": 0
+        "completed": 1
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "completed",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-28T14:50:50.359763-08:00",
-      "next_run_at": "2026-11-29T01:30:00-08:00",
-      "last_run_at": null,
-      "last_status": null,
+      "next_run_at": null,
+      "last_run_at": "2026-11-29T01:30:42.639264-08:00",
+      "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
@@ -357,8 +357,10 @@
       "enabled_toolsets": null,
       "workdir": null,
       "timezone": "America/Los_Angeles",
-      "wrap_response": false
+      "wrap_response": false,
+      "run_claim": null,
+      "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-29T01:15:40.535210-08:00"
+  "updated_at": "2026-11-29T02:15:40.499185-08:00"
 }
