@@ -112,3 +112,32 @@ Task 6: complete (commits 2ff2d4b..4511c31, review clean)
 Spec re-synced after the backup amendment (718d990).
 Ruling: pluto-host.sh SELF-CHECK adds sshd -T permituserenvironment=no, no acceptenv matching PLUTO*/*, authorized_keys one restrict,command= line with no environment=, run-deadman-url root:pluto-prod 640 — closes T4's test-hook reachability ⚠️ — costs nothing.
 Task 7: dispatched implementer sa-0-6f0286c5, BASE 718d990
+Task 7: implementer DONE_WITH_CONCERNS e51c4c2 (harness 282/0 incl. 141 py, npm 228)
+Ruling: URL files accepted without --enable-backups — intended (T11 stores both URLs before cutover while backups stay off).
+Ruling: pgbackrest.conf presence check requires key=<non-blank> with no spaces — Orion's template and pluto-backup's ini() use that form — costs a refused --enable-backups if Mike hand-edited with spaces.
+Task 7: dispatched reviewer, range 718d990..e51c4c2
+Task 7: review Needs fixes (2 Important: REPLACE_ME pgbackrest values pass --enable-backups; root path-ops (chmod/chown/mktemp) inside pluto-prod's home follow symlinks / race)
+Ruling: root never path-ops inside /home/pluto-prod; under-home dirs/files are created as pluto-prod via runuser (mktemp+chmod+mv in the target dir); any symlink among managed under-home paths refused in preflight; root keeps only the home dir itself (parent /home root-owned, chown -h) and paths outside the home — costs a refused re-run if a managed path was replaced by a link (correct).
+Ruling: --enable-backups refuses any REPLACE_ME in pgbackrest.conf (Orion parity).
+Task 7: carry to T9: Mike pastes the full first real-run output; check every SELF-CHECK PASS line against the spec list.
+Task 7: fix round 1 dispatched (resume sa-0-6f0286c5), FIX_BASE e51c4c2; minors m1-m5 included
+Task 7: fix round 1 implementer DONE_WITH_CONCERNS 938d6ba (harness 356/0); dispatched re-reviewer, range e51c4c2..938d6ba
+Task 7: fix round 1/5 (7 addressed, 0 open — REPLACE_ME refusal, runuser-only under-home writes + symlink preflight, m1-m5; commits e51c4c2..938d6ba)
+Task 7: minor (deferred): read-side TOCTOU — root cmp/diff/self-check reads follow a parent swapped after preflight (dry-run show_diff could print another file's lines for authorized_keys/units; writes stay pluto-prod); lib.sh:7 contract comment stale; user_ensure_dir lacks umask 077 (cosmetic); REPLACE_ME test uses hand-written lines; write_file_once unused
+Task 7: complete (commits 718d990..938d6ba, review clean)
+Task 8: dispatched implementer sa-0-814f1713, BASE 938d6ba (carries: deploy window, runs-not-status, load tar recipe, sql-ro quoting)
+Task 8: implementer hit HTTP 429 after writing docs/ops/venus.md (uncommitted); resumed sa-0-814f1713 to finish README, verification, report, commit
+Task 8: implementer DONE_WITH_CONCERNS bc53e1f (npm 228; verbs verified against fakes)
+Finding (T8, against T5 code): load fails on a real WAL-mode .backup copy — read-only integrity_check leaves -shm (32K) + empty -wal in the work dir -> ENOTEMPTY; controller reproduced with python sqlite3.
+Ruling: fix in v_load (refuse non-empty -wal, unlink empty sidecars after integrity_check), not a runbook journal_mode step — the cutover load is one-shot — costs a failed cutover load if left to docs.
+Ruling: T8 concerns 2-4 — runbook uses select ... from pragma_integrity_check (fine); runs-missing exit 1 already ruled; timer-after-07:00-doesn't-fire proven by the T6 step 5 probe.
+Task 5 follow-up dispatched (resume sa-0-c0e844ac), BASE bc53e1f; T8 review waits for it
+Task 5 follow-up: DONE eccd498 (143 py, npm 228); dispatched T8+follow-up reviewer, range 938d6ba..eccd498
+Task 8 + T5 follow-up: review Approved (reviewer sa-0-08a1fc09), spec ✅; ⚠️ provisioning README step 5 said URL files with --enable-backups at cutover (conflicts with plan/spec)
+Ruling: fix the provisioning README run order + minors 2-5 (first-enable last_trigger pre-check, restore transfer steps, deploy-key wording, --out/--tarball) in a docs-only round now — Mike follows these docs at T9/T11/T14.
+Task 8: minor (deferred): non-regular-sidecar refusal in drop_ro_sidecars has no test
+Task 8: docs fix round dispatched (resume sa-0-814f1713), FIX_BASE eccd498
+Task 8: docs fix round DONE 1dbcc16 — controller read the diff (README run order split 5/6, deploy-key wording, last_trigger pre-check, restore steps, --out/--tarball); no re-review dispatched for a docs-only diff whose items were all reviewer-specified
+Task 8: complete (commits 938d6ba..1dbcc16, review clean)
+Phase A code complete at 1dbcc16. Controller verification: vitest 228/228, typecheck ok, provision harness 356/0 (incl. 143 py), release harness 133/0, /usr/bin/python3 unittest OK. 31 files, +8029.
+Final whole-branch review: dispatched sa-0-a142c76b, range 38b7b39..1dbcc16

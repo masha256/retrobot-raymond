@@ -81,7 +81,13 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    `pluto run --no-post` without `--force`. Do not use `--force` for this: the brief's `inertia`
    block is the latest snapshot, which on an already-computed day carries the other agent's
    same-day catalyst/technical/macro scores in its components, so the model sees them and the
-   side-by-side agreement is inflated.
+   side-by-side agreement is inflated. `scripts/shadow.py` does it:
+   - `prep <copy dir> <N> <day>` exports the other agent's rows to `gordon-N.json`, then strips them;
+   - `compare <copy dir> <N> <day>` prints the side-by-side markdown after `pluto run`.
+
+   Check `date -u` first: Pluto's day is the UTC date, not Pacific time. Run the probe
+   (`pluto agent probe --dir <copy> --json`) before the full run. Write the copy's `.env` with
+   `umask 077` and `printf` from the process env, and print only the key names.
 11. `npm run typecheck` covers only `src/` (`tsconfig.json` includes `src`). Since RET-208,
    `npm run typecheck:tests` (`tsconfig.test.json`: src + tests, `rootDir: "."`, noEmit) checks the
    tests too; run both. On an older branch without it, use a throwaway tsconfig and don't commit it.
@@ -164,16 +170,17 @@ merges second rebases. Decisions Mike made:
   read-only, and a healthchecks dead-man watches it.
 - **Run dead-man:** a healthchecks check set to timezone America/Los_Angeles, so DST needs no edit,
   pinged from the unit's `ExecStopPost`.
-- **Claude Code version in the user-agent:** `.env` override, then `claude --version`, then the npm
-  registry `@anthropic-ai/claude-code/latest`, then the pinned constant. venus has no `claude` CLI,
-  and a stale version gets rejected.
+- **Claude Code version in the user-agent:** `.env` override, else the newer of `claude --version`
+  and the npm registry's `@anthropic-ai/claude-code/latest`, else the pinned constant. venus has no
+  `claude` CLI, and the API rejects a version below the model's floor. See
+  `references/claude-subscription-oauth.md`.
 - **Cutover:** load the DB the evening after Gordon's morning run, and let the next 07:00 timer fire
   be the first venus run. Keep Gordon's cron paused, not removed, for 2 verified days. That pause is
   the fallback (`timer disable`, then `cron resume`), and it costs only the venus days' reads.
 - **systemd behaviour,** checked on uranus with throwaway user units:
   - With `SuccessExitStatus=1`, an exit of 1 gives `ExecStopPost` the values `SERVICE_RESULT=success` and `EXIT_STATUS=1`.
     After that, `show -p ExecMainStatus` reads 0, so judge a day's outcome with `runs`, not the unit status.
-  - A `Persistent=true` timer enabled for the first time does not fire for a slot that has already passed today.
+  - A `Persistent=true` timer enabled for the first time does not fire for a slot that has already passed today. This holds only while it has no stamp file. A timer that has ever fired catches up at once when it is re-enabled after its slot. So before `timer enable`, check that `status`'s `timer.last_trigger` is empty.
 
 ## Moving judgement into Pluto (Orion precedent)
 
@@ -211,7 +218,23 @@ still send them, and `parseRegimeRead`/`parseAssetRead` accept any past date. So
 has its own `date` key, or a `symbol` that is not the run's market, reject it with a fixable
 error (`DATE_SET_BY_PLUTO` / `SYMBOL_SET_BY_PLUTO` in `src/agent/`) before calling `runRead*`.
 Without this, a run can backdate a read, supersede history, and still report `completed`. Apply
-the same rule to any new submit tool.
+the same rule to any new submit tool. Keep every submit tool's input flat (scalar fields named like
+the DB columns) and count rejections per response, not per call. Nested objects get garbled by
+opus, and a per-call counter ends the run before the model sees the error.
 
-The subscription-OAuth request recipe and its pitfalls (identity block, the disguised 429, what
-server tools need, a probe) are in `references/claude-subscription-oauth.md`.
+Lessons from the first live runs (2026-11-29, opus-5-5):
+- Keep custom submit-tool schemas FLAT (scalar fields like `catalyst_score`/`catalyst_rationale`). With nested
+  objects, 40% of submit turns leaked tool-call markup into strings (`"\n<parameter name=\"score\">0"`) or split
+  one read into one call per field; the flat schema took it to 0/49.
+- Count submit rejections per model RESPONSE, not per call, or a fragmented response hits the limit before the
+  model ever sees an error.
+- Every model request needs its own wall-clock deadline (`REQUEST_TIMEOUT_MS`, 5 min): one streamed request stalled
+  1 h 50 m with the SDK's timeout in place.
+- The API enforces a minimum Claude Code version per model (`400 ... version 2.1.280 or newer is required`); the
+  local `claude` CLI on uranus is stale, so the version is the newer of `claude --version` and npm latest.
+- A shadow-day script exists: `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]`
+  (scratch under `workspace/pluto/ret208-shadow`, aborts if Gordon's run for the day is missing).
+
+The subscription-OAuth request recipe and its pitfalls are in `references/claude-subscription-oauth.md`.
+It covers the identity block, the disguised 429, the per-model version floor, what server tools
+need, submit-tool design, the cost per run, and a probe.
