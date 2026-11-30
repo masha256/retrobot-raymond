@@ -1,0 +1,339 @@
+# Review package: ff28a4c..HEAD
+
+## Commits
+a0b3ecb feat(cli): data set --manual-only, --by, --dry-run (RET-246)
+
+## Files changed
+ src/cli/commands/data.ts |  85 ++++++++++++++++++++++++------
+ tests/cli/cli.test.ts    | 134 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 203 insertions(+), 16 deletions(-)
+
+## Diff
+diff --git a/src/cli/commands/data.ts b/src/cli/commands/data.ts
+index ad7d134..897cd69 100644
+--- a/src/cli/commands/data.ts
++++ b/src/cli/commands/data.ts
+@@ -1,17 +1,18 @@
+ import { join } from 'node:path';
+ import type { Command } from 'commander';
+ import { listAssetIds, loadAsset } from '../../config/load.js';
+ import { decideAnomaly, listAnomalies, type Anomaly } from '../../db/anomalies.js';
+ import { confirmObservation, getObservationsByIds, insertObservation, listActiveObservations, rejectObservation } from '../../db/observations.js';
+ import { compareUsd, type UsdComparison } from '../../db/prices.js';
+ import { rebuildPriceLevels, type RebuildResult } from '../../db/priceLevels.js';
++import { getRegistryRow } from '../../db/registry.js';
+ import { purgeMetrics, purgePrices, type PurgePricesResult, type PurgeResult } from '../../db/purge.js';
+ import { repriceAsset, type RepriceResult } from '../../db/reprice.js';
+ import { rebuildSupplyLevels, type SupplyRebuildResult } from '../../db/supplyLevels.js';
+ import { describeSources } from '../../ingest/describe.js';
+ import { backfillTokens, type BackfillTokensResult } from '../../ingest/tokenBackfill.js';
+ import { lockHolder, withRunLock } from '../../app/lock.js';
+ import { hasSources } from '../../ingest/plan.js';
+ import { fetchAsset, type FetchResult } from '../../ingest/run.js';
+ import { disclosedProvenance } from '../../provenance/locator.js';
+ import type { SourceType } from '../../report/sourceTypes.js';
+@@ -26,23 +27,50 @@ interface FetchOpts {
+   json?: boolean;
+ }
+ 
+ interface SetOpts {
+   at?: string;
+   periodDays?: string;
+   detail?: string;
+   provisional?: boolean;
+   citation?: string;
+   quote?: string;
++  by?: string;
++  dryRun?: boolean;
++  manualOnly?: boolean;
+   json?: boolean;
+ }
+ 
++/**
++ * `data set --manual-only`'s guard (the remote write's): a cited, confirmed disclosure of a level metric with no
++ * source, at a past instant. Runs before the flow / --period-days checks, so a flow is `flow_not_allowed` here.
++ */
++function manualOnlyGuard(metric: string, def: { type: string; source?: unknown }, opts: SetOpts, now: Date): void {
++  if (def.source !== undefined) {
++    throw new OrionError('not_manual_metric', `--manual-only: metric "${metric}" has a source (fetched); only a metric with no source takes a hand-entered disclosure`);
++  }
++  if (def.type === 'flow' || opts.periodDays !== undefined) {
++    throw new OrionError('flow_not_allowed', `--manual-only: metric "${metric}" is a ${def.type} metric${opts.periodDays !== undefined ? ' and --period-days is given' : ''}; only a level or schedule metric without --period-days is accepted`);
++  }
++  if (opts.provisional) {
++    throw new OrionError('provisional_not_allowed', '--manual-only: drop --provisional; a remote write records an approved figure, always confirmed');
++  }
++  if (opts.at === undefined) throw new OrionError('at_required', '--manual-only: pass --at <iso>, the instant the figure was disclosed');
++  const at = Date.parse(opts.at);
++  if (Number.isNaN(at)) throw new OrionError('invalid_at', `--manual-only: --at "${opts.at}" is not an ISO instant`);
++  if (at > now.getTime()) throw new OrionError('at_in_future', `--manual-only: --at ${opts.at} is later than now (${now.toISOString()})`);
++  if (!opts.citation?.startsWith('https://')) {
++    throw new OrionError('citation_not_https', '--manual-only: pass --citation <url>, an https:// link to the disclosure');
++  }
++  if (!opts.quote?.trim()) throw new OrionError('quote_required', '--manual-only: pass --quote <text>, the disclosure\'s words, not blank');
++}
++
+ const collect = (value: string, previous: string[]): string[] => [...previous, value];
+ 
+ /** `data reprice`'s exit when a row is refused (distinct from 1, an error): the refused rows are still listed. */
+ export const REPRICE_REFUSED_EXIT = 3;
+ 
+ const anomalyLine = (a: Anomaly): string =>
+   `#${a.id}  ${a.status}  ${a.severity}  ${a.kind}  ${a.metricKey || '(source)'}  ${a.dedupeKey}  x${a.occurrences}  last seen ${a.lastSeenAt}${a.note ? `  note: ${a.note}` : ''}`;
+ 
+ 
+ function positiveDays(text: string | undefined, label: string): number | undefined {
+@@ -166,53 +194,78 @@ export function registerData(program: Command, ctx: CliContext): void {
+ 
+   data
+     .command('set <asset> <metric> <value>')
+     .description('record one observation')
+     .option('--at <iso>', 'observed-at timestamp (default: now). For schedule metrics this is the effective date')
+     .option('--period-days <n>', 'for flow metrics: days covered, ending at --at')
+     .option('--detail <text>', 'where the number came from')
+     .option('--provisional', 'store as provisional (requires --citation)')
+     .option('--citation <url>', 'citation url')
+     .option('--quote <text>', 'quoted source text')
++    .option('--by <who>', 'who approved the figure, recorded as the provenance approved_by (default: user (data set))')
++    .option('--dry-run', 'run every check (the registry too), print the row it would insert, write nothing')
++    .option(
++      '--manual-only',
++      'the remote write\'s guard: refuse a metric with a source, a flow or --period-days, --provisional, a missing/invalid/future --at, ' +
++        'a non-https --citation, a blank --quote, or an asset not in the registry (or missing)',
++    )
+     .option('--json', 'JSON output')
+     .action(async (assetId: string, metric: string, value: string, opts: SetOpts) => {
+       const { config, hash } = loadAsset(ctx.configRoot, assetId);
+       const def = config.metrics[metric];
+       if (!def) throw new OrionError('unknown_metric', `metric "${metric}" is not defined in assets/${assetId}.yaml`);
++      if (opts.manualOnly) manualOnlyGuard(metric, def, opts, ctx.now());
++      if (opts.by !== undefined && !opts.by.trim()) throw new OrionError('by_required', '--by: pass who approved the figure, not blank');
+       if (def.type === 'flow' && opts.periodDays === undefined) {
+         throw new OrionError(
+           'missing_period_days',
+           `metric "${metric}" is a flow: pass --period-days <n>, the number of days the value covers, ending at --at`,
+         );
+       }
+       if (def.type !== 'flow' && opts.periodDays !== undefined) {
+         throw new OrionError('unexpected_period_days', `metric "${metric}" is a ${def.type} metric: --period-days applies only to flow metrics`);
+       }
+       const nowIso = ctx.now().toISOString();
+       // A figure typed in by hand is a disclosure (its origin reads `manual`; there is no --source since 0006): its
+       // provenance is the citation, so --citation is required (spec §3: citation_url NOT NULL when method = disclosed).
+-      const provenance = disclosedProvenance(hash, { citationUrl: opts.citation, approvedBy: 'user (data set)', approvedAt: nowIso });
+-      const o = await withDb(ctx, async (db) =>
+-        await insertObservation(db, {
+-          assetId,
+-          metricKey: metric,
+-          observedAt: opts.at ?? nowIso,
+-          periodDays: opts.periodDays === undefined ? null : parseNumber(opts.periodDays, '--period-days'),
+-          value: parseNumber(value, 'value'),
+-          sourceDetail: opts.detail ?? null,
+-          status: opts.provisional ? 'provisional' : 'confirmed',
+-          citationUrl: opts.citation ?? null,
+-          quotedText: opts.quote ?? null,
+-          fetchedAt: nowIso,
+-          provenance,
+-        }),
+-      );
++      const provenance = disclosedProvenance(hash, { citationUrl: opts.citation, approvedBy: opts.by ?? 'user (data set)', approvedAt: nowIso });
++      const input = {
++        assetId,
++        metricKey: metric,
++        observedAt: opts.at ?? nowIso,
++        periodDays: opts.periodDays === undefined ? null : parseNumber(opts.periodDays, '--period-days'),
++        value: parseNumber(value, 'value'),
++        sourceDetail: opts.detail ?? null,
++        status: opts.provisional ? ('provisional' as const) : ('confirmed' as const),
++        citationUrl: opts.citation ?? null,
++        quotedText: opts.quote ?? null,
++        fetchedAt: nowIso,
++        provenance,
++      };
++      const o = await withDb(ctx, async (db) => {
++        if (opts.manualOnly) {
++          const row = await getRegistryRow(db, assetId);
++          if (row === null || row.state === 'missing') {
++            throw new OrionError(
++              'asset_not_registered',
++              `--manual-only: asset "${assetId}" ${row === null ? 'has no registry row' : 'is missing from the registry (its YAML left the release)'}; only a registered asset takes a disclosure`,
++            );
++          }
++        }
++        return opts.dryRun ? null : await insertObservation(db, input);
++      });
++      if (o === null) {
++        output(ctx, opts.json, { dryRun: true, observation: input }, () => [
++          `would record: ${assetId} ${metric} = ${input.value} at ${input.observedAt} (${input.status}) ${input.citationUrl}`,
++        ]);
++        return;
++      }
+       output(ctx, opts.json, o, () => [`recorded #${o.id}: ${assetId} ${metric} = ${o.value} at ${o.observedAt} (${o.status})`]);
+     });
+ 
+   data
+     .command('confirm <obs_id>')
+     .option('--json', 'JSON output')
+     .action(async (id: string, opts: { json?: boolean }) => {
+       const n = parseNumber(id, 'obs_id');
+       const o = await withDb(ctx, async (db) => {
+         const [row] = await getObservationsByIds(db, [n]);
+diff --git a/tests/cli/cli.test.ts b/tests/cli/cli.test.ts
+index aa55bbe..bc8d422 100644
+--- a/tests/cli/cli.test.ts
++++ b/tests/cli/cli.test.ts
+@@ -159,20 +159,154 @@ describe('orion cli', () => {
+       method: 'disclosed', sourceType: 'disclosure', chain: null, codeVersion: 'dev', configHash: expect.any(String),
+       locator: { citation_url: 'https://example.com/p', approved_by: 'user (data set)', approved_at: new Date(AS_OF).toISOString() },
+     });
+     const p = JSON.parse(await orion('data', 'set', 'mini', 'revenue_run_rate_usd', '1200', '--at', '2026-06-20', '--provisional', '--citation', 'https://example.com/post', '--json'));
+     const c = JSON.parse(await orion('data', 'confirm', String(p.id), '--json'));
+     expect((await getProvenanceByIds(testDb(), [c.id]))[0]).toMatchObject({
+       method: 'disclosed', sourceType: 'disclosure', locator: { citation_url: 'https://example.com/post', approved_by: 'user (data confirm)', approved_at: new Date(AS_OF).toISOString() },
+     });
+   });
+ 
++  describe('data set --manual-only / --by / --dry-run', () => {
++    const BASE = [
++      'data', 'set', 'mini', 'revenue_run_rate_usd', '200000000', '--at', '2026-06-20T00:00:00.000Z',
++      '--citation', 'https://x.com/a/status/1', '--quote', 'crossed $200m', '--manual-only', '--by', 'raymond', '--json',
++    ];
++    type Change = { metric?: string; at?: string; citation?: string; quote?: string; by?: string; drop?: string; extra?: string[] };
++    const build = (c: Change = {}): string[] => {
++      const args = [...BASE];
++      if (c.metric !== undefined) args[3] = c.metric;
++      for (const [flag, v] of [['--at', c.at], ['--citation', c.citation], ['--quote', c.quote], ['--by', c.by]] as const) {
++        if (v !== undefined) args[args.indexOf(flag) + 1] = v;
++      }
++      if (c.drop !== undefined) args.splice(args.indexOf(c.drop), 2);
++      return [...args, ...(c.extra ?? [])];
++    };
++    const observationCount = async (): Promise<number> =>
++      (await testDb().one<{ n: number }>('SELECT count(*)::int AS n FROM observations'))!.n;
++
++    beforeEach(async () => {
++      await orion('asset', 'registry', 'seed', '--all', '--reason', 't', '--by', 'mike');
++    });
++
++    it('--manual-only writes a confirmed disclosure with --by as approved_by', async () => {
++      const o = JSON.parse(await orion(...BASE));
++      expect(o).toMatchObject({ status: 'confirmed', citationUrl: 'https://x.com/a/status/1', value: 200000000, quotedText: 'crossed $200m' });
++      expect((await getProvenanceByIds(testDb(), [o.id]))[0]).toMatchObject({
++        method: 'disclosed', sourceType: 'disclosure', locator: { approved_by: 'raymond', citation_url: 'https://x.com/a/status/1' },
++      });
++      const shown = JSON.parse(await orion('data', 'show', 'mini', 'revenue_run_rate_usd', '--json'));
++      expect(shown[0]).toMatchObject({ id: o.id, value: 200000000 });
++    });
++
++    it('re-running at the same --at supersedes, one active row', async () => {
++      const first = JSON.parse(await orion(...BASE));
++      const args = build();
++      args[4] = '210000000';
++      const second = JSON.parse(await orion(...args));
++      const shown = JSON.parse(await orion('data', 'show', 'mini', 'revenue_run_rate_usd', '--json'));
++      expect(shown).toHaveLength(1);
++      expect(shown[0]).toMatchObject({ id: second.id, value: 210000000 });
++      const [old] = await getObservationsByIdsSql([first.id]);
++      expect(old.superseded_by).toBe(second.id);
++    });
++
++    async function getObservationsByIdsSql(ids: number[]): Promise<{ id: number; superseded_by: number | null }[]> {
++      return await testDb().all<{ id: number; superseded_by: number | null }>(
++        'SELECT id::int AS id, superseded_by::int AS superseded_by FROM observations WHERE id = ANY($1::bigint[]) ORDER BY id', [ids],
++      );
++    }
++
++    it('--dry-run writes nothing and prints the row', async () => {
++      const before = await observationCount();
++      const r = JSON.parse(await orion(...BASE, '--dry-run'));
++      expect(r).toMatchObject({
++        dryRun: true,
++        observation: {
++          assetId: 'mini', metricKey: 'revenue_run_rate_usd', value: 200000000, status: 'confirmed',
++          citationUrl: 'https://x.com/a/status/1', quotedText: 'crossed $200m', observedAt: '2026-06-20T00:00:00.000Z',
++          provenance: { method: 'disclosed', locator: { approved_by: 'raymond' } },
++        },
++      });
++      expect(await observationCount()).toBe(before);
++      // The text form.
++      expect(await orion(...BASE.filter((a) => a !== '--json'), '--dry-run')).toBe(
++        'would record: mini revenue_run_rate_usd = 200000000 at 2026-06-20T00:00:00.000Z (confirmed) https://x.com/a/status/1',
++      );
++      // Without --manual-only too.
++      await orion(...BASE.filter((a) => a !== '--manual-only'), '--dry-run');
++      expect(await observationCount()).toBe(before);
++      // A dry run after a real write leaves the real row active.
++      const real = JSON.parse(await orion(...BASE));
++      const after = await observationCount();
++      await orion(...BASE, '--dry-run');
++      expect(await observationCount()).toBe(after);
++      expect((await getObservationsByIdsSql([real.id]))[0].superseded_by).toBeNull();
++    });
++
++    it.each<[string, Change & { sourced?: boolean }, string]>([
++      ['a sourced metric', { metric: 'price_usd', sourced: true }, 'not_manual_metric'],
++      ['a flow', { metric: 'flow_usd.fees', extra: ['--period-days', '30'] }, 'flow_not_allowed'],
++      ['a flow without --period-days', { metric: 'flow_usd.fees' }, 'flow_not_allowed'],
++      ['--period-days on a level', { extra: ['--period-days', '30'] }, 'flow_not_allowed'],
++      ['--provisional', { extra: ['--provisional'] }, 'provisional_not_allowed'],
++      ['no --at', { drop: '--at' }, 'at_required'],
++      ['a bad --at', { at: 'yesterday' }, 'invalid_at'],
++      ['a future --at', { at: new Date(Date.parse(AS_OF) + 86_400_000).toISOString() }, 'at_in_future'],
++      ['an http citation', { citation: 'http://x.com/a' }, 'citation_not_https'],
++      ['no citation', { drop: '--citation' }, 'citation_not_https'],
++      ['a blank quote', { quote: '   ' }, 'quote_required'],
++      ['no quote', { drop: '--quote' }, 'quote_required'],
++    ])('--manual-only refuses %s', async (_n, change, code) => {
++      if (change.sourced) {
++        // A constant source: the brief's http_json is refused by asset validation for a required metric like price_usd.
++        const plain = 'price_usd: { type: level, unit: usd, staleness_days: 3, critical: true }';
++        const yaml = MINI_ASSET_YAML.replace(
++          plain,
++          'price_usd: { type: level, unit: usd, staleness_days: 3, critical: true, source: { type: constant, value: 1, note: test } }',
++        );
++        expect(yaml).not.toBe(MINI_ASSET_YAML);
++        writeFileSync(join(home, 'assets', 'mini.yaml'), yaml);
++      }
++      const before = await observationCount();
++      await expect(orion(...build(change))).rejects.toThrow(expect.objectContaining({ code }));
++      expect(await observationCount()).toBe(before);
++    });
++
++    it('--manual-only refuses an unregistered or missing asset and accepts a paused one', async () => {
++      writeFileSync(join(home, 'assets', 'two.yaml'), MINI_ASSET_YAML.replace('id: mini', 'id: two'));
++      const two = build();
++      two[2] = 'two';
++      await expect(orion(...two)).rejects.toThrow(expect.objectContaining({ code: 'asset_not_registered' }));
++      // Also under --dry-run: the registry check runs.
++      await expect(orion(...two, '--dry-run')).rejects.toThrow(expect.objectContaining({ code: 'asset_not_registered' }));
++      expect(await observationCount()).toBe(0);
++      await orion('asset', 'pause', 'mini', '--reason', 't', '--by', 'mike');
++      expect(JSON.parse(await orion(...BASE))).toMatchObject({ status: 'confirmed', value: 200000000 });
++      await testDb().run("UPDATE asset_registry SET state = 'missing', paused_from = NULL WHERE asset_id = 'mini'");
++      const before = await observationCount();
++      await expect(orion(...BASE)).rejects.toThrow(expect.objectContaining({ code: 'asset_not_registered' }));
++      expect(await observationCount()).toBe(before);
++    });
++
++    it('--by blank is refused; without the new flags approved_by stays "user (data set)"', async () => {
++      await expect(orion(...build({ by: '  ' }))).rejects.toThrow(expect.objectContaining({ code: 'by_required' }));
++      await expect(orion(...build({ by: '' }))).rejects.toThrow(expect.objectContaining({ code: 'by_required' }));
++      expect(await observationCount()).toBe(0);
++      const o = JSON.parse(await orion('data', 'set', 'mini', 'revenue_run_rate_usd', '5', '--at', '2026-06-20T00:00:00.000Z', '--citation', 'https://x.com/a/status/1', '--json'));
++      expect((await getProvenanceByIds(testDb(), [o.id]))[0]).toMatchObject({ locator: { approved_by: 'user (data set)' } });
++      // --by without --manual-only sets approved_by as well.
++      const b = JSON.parse(await orion('data', 'set', 'mini', 'revenue_run_rate_usd', '6', '--at', '2026-06-21T00:00:00.000Z', '--citation', 'https://x.com/a/status/1', '--by', 'mike', '--json'));
++      expect((await getProvenanceByIds(testDb(), [b.id]))[0]).toMatchObject({ locator: { approved_by: 'mike' } });
++    });
++  });
++
+   it('data confirm works when the asset YAML is gone or invalid: the row keeps its own config hash', async () => {
+     const yaml = join(home, 'assets', 'mini.yaml');
+     for (const [what, damage] of [['gone', () => rmSync(yaml)], ['invalid', () => writeFileSync(yaml, 'id: mini\nmetrics: [not, a, map]\n')]] as const) {
+       writeFileSync(yaml, MINI_ASSET_YAML);
+       // A provisional row keeps its own config hash: the confirm copies the row's provenance and never loads the YAML.
+       const p = JSON.parse(await orion('data', 'set', 'mini', 'revenue_run_rate_usd', '1200', '--at', what === 'gone' ? '2026-06-20' : '2026-06-22', '--provisional', '--citation', 'https://example.com/post', '--json'));
+       const [{ configHash }] = await getProvenanceByIds(testDb(), [p.id]);
+       damage();
+       const c = JSON.parse(await orion('data', 'confirm', String(p.id), '--json'));
+       expect(c, what).toMatchObject({ status: 'confirmed', value: 1200 });

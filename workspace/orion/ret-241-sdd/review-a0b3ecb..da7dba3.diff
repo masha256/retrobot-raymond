@@ -1,0 +1,370 @@
+# Review package: a0b3ecb..HEAD
+
+## Commits
+da7dba3 feat(orion-remote): data set verb for cited disclosures on prod/stage (RET-247)
+
+## Files changed
+ docs/ops/daemon.md                          |   2 +
+ docs/ops/deploy.md                          |   4 ++
+ scripts/provision/files/orion-remote        |  45 +++++++++++-
+ scripts/provision/test/test_orion_remote.py | 107 ++++++++++++++++++++++++++++
+ 4 files changed, 157 insertions(+), 1 deletion(-)
+
+## Diff
+diff --git a/docs/ops/daemon.md b/docs/ops/daemon.md
+index 27ecf5f..437778d 100644
+--- a/docs/ops/daemon.md
++++ b/docs/ops/daemon.md
+@@ -128,20 +128,22 @@ is empty and prints what it activates.
+ ## Logs and diagnostics (`orion-remote`, from uranus)
+ 
+ ```
+ ssh -i ~/.ssh/orion-prod_ed25519 -o IdentitiesOnly=yes orion-prod@192.168.0.12 <verb>     # or orion-stage / orion-stage_ed25519
+ status [--json]          # env, host, current release, postgres, heartbeat, registry, last 10 jobs, next slots, soak, last nightly
+ logs [n]                 # the last n lines of ~/home/daemon.log (default 200, at most 2000)
+ jobs [--since <iso>]     # the job list (JSON)
+ dev-queue [n]            # the watcher's dev queue (~/home/disclosure/dev-queue.md)
+ report yield [<a>] [--day <d>] | data anomalies [<a>] [--all] | data sources <a> | data show <a> [<metric>]
+                          # report yield prints `report yield --json`: from Phase 2 the v2 object, without the v1 keys (no --legacy here)
++data set <a> <metric> --value <n> --observed-at <d> --citation <https url> --quote '<text>' [--note '<text>'] [--for <who>] [--dry-run]
++                         # a cited disclosure (RET-241; orion-host.sh re-run + this release): orion data set --manual-only --by raymond
+ proposals list [<a>] [--all] | agent runs list [<a>] | inbox <a>
+ confirm|reject <id> | approve <id> [note] | decline|ack|resolve <id> <note>
+ job run-now <kind> [asset] [--slot <iso>]   # enqueues; nightly_report needs --slot (the slot to report again)
+ refresh-staging          # stage only: job run-now staging_refresh
+ refresh-staging --stdin <sha256> < dump   # stage only: restore an uploaded pg_dump -Fc dump (below); waits for the job
+ load-prod --stdin <sha256> < dump         # prod only, once: the cutover's initial load into an empty prod (deploy.md)
+ sql-ro "<one SELECT>"    # orion db query-ro as orion_<env>_ro (read-only, 30 s, one statement, no backslash); stage from RET-41's orion-host.sh re-run
+ ```
+ 
+ `daemon.log` lines are `<ISO> <text>`: `queued job <id> <kind> [asset] slot <iso>`, `job <id> <kind> started (attempt
+diff --git a/docs/ops/deploy.md b/docs/ops/deploy.md
+index 54e0563..3c3f731 100644
+--- a/docs/ops/deploy.md
++++ b/docs/ops/deploy.md
+@@ -1262,14 +1262,18 @@ purges the re-fetched rows; the backfill finds nothing missing).
+ 
+ ## The ssh verbs (any release)
+ 
+ ```
+ ssh orion-<env> status [--json]       # release, heartbeat, registry, last jobs, next slots, soak, last nightly
+ ssh orion-<env> logs [n]              # daemon.log
+ ssh orion-<env> jobs [--since <iso>]
+ ssh orion-stage refresh-staging       # restore prod's latest dump into staging now (docs/ops/daemon.md)
+ ssh orion-stage refresh-staging --stdin <sha256> < x.dump   # restore an uploaded pg_dump -Fc dump; waits for the job
+ ssh orion-prod load-prod --stdin <sha256> < x.dump          # prod's one-time initial load (empty prod only); waits for the job
++ssh orion-<env> data set <a> <metric> --value <n> --observed-at <d> --citation <https url> --quote '<text>' [--note '<text>'] [--for <who>] [--dry-run]   # a cited disclosure (RET-241); orion-host.sh re-run + this release
+ ```
+ 
++`data set`: single-quote the quote and the note in the ssh command (orion-remote re-splits it with shlex; nothing is
++expanded). A re-run with the same `--observed-at` supersedes the earlier row.
++
+ If an orion-remote call died between drain and restart (ssh dropped), the next call of any verb recovers: it undrains,
+ restarts the daemon and prints `recovered ...`.
+diff --git a/scripts/provision/files/orion-remote b/scripts/provision/files/orion-remote
+index b404be5..c4e3579 100755
+--- a/scripts/provision/files/orion-remote
++++ b/scripts/provision/files/orion-remote
+@@ -21,20 +21,24 @@ Verbs (anything else: exit 64):
+                                   last, ~/releases/<tag>/.installed (tag, sha256); a tag dir without it is re-installed
+   switch <tag> [--breaking]       drain (skipped, unit stopped, when the unit is not active or the heartbeat is stale),
+                                   (pg_dump,) stop the old daemon, migrate, repoint ~/current, restart, wait for the
+                                   heartbeat; refuses a release without .installed; logs breaking=0|1 (and dump=)
+   rollback                        back to the `from` of the last switch in ~/deploys.log; refuses after breaking=1
+ An install/switch/rollback that dies between drain and restart leaves ~/.deploy-pending; the next orion-remote call
+ undrains and restarts the daemon, logs `recovered ...` to deploys.log and prints it (M-11).
+   status [--json] | logs [n] | jobs [--since <iso>] | dev-queue [n]
+   report yield [<a>] [--day <d>] | data anomalies [<a>] [--all] | data sources <a> | data show <a> [<metric>]
+   data compare-usd <a> [--days <1..400>]                       read-only
++  data set <a> <metric> --value <n> --observed-at <YYYY-MM-DD> --citation <https url> --quote <text>
++           [--note <text>] [--for <who>] [--dry-run]
++                                  records a cited disclosure (confirmed): orion data set ... --manual-only --by raymond;
++                                  Orion refuses a metric with a source, a flow, a future date, an unregistered asset
+   data purge <a> --metrics <k1,k2,...> [--source-type <rung>] [--yes]
+                                   a dry run without --yes; --yes exports the rows to ~/home/purged/, then deletes;
+                                   <rung> one of the nine source types (RUNGS)
+   data reprice <a> [--from <YYYY-MM-DD>] [--yes]
+                                   a dry run without --yes; --yes exports the rows to ~/home/repriced/, then rewrites the
+                                   CoinGecko-priced flow values from chain prices (one transaction per day); exit 3
+                                   when any row is refused (dry run and --yes; the refused rows are still listed)
+   data rebuild-price-levels <a> [--yes]
+                                   a dry run without --yes; --yes writes chain-priced price_usd/diem_price_usd rows over
+                                   the CoinGecko ones (deletes nothing); exit 3 when any row is refused (dry run and
+@@ -100,20 +104,21 @@ UPLOADED_DUMP = ('home', 'incoming', 'staging-refresh.dump')
+ # load-prod --stdin's file (prod's one-time initial load, I-2): src/daemon/jobs/stagingRefresh.ts PROD_LOAD_DUMP.
+ PROD_LOAD_DUMP = ('home', 'incoming', 'prod-initial-load.dump')
+ PG_CUSTOM_MAGIC = b'PGDMP'
+ SQL_OUTPUT_CAP = 1024 * 1024
+ DRAIN_WAIT = '30m'
+ HEARTBEAT_TIMEOUT_S = 60.0
+ POLL_S = 2.0
+ KEEP_RELEASES = 5
+ LOGS_DEFAULT, LOGS_MAX = 200, 2000
+ TEXT_MAX = 2000
++CITATION_MAX = 500  # data set --citation
+ 
+ # The job kinds `orion job run-now` takes (src/db/jobs.ts JOB_KINDS; tests/release/orionRemote.test.ts checks them).
+ JOB_KINDS = ('refresh', 'nightly_report', 'levels', 'snapshot_push', 'disclosure_watch', 'staging_refresh', 'retention', 'backfill')
+ # The nine source types (rungs) of observations.source_type: src/db/pg/migrations/0004_provenance.sql's CHECK
+ # (src/db/purge.ts SOURCE_TYPES; tests/release/orionRemote.test.ts checks them).
+ RUNGS = ('contract_state', 'log_scan', 'first_party_api', 'pool_scan', 'disclosure', 'derived', 'constant', 'market_data',
+          'third_party')
+ METRICS_MAX = 20  # items in a --metrics list
+ REFS_MAX = 40     # items in a --refs list (prices.yaml has 17 refs)
+ DAYS_MAX = 400    # --backfill-days, --days
+@@ -126,20 +131,22 @@ METRIC_RE = re.compile(r'^[a-z0-9_.]{1,64}$')
+ # A prices.yaml token ref: eip155:<chain>/0x<address>, hyperliquid:spot/@107 (HYPE: '@'), solana:mainnet/<base58 mint>
+ # (PUMP: upper case). Never a leading '-' (refused separately, so an item can't pose as an option).
+ REF_RE = re.compile(r'^[A-Za-z0-9:/._@-]{1,120}$')
+ WHO_RE = re.compile(r'^[A-Za-z0-9._][A-Za-z0-9._-]{0,31}$')
+ DAY_RE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+ # `data purge-prices --source`: the one price source Phase 3 R2 deletes.
+ PRICE_SOURCE_RE = re.compile(r'^coingecko$')
+ ISO_RE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\.[0-9]{1,3})?)?(Z|[+-][0-9]{2}:[0-9]{2})?)?$')
+ COUNT_RE = re.compile(r'^[0-9]{1,4}$')
+ RUNG_RE = re.compile('^(' + '|'.join(RUNGS) + ')$')
++# data set --value: a plain non-negative decimal (no sign, exponent, NaN, Infinity, or leading zeros).
++VALUE_RE = re.compile(r'^(0|[1-9][0-9]{0,14})(\.[0-9]{1,12})?$')
+ 
+ 
+ class Refused(Exception):
+     """A usage refusal: printed as `orion-remote: <message>`, exit 64."""
+ 
+ 
+ class Failed(Exception):
+     """An operational failure (install, switch, rollback): printed as `orion-remote: <message>`, exit 1."""
+ 
+ 
+@@ -298,20 +305,44 @@ def pattern(regex, what):
+ 
+ 
+ def count(lo, hi, what):
+     def check(v):
+         if not COUNT_RE.fullmatch(v) or not lo <= int(v) <= hi:
+             raise Refused(f'{what} must be a number from {lo} to {hi}')
+         return v
+     return check
+ 
+ 
++def past_day(v):
++    """--observed-at: YYYY-MM-DD, a real calendar day, not after today UTC."""
++    if not DAY_RE.fullmatch(v):
++        raise Refused(f'bad --observed-at: expected {DAY_RE.pattern}')
++    try:
++        day = datetime.date.fromisoformat(v)
++    except ValueError:
++        raise Refused('bad --observed-at: not a calendar day') from None
++    if day > utc_now().date():
++        raise Refused('--observed-at is in the future')
++    return v
++
++
++def https_url(v):
++    """--citation: https://..., at most CITATION_MAX characters, no whitespace or control characters."""
++    if not v.startswith('https://') or len(v) <= len('https://'):
++        raise Refused('bad --citation: expected an https:// url')
++    if len(v) > CITATION_MAX:
++        raise Refused(f'--citation longer than {CITATION_MAX} characters')
++    if any(c.isspace() or ord(c) < 32 or c == '\x7f' for c in v):
++        raise Refused('--citation has whitespace or control characters')
++    return v
++
++
+ def metric_list(v):
+     """--metrics k1,k2,...: comma-separated (parse() refuses a repeated flag); no empty item, each METRIC_RE, <= 20."""
+     items = v.split(',')
+     if len(items) > METRICS_MAX:
+         raise Refused(f'--metrics takes at most {METRICS_MAX} metrics')
+     if any(i == '' for i in items):
+         raise Refused('--metrics has an empty item (k1,k2,... with no spaces)')
+     for i in items:
+         if not METRIC_RE.fullmatch(i):
+             raise Refused(f'bad metric in --metrics: expected {METRIC_RE.pattern}')
+@@ -481,21 +512,33 @@ def v_data(env, args):
+     if sub == 'rebuild-supply-levels':
+         usage = 'data rebuild-supply-levels <asset> [--yes] (a dry run without --yes)'
+         o = parse(rest, [('asset', ASSET, True)], {'--yes': None}, usage)
+         return passthrough(env, ['data', 'rebuild-supply-levels', o['asset']] + (['--yes'] if o.get('yes') else []) + ['--json'])
+     if sub == 'purge-prices':
+         usage = 'data purge-prices --source coingecko [--yes] (a dry run without --yes)'
+         o = parse(rest, (), {'--source': pattern(PRICE_SOURCE_RE, 'price source'), '--yes': None}, usage)
+         if 'source' not in o:
+             raise Refused(f'--source required (usage: {usage})')
+         return passthrough(env, ['data', 'purge-prices', '--source', o['source']] + (['--yes'] if o.get('yes') else []) + ['--json'])
+-    raise Refused('data: only "data anomalies", "data sources", "data show", "data compare-usd", "data purge", "data reprice", '
++    if sub == 'set':
++        usage = ('data set <asset> <metric> --value <n> --observed-at <YYYY-MM-DD> --citation <https url> --quote <text> '
++                 '[--note <text>] [--for <who>] [--dry-run]')
++        o = parse(rest, [('asset', ASSET, True), ('metric', pattern(METRIC_RE, 'metric'), True)],
++                  {'--value': pattern(VALUE_RE, 'value'), '--observed-at': past_day, '--citation': https_url,
++                   '--quote': text_value('quote'), '--note': NOTE, '--for': pattern(WHO_RE, 'name for --for'), '--dry-run': None}, usage)
++        for key, flag in (('value', '--value'), ('observed_at', '--observed-at'), ('citation', '--citation'), ('quote', '--quote')):
++            if key not in o:
++                raise Refused(f'{flag} required (usage: {usage})')
++        return passthrough(env, ['data', 'set', o['asset'], o['metric'], o['value'], '--at', f"{o['observed_at']}T00:00:00.000Z",
++                                 '--citation', o['citation'], '--quote', o['quote']] + opt(o, 'note', '--detail')
++                           + ['--manual-only', '--by', by_of(o)] + (['--dry-run'] if o.get('dry_run') else []) + ['--json'])
++    raise Refused('data: only "data anomalies", "data sources", "data show", "data compare-usd", "data set", "data purge", "data reprice", '
+                   '"data rebuild-price-levels", "data rebuild-supply-levels", "data purge-prices" (decisions are confirm/reject/ack/resolve)')
+ 
+ 
+ def v_proposals(env, args):
+     if args[:1] != ['list']:
+         raise Refused('proposals: only "proposals list [<asset>] [--all]" (decisions are approve/decline)')
+     o = parse(args[1:], [('asset', ASSET, False)], {'--all': None}, 'proposals list [<asset>] [--all]')
+     return passthrough(env, ['proposals', 'list'] + ([o['asset']] if 'asset' in o else []) + (['--all'] if o.get('all') else []) + ['--json'])
+ 
+ 
+diff --git a/scripts/provision/test/test_orion_remote.py b/scripts/provision/test/test_orion_remote.py
+index d02e52b..fe7070d 100644
+--- a/scripts/provision/test/test_orion_remote.py
++++ b/scripts/provision/test/test_orion_remote.py
+@@ -1,20 +1,21 @@
+ """Unit tests for scripts/provision/files/orion-remote (plan 1.5c Task 14).
+ 
+ Run: python3 -m unittest discover -s scripts/provision/test -p 'test_orion_remote.py'
+ 
+ Each test runs orion-remote as a subprocess the way sshd would (SSH_ORIGINAL_COMMAND, a clean environment) with
+ ORION_REMOTE_TEST=1, which lets a non-root caller point it at a temp HOME, a pretend Unix user and a directory of fake
+ tools (node, npm, psql, pg_dump, pg_isready, systemctl). Each fake appends what it was called with to calls.jsonl and
+ answers from behaviour.json. A "marker" fake for sh/bash/id/rm/touch on the PATH proves no caller text reached a shell.
+ """
+ 
++import datetime
+ import hashlib
+ import io
+ import json
+ import os
+ import shlex
+ import shutil
+ import subprocess
+ import sys
+ import tarfile
+ import tempfile
+@@ -901,20 +902,126 @@ class VerbTests(RemoteCase):
+         for cmd in ('reconcile', 'reconcile --yes', 'reconcile --allow-retire --yes --force'):
+             self.assertEqual(self.remote(cmd)[0], 64, cmd)
+ 
+     def test_exit_code_is_the_childs(self):
+         self.behave(node_exit=3)
+         rc, _out, _err = self.remote('inbox aero')
+         self.assertEqual(rc, 3)
+         self.assertEqual(self.log_lines()[-1].split(' ', 2)[2], 'inbox 2 exit 3')
+ 
+ 
++DS_Q = 'Venice just crossed $200m annualized revenue'
++DS_URL = 'https://x.com/ErikVoorhees/status/2125059544569274703'
++DS_BASE = (f'data set vvv revenue_run_rate_usd --value 200000000 --observed-at 2026-11-24 --citation {DS_URL} '
++           f'--quote {shlex.quote(DS_Q)}')
++
++
++def drop(cmd, flag):
++    """`cmd` without `flag` and the value after it (shlex words, re-joined with shlex.join)."""
++    words = shlex.split(cmd)
++    i = words.index(flag)
++    return shlex.join(words[:i] + words[i + 2:])
++
++
++class DataSetVerbTests(RemoteCase):
++    """data set: a cited disclosure (RET-241), passed through as `orion data set ... --manual-only --by ...`."""
++    def setUp(self):
++        super().setUp()
++        self.release(TAG, current=True)
++
++    last = VerbTests.last
++
++    def argv(self, value='200000000', day='2026-11-24', quote=DS_Q, tail=('--manual-only', '--by', 'raymond', '--json')):
++        return ['data', 'set', 'vvv', 'revenue_run_rate_usd', value, '--at', f'{day}T00:00:00.000Z',
++                '--citation', DS_URL, '--quote', quote, *tail]
++
++    def test_data_set_passes_through(self):
++        self.assertEqual(self.last(DS_BASE), self.argv())
++        self.assertEqual(self.last(DS_BASE + " --note 'Mike approved 2026-11-29' --for mike --dry-run"),
++                         self.argv(tail=('--detail', 'Mike approved 2026-11-29', '--manual-only', '--by', 'mike via raymond',
++                                         '--dry-run', '--json')))
++        self.assertEqual(self.last(DS_BASE.replace('200000000', '0.25')), self.argv(value='0.25'))  # a ratio
++        self.assertEqual(self.last(DS_BASE.replace('200000000', '0')), self.argv(value='0'))
++        # flag order is free: --quote first, --value last, same argv
++        reordered = (f'data set vvv revenue_run_rate_usd --quote {shlex.quote(DS_Q)} --citation {DS_URL} '
++                     '--observed-at 2026-11-24 --value 200000000')
++        self.assertEqual(self.last(reordered), self.argv())
++        self.assertEqual(self.log_lines()[-1].split(' ', 2)[2], 'data 12 ok')
++
++    def test_data_set_quote_survives_ssh_quoting(self):
++        q = """it's "200m"; $HOME `id` $(touch /tmp/x) \\ & | > 100%"""
++        argv = self.last(DS_BASE.replace(shlex.quote(DS_Q), shlex.quote(q)))
++        self.assertEqual(argv[argv.index('--quote') + 1], q)
++        self.assertEqual(argv, self.argv(quote=q))
++        # a newline inside quotes passes through too
++        argv = self.last(DS_BASE.replace(shlex.quote(DS_Q), shlex.quote('a\nb')))
++        self.assertEqual(argv[argv.index('--quote') + 1], 'a\nb')
++        self.assertFalse(os.path.exists(self.marker), 'caller text reached a shell')
++        log = '\n'.join(self.log_lines())
++        for text in ('200m', 'Venice', 'x.com', '200000000', 'revenue_run_rate_usd', 'vvv'):
++            self.assertNotIn(text, log)  # remote.log has no argument text
++
++    def test_data_set_refusals(self):
++        today = datetime.datetime.now(datetime.timezone.utc).date()
++        n = len(self.calls())
++        before = len(self.log_lines()) if os.path.exists(os.path.join(self.home, 'remote.log')) else 0
++        cmds = (
++            # value
++            *(DS_BASE.replace('--value 200000000', f'--value {v}')
++              for v in ('1e8', '-5', '007', 'NaN', 'Infinity', '200,000,000', '200000000.', '1' * 16, '0.' + '1' * 13, "''",
++                        '+5', '.5', "'1 '")),
++            # date
++            DS_BASE.replace('2026-11-24', (today + datetime.timedelta(days=1)).isoformat()),
++            DS_BASE.replace('2026-11-24', '2026-02-30'), DS_BASE.replace('2026-11-24', '2026-11-24T02:50:00Z'),
++            DS_BASE.replace('2026-11-24', '24/11/2026'),
++            # citation
++            DS_BASE.replace(DS_URL, 'http://x.com/a'), DS_BASE.replace(DS_URL, shlex.quote('https://x.com/a b')),
++            DS_BASE.replace(DS_URL, 'https://x.com/' + 'a' * 500), DS_BASE.replace(DS_URL, 'ftp://x'),
++            DS_BASE.replace(DS_URL, 'https://'), DS_BASE.replace(DS_URL, shlex.quote('https://x.com/a\nb')),
++            DS_BASE.replace(DS_URL, shlex.quote('https://x.com/a\tb')),
++            # quote, note, who
++            DS_BASE.replace(shlex.quote(DS_Q), shlex.quote('x' * 2001)), DS_BASE.replace(shlex.quote(DS_Q), "'   '"),
++            DS_BASE.replace(shlex.quote(DS_Q), shlex.quote('a\x1bb')),
++            DS_BASE + " --note ''", DS_BASE + " --for 'mike; id'",
++            # required flags, one at a time
++            *(drop(DS_BASE, f) for f in ('--value', '--observed-at', '--citation', '--quote')),
++            # parse() rules
++            DS_BASE + ' --value 1', DS_BASE + ' --by mike', DS_BASE + ' --provisional', DS_BASE + ' --manual-only',
++            DS_BASE + ' --at 2026-11-24', DS_BASE + ' --dry-run --dry-run', DS_BASE + ' extra',
++            DS_BASE.replace('vvv', 'VVV'), DS_BASE.replace('revenue_run_rate_usd', 'Revenue'), 'data set', 'data set vvv',
++        )
++        for cmd in cmds:
++            rc, _o, err = self.remote(cmd)
++            self.assertEqual(rc, 64, cmd)
++            self.assertTrue(err.startswith('orion-remote: '), (cmd, err))
++        self.assertEqual(len(self.calls()), n)  # node never ran
++        lines = self.log_lines()[before:]
++        self.assertEqual(len(lines), len(cmds))
++        for line in lines:
++            self.assertTrue(line.endswith(' refused'), line)
++            self.assertNotIn(DS_Q, line)
++            self.assertNotIn('Venice', line)
++        self.assertIn('--observed-at is in the future', self.remote(cmds[13])[2])
++        self.assertIn('not a calendar day', self.remote(cmds[14])[2])
++        self.assertIn('--quote required', self.remote(drop(DS_BASE, '--quote'))[2])
++        self.assertIn('--value required', self.remote(drop(DS_BASE, '--value'))[2])
++
++    def test_data_set_accepts_today(self):
++        today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
++        self.assertEqual(self.last(DS_BASE.replace('2026-11-24', today)), self.argv(day=today))
++
++    def test_data_unknown_sub_lists_set(self):
++        rc, _o, err = self.remote('data frob')
++        self.assertEqual(rc, 64)
++        self.assertIn('"data set"', err)
++
++
+ RUNGS = ('contract_state', 'log_scan', 'first_party_api', 'pool_scan', 'disclosure', 'derived', 'constant', 'market_data',
+          'third_party')  # src/db/pg/migrations/0004_provenance.sql's CHECK on observations.source_type
+ 
+ 
+ class Phase3VerbTests(RemoteCase):
+     """Phase 3 R0b: job run-now backfill, data purge, data compare-usd (multi-value args comma-separated: parse() refuses
+     a repeated flag)."""
+ 
+     def setUp(self):
+         super().setUp()

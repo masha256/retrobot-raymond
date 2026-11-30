@@ -1,0 +1,127 @@
+# Review package: da7dba3..HEAD
+
+## Commits
+38f159c fix(cli): data set looks metrics up as own properties; clearer flow_not_allowed; docstring (RET-241 final review)
+
+## Files changed
+ scripts/provision/files/orion-remote |  1 +
+ src/cli/commands/data.ts             | 10 +++++++---
+ tests/cli/cli.test.ts                |  8 ++++++++
+ 3 files changed, 16 insertions(+), 3 deletions(-)
+
+## Diff
+diff --git a/scripts/provision/files/orion-remote b/scripts/provision/files/orion-remote
+index c4e3579..e98cb6f 100755
+--- a/scripts/provision/files/orion-remote
++++ b/scripts/provision/files/orion-remote
+@@ -24,20 +24,21 @@ Verbs (anything else: exit 64):
+                                   heartbeat; refuses a release without .installed; logs breaking=0|1 (and dump=)
+   rollback                        back to the `from` of the last switch in ~/deploys.log; refuses after breaking=1
+ An install/switch/rollback that dies between drain and restart leaves ~/.deploy-pending; the next orion-remote call
+ undrains and restarts the daemon, logs `recovered ...` to deploys.log and prints it (M-11).
+   status [--json] | logs [n] | jobs [--since <iso>] | dev-queue [n]
+   report yield [<a>] [--day <d>] | data anomalies [<a>] [--all] | data sources <a> | data show <a> [<metric>]
+   data compare-usd <a> [--days <1..400>]                       read-only
+   data set <a> <metric> --value <n> --observed-at <YYYY-MM-DD> --citation <https url> --quote <text>
+            [--note <text>] [--for <who>] [--dry-run]
+                                   records a cited disclosure (confirmed): orion data set ... --manual-only --by raymond;
++                                  --note becomes the row's source_detail (passed as --detail);
+                                   Orion refuses a metric with a source, a flow, a future date, an unregistered asset
+   data purge <a> --metrics <k1,k2,...> [--source-type <rung>] [--yes]
+                                   a dry run without --yes; --yes exports the rows to ~/home/purged/, then deletes;
+                                   <rung> one of the nine source types (RUNGS)
+   data reprice <a> [--from <YYYY-MM-DD>] [--yes]
+                                   a dry run without --yes; --yes exports the rows to ~/home/repriced/, then rewrites the
+                                   CoinGecko-priced flow values from chain prices (one transaction per day); exit 3
+                                   when any row is refused (dry run and --yes; the refused rows are still listed)
+   data rebuild-price-levels <a> [--yes]
+                                   a dry run without --yes; --yes writes chain-priced price_usd/diem_price_usd rows over
+diff --git a/src/cli/commands/data.ts b/src/cli/commands/data.ts
+index 897cd69..4cb1803 100644
+--- a/src/cli/commands/data.ts
++++ b/src/cli/commands/data.ts
+@@ -41,22 +41,25 @@ interface SetOpts {
+ }
+ 
+ /**
+  * `data set --manual-only`'s guard (the remote write's): a cited, confirmed disclosure of a level metric with no
+  * source, at a past instant. Runs before the flow / --period-days checks, so a flow is `flow_not_allowed` here.
+  */
+ function manualOnlyGuard(metric: string, def: { type: string; source?: unknown }, opts: SetOpts, now: Date): void {
+   if (def.source !== undefined) {
+     throw new OrionError('not_manual_metric', `--manual-only: metric "${metric}" has a source (fetched); only a metric with no source takes a hand-entered disclosure`);
+   }
+-  if (def.type === 'flow' || opts.periodDays !== undefined) {
+-    throw new OrionError('flow_not_allowed', `--manual-only: metric "${metric}" is a ${def.type} metric${opts.periodDays !== undefined ? ' and --period-days is given' : ''}; only a level or schedule metric without --period-days is accepted`);
++  if (def.type === 'flow') {
++    throw new OrionError('flow_not_allowed', `--manual-only: metric "${metric}" is a flow; only a level or schedule metric takes a hand-entered disclosure`);
++  }
++  if (opts.periodDays !== undefined) {
++    throw new OrionError('flow_not_allowed', '--manual-only: drop --period-days; it applies only to flow metrics');
+   }
+   if (opts.provisional) {
+     throw new OrionError('provisional_not_allowed', '--manual-only: drop --provisional; a remote write records an approved figure, always confirmed');
+   }
+   if (opts.at === undefined) throw new OrionError('at_required', '--manual-only: pass --at <iso>, the instant the figure was disclosed');
+   const at = Date.parse(opts.at);
+   if (Number.isNaN(at)) throw new OrionError('invalid_at', `--manual-only: --at "${opts.at}" is not an ISO instant`);
+   if (at > now.getTime()) throw new OrionError('at_in_future', `--manual-only: --at ${opts.at} is later than now (${now.toISOString()})`);
+   if (!opts.citation?.startsWith('https://')) {
+     throw new OrionError('citation_not_https', '--manual-only: pass --citation <url>, an https:// link to the disclosure');
+@@ -204,21 +207,22 @@ export function registerData(program: Command, ctx: CliContext): void {
+     .option('--by <who>', 'who approved the figure, recorded as the provenance approved_by (default: user (data set))')
+     .option('--dry-run', 'run every check (the registry too), print the row it would insert, write nothing')
+     .option(
+       '--manual-only',
+       'the remote write\'s guard: refuse a metric with a source, a flow or --period-days, --provisional, a missing/invalid/future --at, ' +
+         'a non-https --citation, a blank --quote, or an asset not in the registry (or missing)',
+     )
+     .option('--json', 'JSON output')
+     .action(async (assetId: string, metric: string, value: string, opts: SetOpts) => {
+       const { config, hash } = loadAsset(ctx.configRoot, assetId);
+-      const def = config.metrics[metric];
++      // Own properties only: `constructor` / `__proto__` / `toString` are inherited, not metrics.
++      const def = Object.hasOwn(config.metrics, metric) ? config.metrics[metric] : undefined;
+       if (!def) throw new OrionError('unknown_metric', `metric "${metric}" is not defined in assets/${assetId}.yaml`);
+       if (opts.manualOnly) manualOnlyGuard(metric, def, opts, ctx.now());
+       if (opts.by !== undefined && !opts.by.trim()) throw new OrionError('by_required', '--by: pass who approved the figure, not blank');
+       if (def.type === 'flow' && opts.periodDays === undefined) {
+         throw new OrionError(
+           'missing_period_days',
+           `metric "${metric}" is a flow: pass --period-days <n>, the number of days the value covers, ending at --at`,
+         );
+       }
+       if (def.type !== 'flow' && opts.periodDays !== undefined) {
+diff --git a/tests/cli/cli.test.ts b/tests/cli/cli.test.ts
+index bc8d422..6ae52f6 100644
+--- a/tests/cli/cli.test.ts
++++ b/tests/cli/cli.test.ts
+@@ -265,20 +265,28 @@ describe('orion cli', () => {
+           'price_usd: { type: level, unit: usd, staleness_days: 3, critical: true, source: { type: constant, value: 1, note: test } }',
+         );
+         expect(yaml).not.toBe(MINI_ASSET_YAML);
+         writeFileSync(join(home, 'assets', 'mini.yaml'), yaml);
+       }
+       const before = await observationCount();
+       await expect(orion(...build(change))).rejects.toThrow(expect.objectContaining({ code }));
+       expect(await observationCount()).toBe(before);
+     });
+ 
++    it.each(['constructor', '__proto__', 'toString'])('an Object.prototype name (%s) is unknown_metric, with or without --manual-only', async (metric) => {
++      const before = await observationCount();
++      const args = build({ metric });
++      await expect(orion(...args)).rejects.toThrow(expect.objectContaining({ code: 'unknown_metric' }));
++      await expect(orion(...args.filter((a) => a !== '--manual-only'))).rejects.toThrow(expect.objectContaining({ code: 'unknown_metric' }));
++      expect(await observationCount()).toBe(before);
++    });
++
+     it('--manual-only refuses an unregistered or missing asset and accepts a paused one', async () => {
+       writeFileSync(join(home, 'assets', 'two.yaml'), MINI_ASSET_YAML.replace('id: mini', 'id: two'));
+       const two = build();
+       two[2] = 'two';
+       await expect(orion(...two)).rejects.toThrow(expect.objectContaining({ code: 'asset_not_registered' }));
+       // Also under --dry-run: the registry check runs.
+       await expect(orion(...two, '--dry-run')).rejects.toThrow(expect.objectContaining({ code: 'asset_not_registered' }));
+       expect(await observationCount()).toBe(0);
+       await orion('asset', 'pause', 'mini', '--reason', 't', '--by', 'mike');
+       expect(JSON.parse(await orion(...BASE))).toMatchObject({ status: 'confirmed', value: 200000000 });
