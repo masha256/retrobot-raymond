@@ -1,0 +1,1714 @@
+[
+  {
+    "id": 66,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xcb07f486ff3079c90de80c2f054868e530746ef7",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xcb07f486ff3079c90de80c2f054868e530746ef7",
+      "transfers": 1,
+      "tokens": 0.16265280176490404,
+      "first": {
+        "tx": "0x4eafa1e0c43901df1e94450f89efea451de7d6f0fd10356cdb42d286b7cee7f7",
+        "day": "2026-11-28"
+      },
+      "last": {
+        "tx": "0x4eafa1e0c43901df1e94450f89efea451de7d6f0fd10356cdb42d286b7cee7f7",
+        "day": "2026-11-28"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-29T00:46:41.088Z",
+    "lastSeenAt": "2026-11-29T00:46:41.088Z",
+    "note": "third-party smart-wallet user burn: 0.1627 VVV from 0xcb07..6ef7 (1 transfer(s), 2026-11-28). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:57.926Z",
+    "decidedBy": null
+  },
+  {
+    "id": 65,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xc548126e9a706b560561093daf4588f2a2d920a6",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xc548126e9a706b560561093daf4588f2a2d920a6",
+      "transfers": 1,
+      "tokens": 0.25,
+      "first": {
+        "tx": "0x49d3663447de2c9e9836603dc6351e07a7a805af2c43df619f91432fef6e4009",
+        "day": "2026-11-28"
+      },
+      "last": {
+        "tx": "0x49d3663447de2c9e9836603dc6351e07a7a805af2c43df619f91432fef6e4009",
+        "day": "2026-11-28"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-29T00:46:41.088Z",
+    "lastSeenAt": "2026-11-29T00:46:41.088Z",
+    "note": "third-party smart-wallet user burn: 0.25 VVV from 0xc548..20a6 (1 transfer(s), 2026-11-28). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:56.657Z",
+    "decidedBy": null
+  },
+  {
+    "id": 64,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x6a98d9ac09119bda622f1e825f2ed5f1158b4644",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x6a98d9ac09119bda622f1e825f2ed5f1158b4644",
+      "transfers": 1,
+      "tokens": 0.11401384579948283,
+      "first": {
+        "tx": "0xe8cc10bb7db5a8e7e8c7d28aaaa46bbe8f4df83b3eaac71314a247e3e94978aa",
+        "day": "2026-11-27"
+      },
+      "last": {
+        "tx": "0xe8cc10bb7db5a8e7e8c7d28aaaa46bbe8f4df83b3eaac71314a247e3e94978aa",
+        "day": "2026-11-27"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-28T00:46:44.129Z",
+    "lastSeenAt": "2026-11-28T00:46:44.129Z",
+    "note": "third-party smart-wallet user burn: 0.114 VVV from 0x6a98..4644 (1 transfer(s), 2026-11-27). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:55.379Z",
+    "decidedBy": null
+  },
+  {
+    "id": 63,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x290dce6a254e0e962501dda35e4b8f6b8fd8948c",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x290dce6a254e0e962501dda35e4b8f6b8fd8948c",
+      "transfers": 1,
+      "tokens": 0.07379055467204326,
+      "first": {
+        "tx": "0x1897d4352801594fe43f9c31c46742fc758d6d8e3b6d2d067ee3f87da82e1291",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0x1897d4352801594fe43f9c31c46742fc758d6d8e3b6d2d067ee3f87da82e1291",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-27T00:46:41.267Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 0.07379 VVV from 0x290d..948c (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:54.095Z",
+    "decidedBy": null
+  },
+  {
+    "id": 62,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x6e2830e518141a3b84300da16661f6e87c383cfe",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x6e2830e518141a3b84300da16661f6e87c383cfe",
+      "transfers": 1,
+      "tokens": 0.07382642007904087,
+      "first": {
+        "tx": "0x1897d4352801594fe43f9c31c46742fc758d6d8e3b6d2d067ee3f87da82e1291",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0x1897d4352801594fe43f9c31c46742fc758d6d8e3b6d2d067ee3f87da82e1291",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-27T00:46:41.267Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 0.07383 VVV from 0x6e28..3cfe (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:52.824Z",
+    "decidedBy": null
+  },
+  {
+    "id": 61,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x55f542ede4bf5df6b8adfe962edc64859c1c4827",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x55f542ede4bf5df6b8adfe962edc64859c1c4827",
+      "transfers": 2,
+      "tokens": 2,
+      "first": {
+        "tx": "0xc4633ca6b33499e8be61ab8ea7b1a0318effc4e702965080b420f76a866fb8fa",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0xe08562e3b42d8d6ff5b5a87dada55b950ea6a6207778b64d088bf7d733400005",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-27T00:46:41.267Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 2 VVV from 0x55f5..4827 (2 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:51.548Z",
+    "decidedBy": null
+  },
+  {
+    "id": 60,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x99d2e18850a3055769295ec29395be450da8fa73",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x99d2e18850a3055769295ec29395be450da8fa73",
+      "transfers": 1,
+      "tokens": 1,
+      "first": {
+        "tx": "0x040559336727cfbb3babbbcc104c153ff9029a0912e8f52e0dd517213932b1f2",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0x040559336727cfbb3babbbcc104c153ff9029a0912e8f52e0dd517213932b1f2",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-27T00:46:41.267Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 1 VVV from 0x99d2..fa73 (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:50.288Z",
+    "decidedBy": null
+  },
+  {
+    "id": 59,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xf6cad7a57668419bb12b24518fc85b2acc4fd04a",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xf6cad7a57668419bb12b24518fc85b2acc4fd04a",
+      "transfers": 1,
+      "tokens": 1,
+      "first": {
+        "tx": "0xafde1f7a389a90a7a9431ebdc3e934e1a766ba5fd365d78d34e347926812f06a",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0xafde1f7a389a90a7a9431ebdc3e934e1a766ba5fd365d78d34e347926812f06a",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-27T00:46:41.267Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 1 VVV from 0xf6ca..d04a (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:49.005Z",
+    "decidedBy": null
+  },
+  {
+    "id": 58,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xe3b8532994621d6d174ab39193de2bd0fb85d909",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xe3b8532994621d6d174ab39193de2bd0fb85d909",
+      "transfers": 1,
+      "tokens": 0.08506623954751406,
+      "first": {
+        "tx": "0xa245a2373f024d22339f269d86cb56d6425bde6281bbebd3170e54cff7540270",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0xa245a2373f024d22339f269d86cb56d6425bde6281bbebd3170e54cff7540270",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-27T00:46:41.267Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 0.08507 VVV from 0xe3b8..d909 (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:47.738Z",
+    "decidedBy": null
+  },
+  {
+    "id": 57,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x7aa6315764946b6429f9628a6b676403c08d22eb",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x7aa6315764946b6429f9628a6b676403c08d22eb",
+      "transfers": 1,
+      "tokens": 0.12057575,
+      "first": {
+        "tx": "0x432e4ba86156bf68138810e02be29408a6a3e524f3b8cba94949bf81a0038fb6",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x432e4ba86156bf68138810e02be29408a6a3e524f3b8cba94949bf81a0038fb6",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-25T00:46:47.031Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 0.1206 VVV from 0x7aa6..22eb (1 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:46.461Z",
+    "decidedBy": null
+  },
+  {
+    "id": 56,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xc96ef2a57d6d1752dd9f8bb9c00f52a63caa393e",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xc96ef2a57d6d1752dd9f8bb9c00f52a63caa393e",
+      "transfers": 1,
+      "tokens": 1.25,
+      "first": {
+        "tx": "0x556c5fc2eeee57590518096ea8df512dcf892fa9ab4923fd86de757af44a443b",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x556c5fc2eeee57590518096ea8df512dcf892fa9ab4923fd86de757af44a443b",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-25T00:46:47.031Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 1.25 VVV from 0xc96e..393e (1 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:45.193Z",
+    "decidedBy": null
+  },
+  {
+    "id": 55,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x15d300f35522d5a8fbe6452e968cbf9285903b03",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x15d300f35522d5a8fbe6452e968cbf9285903b03",
+      "transfers": 1,
+      "tokens": 0.5,
+      "first": {
+        "tx": "0x556c5fc2eeee57590518096ea8df512dcf892fa9ab4923fd86de757af44a443b",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x556c5fc2eeee57590518096ea8df512dcf892fa9ab4923fd86de757af44a443b",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-25T00:46:47.031Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 0.5 VVV from 0x15d3..3b03 (1 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:43.898Z",
+    "decidedBy": null
+  },
+  {
+    "id": 54,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x581e2b6d7bf8ca8e92c4ba3c984662a14c35a873",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x581e2b6d7bf8ca8e92c4ba3c984662a14c35a873",
+      "transfers": 2,
+      "tokens": 1.5,
+      "first": {
+        "tx": "0xbf7a42682428c943a5fe4ae8e2091de27365349f3600413db45122b9b810e145",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x97285c8fcc199d100adab428fe8597a1d9eab9f20f7186aac0d71afb21ee8b30",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-25T00:46:47.031Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 1.5 VVV from 0x581e..a873 (2 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:42.602Z",
+    "decidedBy": null
+  },
+  {
+    "id": 53,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xbdd14a1789a36535916ba96ab014e0fae2cec90f",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xbdd14a1789a36535916ba96ab014e0fae2cec90f",
+      "transfers": 4,
+      "tokens": 4.09233464,
+      "first": {
+        "tx": "0x5714db444ff91e9a7ce863184e9c5faf1df3a3330d9311293a019bf3e49acd00",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x295631bfd3dce65ef3ec58f6d2762259b779aff26fdcb946440792228d9ab031",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 2,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 4.092 VVV from 0xbdd1..c90f (4 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:41.313Z",
+    "decidedBy": null
+  },
+  {
+    "id": 52,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x862e772dd2ab9ce26cf937454243c74055627883",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x862e772dd2ab9ce26cf937454243c74055627883",
+      "transfers": 1,
+      "tokens": 0.25,
+      "first": {
+        "tx": "0x7ef050e43631aa4b5ccf337dd7217dacbecceedcfbef5cb2eb0a47b9a587f6e1",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0x7ef050e43631aa4b5ccf337dd7217dacbecceedcfbef5cb2eb0a47b9a587f6e1",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 0.25 VVV from 0x862e..7883 (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:40.007Z",
+    "decidedBy": null
+  },
+  {
+    "id": 51,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x765077671f3ed0c0869629617171dde5e03b17a9",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x765077671f3ed0c0869629617171dde5e03b17a9",
+      "transfers": 1,
+      "tokens": 0.392223,
+      "first": {
+        "tx": "0xb93b64fc21263d64e1a36b7dd194861df3674e6513195bb5b8516ec13728344f",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0xb93b64fc21263d64e1a36b7dd194861df3674e6513195bb5b8516ec13728344f",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 0.3922 VVV from 0x7650..17a9 (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:38.697Z",
+    "decidedBy": null
+  },
+  {
+    "id": 50,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xcc78eb5430ede7914b563e45789cf0ef2e49b94a",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xcc78eb5430ede7914b563e45789cf0ef2e49b94a",
+      "transfers": 1,
+      "tokens": 0.39226916,
+      "first": {
+        "tx": "0x5af7d87b3ae6c2a208dde672b0f039f1c3f1ad677f87ccc6f9a0394dd855b434",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0x5af7d87b3ae6c2a208dde672b0f039f1c3f1ad677f87ccc6f9a0394dd855b434",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 0.3923 VVV from 0xcc78..b94a (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:37.421Z",
+    "decidedBy": null
+  },
+  {
+    "id": 49,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x1c5fe79f37f8f03ef5ebd4172e6728e67c833eee",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x1c5fe79f37f8f03ef5ebd4172e6728e67c833eee",
+      "transfers": 3,
+      "tokens": 2.75,
+      "first": {
+        "tx": "0xcde221889a44718df561b6e7b3bb879680ad382d7ada49feb299501041672c79",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0xdf9c83c1b30f10f3987c0ad891b8c2d745408a180ce1568c9eb2575bd7c55946",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 2,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 2.75 VVV from 0x1c5f..3eee (3 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:36.132Z",
+    "decidedBy": null
+  },
+  {
+    "id": 48,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x8b04f968e06a93266890742b5010f663746b663b",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x8b04f968e06a93266890742b5010f663746b663b",
+      "transfers": 1,
+      "tokens": 0.2,
+      "first": {
+        "tx": "0x7132662706c760fb40e2c1ec0908217b329e4f89cb2ff45e881c6fcd0ecee383",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0x7132662706c760fb40e2c1ec0908217b329e4f89cb2ff45e881c6fcd0ecee383",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 2,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 0.2 VVV from 0x8b04..663b (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:34.860Z",
+    "decidedBy": null
+  },
+  {
+    "id": 47,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xd93195e5c417cc0ccd8dfa0d2c99ae1e71348405",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xd93195e5c417cc0ccd8dfa0d2c99ae1e71348405",
+      "transfers": 2,
+      "tokens": 2.00629848,
+      "first": {
+        "tx": "0x9bb34a7f2300a17b4d4beada933d3e85ca1c24e204a3a6e732f5fd048c48fea2",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0xf37bb4796c605ca2206560f2fac665cbcd7bf247a6088c939234816bf99b9695",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 2.006 VVV from 0xd931..8405 (2 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:33.606Z",
+    "decidedBy": null
+  },
+  {
+    "id": 46,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xa292db81f1f160cd6e7604de220cdd4ac2e43df3",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xa292db81f1f160cd6e7604de220cdd4ac2e43df3",
+      "transfers": 1,
+      "tokens": 3,
+      "first": {
+        "tx": "0x754bc4c670e0d974689b8716c1257a6ff194ecd0ea564752ce35aac2daa009d4",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0x754bc4c670e0d974689b8716c1257a6ff194ecd0ea564752ce35aac2daa009d4",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 3 VVV from 0xa292..3df3 (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:32.346Z",
+    "decidedBy": null
+  },
+  {
+    "id": 45,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x6479c871b2598699aaed137b7779cf604ab546ec",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x6479c871b2598699aaed137b7779cf604ab546ec",
+      "transfers": 1,
+      "tokens": 0.67587211,
+      "first": {
+        "tx": "0x5db7d7940c3f7837f1a9081acedc024f9c9df176c41d1d68ec7b59ea2b0e40b7",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x5db7d7940c3f7837f1a9081acedc024f9c9df176c41d1d68ec7b59ea2b0e40b7",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 2,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 0.6759 VVV from 0x6479..46ec (1 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:31.058Z",
+    "decidedBy": null
+  },
+  {
+    "id": 44,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x3ce63976151771ac98de362091e9ac209345eb48",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x3ce63976151771ac98de362091e9ac209345eb48",
+      "transfers": 3,
+      "tokens": 3,
+      "first": {
+        "tx": "0xbd56144d13c7e6f1852cff49aa32363dfcd74bf07b7131e21a478ab7eba8c510",
+        "day": "2026-11-24"
+      },
+      "last": {
+        "tx": "0x9da3fa1802ab861b7e5a475122a6eb09d93a14f3b26bc72d20dadab23b702c7e",
+        "day": "2026-11-24"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 2,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-25T00:46:47.031Z",
+    "note": "third-party smart-wallet user burn: 3 VVV from 0x3ce6..eb48 (3 transfer(s), 2026-11-24). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:29.474Z",
+    "decidedBy": null
+  },
+  {
+    "id": 43,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xfc0db8c0d9965a762641e589a584c2ee2acc157d",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xfc0db8c0d9965a762641e589a584c2ee2acc157d",
+      "transfers": 1,
+      "tokens": 1.4104486,
+      "first": {
+        "tx": "0xeccf659f03c31028fe1336be21b10671b512bba7356240371bcc75feca8c8ddc",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0xeccf659f03c31028fe1336be21b10671b512bba7356240371bcc75feca8c8ddc",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 1.41 VVV from 0xfc0d..157d (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:28.231Z",
+    "decidedBy": null
+  },
+  {
+    "id": 42,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x1d523179fb2308bf4cf181d4c42a264e09d0533f",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x1d523179fb2308bf4cf181d4c42a264e09d0533f",
+      "transfers": 1,
+      "tokens": 2.00546288,
+      "first": {
+        "tx": "0x4da4afaa773205e3e6ee426e7136c4c2f0d56b01564a66bcb0c7cb06691394a6",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0x4da4afaa773205e3e6ee426e7136c4c2f0d56b01564a66bcb0c7cb06691394a6",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 2.005 VVV from 0x1d52..533f (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:26.954Z",
+    "decidedBy": null
+  },
+  {
+    "id": 41,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x4bc3c672d9ac694d8f3d7d0c8371fa0f2bf76ea8",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x4bc3c672d9ac694d8f3d7d0c8371fa0f2bf76ea8",
+      "transfers": 1,
+      "tokens": 1.00102906,
+      "first": {
+        "tx": "0x5de8f87c77b01847a7152073382d6bae29c5e789234391231c2e0176bae156b2",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0x5de8f87c77b01847a7152073382d6bae29c5e789234391231c2e0176bae156b2",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 1.001 VVV from 0x4bc3..6ea8 (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:25.666Z",
+    "decidedBy": null
+  },
+  {
+    "id": 40,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x4c654526b80c4c7752665bcf60d5ec25b56b3d94",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x4c654526b80c4c7752665bcf60d5ec25b56b3d94",
+      "transfers": 1,
+      "tokens": 1.4072501499999999,
+      "first": {
+        "tx": "0xdf21d9856aaee49438b5b2dff8466b860c2e618d515b447ca8b683df76ecc257",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0xdf21d9856aaee49438b5b2dff8466b860c2e618d515b447ca8b683df76ecc257",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 1.407 VVV from 0x4c65..3d94 (1 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:24.385Z",
+    "decidedBy": null
+  },
+  {
+    "id": 39,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xc5168aa71914e72c33a5af63bcdfd11ea7ca4e54",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xc5168aa71914e72c33a5af63bcdfd11ea7ca4e54",
+      "transfers": 1,
+      "tokens": 0.5,
+      "first": {
+        "tx": "0x77f8ab9f36d0468c9688bca0ca9da0e1b6984a36e149e0b7ca87c065d53d832a",
+        "day": "2026-11-28"
+      },
+      "last": {
+        "tx": "0x77f8ab9f36d0468c9688bca0ca9da0e1b6984a36e149e0b7ca87c065d53d832a",
+        "day": "2026-11-28"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 3,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-29T00:46:41.088Z",
+    "note": "third-party smart-wallet user burn: 0.5 VVV from 0xc516..4e54 (1 transfer(s), 2026-11-28). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:23.131Z",
+    "decidedBy": null
+  },
+  {
+    "id": 38,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x1b5c5b072d1fc062fa5481b15042a0b9db55d2ea",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x1b5c5b072d1fc062fa5481b15042a0b9db55d2ea",
+      "transfers": 3,
+      "tokens": 2.2789427399999997,
+      "first": {
+        "tx": "0xeadf36f6caa4391d21f159f75bd46a2e3d736536cb525b3e00aa9c41af74e667",
+        "day": "2026-11-22"
+      },
+      "last": {
+        "tx": "0xdfa356a2eeab2d1fb37d7c9271bab4fbfa65999a091223a6a9f339b55145c22a",
+        "day": "2026-11-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-23T00:46:51.865Z",
+    "lastSeenAt": "2026-11-23T00:46:51.865Z",
+    "note": "third-party smart-wallet user burn: 2.279 VVV from 0x1b5c..d2ea (3 transfer(s), 2026-11-22). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:21.841Z",
+    "decidedBy": null
+  },
+  {
+    "id": 37,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xad29522249fddb08453dbf1435afad6bc778f70f",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xad29522249fddb08453dbf1435afad6bc778f70f",
+      "transfers": 1,
+      "tokens": 1.2,
+      "first": {
+        "tx": "0x8c0bbdfbed6098137d8697805c8788f9d65517655f4cb2c22ea82c4b209259e4",
+        "day": "2026-11-21"
+      },
+      "last": {
+        "tx": "0x8c0bbdfbed6098137d8697805c8788f9d65517655f4cb2c22ea82c4b209259e4",
+        "day": "2026-11-21"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-22T00:46:53.490Z",
+    "lastSeenAt": "2026-11-22T00:46:53.490Z",
+    "note": "third-party smart-wallet user burn: 1.2 VVV from 0xad29..f70f (1 transfer(s), 2026-11-21). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:20.566Z",
+    "decidedBy": null
+  },
+  {
+    "id": 36,
+    "assetId": "vvv",
+    "kind": "revenue_disclosure_stale",
+    "metricKey": "revenue_run_rate_usd",
+    "dedupeKey": "2026-10-14T00:00:00.000Z",
+    "severity": "advisory",
+    "status": "open",
+    "detail": {
+      "revenue_observed_at": "2026-10-14T00:00:00.000Z",
+      "index_at_disclosure": {
+        "value": 17547.166452942918,
+        "observed_at": "2026-10-14T00:00:00.000Z"
+      },
+      "index_latest": {
+        "value": 23642.44034187031,
+        "observed_at": "2026-11-30T00:00:00.000Z"
+      },
+      "move_pct": 34.73651375721194,
+      "threshold_pct": 30,
+      "basis": "near_disclosure",
+      "note": "usage_index has moved since the revenue figure was disclosed; the disclosed revenue may be stale"
+    },
+    "occurrences": 10,
+    "firstSeenAt": "2026-11-21T00:46:24.485Z",
+    "lastSeenAt": "2026-11-30T00:48:23.212Z",
+    "note": null,
+    "decidedAt": null,
+    "decidedBy": null
+  },
+  {
+    "id": 35,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x51b0f19971c0f3eb8466aea6f4c120e8d3ee7560",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x51b0f19971c0f3eb8466aea6f4c120e8d3ee7560",
+      "transfers": 1,
+      "tokens": 0.0510541702967634,
+      "first": {
+        "tx": "0xf83414d1b07b20e20c2133867c13ed500a935aff722df4289dbcd2a3e5f45142",
+        "day": "2026-11-20"
+      },
+      "last": {
+        "tx": "0xf83414d1b07b20e20c2133867c13ed500a935aff722df4289dbcd2a3e5f45142",
+        "day": "2026-11-20"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-21T00:46:24.485Z",
+    "lastSeenAt": "2026-11-21T00:46:24.485Z",
+    "note": "third-party smart-wallet user burn: 0.05105 VVV from 0x51b0..7560 (1 transfer(s), 2026-11-20). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:19.304Z",
+    "decidedBy": null
+  },
+  {
+    "id": 34,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x446fcf85dea3dc1661bd6d98335eb7f6997386f9",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x446fcf85dea3dc1661bd6d98335eb7f6997386f9",
+      "transfers": 1,
+      "tokens": 0.3294693035249223,
+      "first": {
+        "tx": "0x6e4b8973a58ca7b1d745b86ff380813d17039d6e6b05a1a9ba69121e67361d1c",
+        "day": "2026-11-20"
+      },
+      "last": {
+        "tx": "0x6e4b8973a58ca7b1d745b86ff380813d17039d6e6b05a1a9ba69121e67361d1c",
+        "day": "2026-11-20"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-21T00:46:24.485Z",
+    "lastSeenAt": "2026-11-21T00:46:24.485Z",
+    "note": "third-party smart-wallet user burn: 0.3295 VVV from 0x446f..86f9 (1 transfer(s), 2026-11-20). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:18.021Z",
+    "decidedBy": null
+  },
+  {
+    "id": 33,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xfd9a8453271667ae3aba9baee85479c8ddd74bd7",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xfd9a8453271667ae3aba9baee85479c8ddd74bd7",
+      "transfers": 1,
+      "tokens": 0.1,
+      "first": {
+        "tx": "0xe6b7b32b8fe04cfe30d3319aa1fb9bf68e466f76ad7ae2b692c1a4ecf6a484e7",
+        "day": "2026-11-20"
+      },
+      "last": {
+        "tx": "0xe6b7b32b8fe04cfe30d3319aa1fb9bf68e466f76ad7ae2b692c1a4ecf6a484e7",
+        "day": "2026-11-20"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-21T00:46:24.485Z",
+    "lastSeenAt": "2026-11-21T00:46:24.485Z",
+    "note": "third-party smart-wallet user burn: 0.1 VVV from 0xfd9a..4bd7 (1 transfer(s), 2026-11-20). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:16.740Z",
+    "decidedBy": null
+  },
+  {
+    "id": 32,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x0b176ff4a115a32b62978aba54c90140c50bb47c",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x0b176ff4a115a32b62978aba54c90140c50bb47c",
+      "transfers": 1,
+      "tokens": 0.5,
+      "first": {
+        "tx": "0xcc2ca447f0019fbbf2eb901b9325b33dfda18cbff9c76f1811b8a82accad9d14",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0xcc2ca447f0019fbbf2eb901b9325b33dfda18cbff9c76f1811b8a82accad9d14",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 3,
+    "firstSeenAt": "2026-11-20T00:46:19.138Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 0.5 VVV from 0x0b17..b47c (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:15.473Z",
+    "decidedBy": null
+  },
+  {
+    "id": 31,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x61ea4eee06763a14a6167a2847768bf322e796aa",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x61ea4eee06763a14a6167a2847768bf322e796aa",
+      "transfers": 1,
+      "tokens": 1.0362226841085223,
+      "first": {
+        "tx": "0x90f7d6f89d01f19c4c77802e19c40fc647deb3c0b19eb470e9ea0aa0df928f1b",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0x90f7d6f89d01f19c4c77802e19c40fc647deb3c0b19eb470e9ea0aa0df928f1b",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 1.036 VVV from 0x61ea..96aa (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:14.192Z",
+    "decidedBy": null
+  },
+  {
+    "id": 30,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x1b67a2ae3456881e5c77fe862920d9861e1bf6fe",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x1b67a2ae3456881e5c77fe862920d9861e1bf6fe",
+      "transfers": 1,
+      "tokens": 0.4781102171580045,
+      "first": {
+        "tx": "0x396ea122871fc689cf0b885913833a73b23432f107990695bfd392aa7b851122",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0x396ea122871fc689cf0b885913833a73b23432f107990695bfd392aa7b851122",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 0.4781 VVV from 0x1b67..f6fe (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:12.934Z",
+    "decidedBy": null
+  },
+  {
+    "id": 29,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x17a6647118249a220e76627ae62bc5b8c81f7c13",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x17a6647118249a220e76627ae62bc5b8c81f7c13",
+      "transfers": 1,
+      "tokens": 2,
+      "first": {
+        "tx": "0x2ef28a945201369d435ab4b3343a815c1c518233cf856391c74051729603bf8c",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0x2ef28a945201369d435ab4b3343a815c1c518233cf856391c74051729603bf8c",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 2 VVV from 0x17a6..7c13 (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:11.647Z",
+    "decidedBy": null
+  },
+  {
+    "id": 28,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xea1e51257e41c94be3ace40844bcc05eb6eba806",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xea1e51257e41c94be3ace40844bcc05eb6eba806",
+      "transfers": 1,
+      "tokens": 1,
+      "first": {
+        "tx": "0xb374e760fd315eb056cd43528ebbbf388a45192aa312a39f7d7b661a76e49d97",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0xb374e760fd315eb056cd43528ebbbf388a45192aa312a39f7d7b661a76e49d97",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 1 VVV from 0xea1e..a806 (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:10.368Z",
+    "decidedBy": null
+  },
+  {
+    "id": 27,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xd39d8044469737ceb3764923c0ab42bee534c24e",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xd39d8044469737ceb3764923c0ab42bee534c24e",
+      "transfers": 1,
+      "tokens": 0.24044832787183265,
+      "first": {
+        "tx": "0x1b240de8581ecf2365f3163fb3b2577a260dd96c151aa659b1f446bee8c9fd54",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0x1b240de8581ecf2365f3163fb3b2577a260dd96c151aa659b1f446bee8c9fd54",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 0.2404 VVV from 0xd39d..c24e (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:09.082Z",
+    "decidedBy": null
+  },
+  {
+    "id": 26,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x6295d887d631116b0a983610c5e09af96b8851d3",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x6295d887d631116b0a983610c5e09af96b8851d3",
+      "transfers": 1,
+      "tokens": 0.07961059140299157,
+      "first": {
+        "tx": "0x1b43891dfee70d360a1927ccdfb6916964f899b0330bcfa7d5dafb561d46465b",
+        "day": "2026-11-26"
+      },
+      "last": {
+        "tx": "0x1b43891dfee70d360a1927ccdfb6916964f899b0330bcfa7d5dafb561d46465b",
+        "day": "2026-11-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 4,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-27T00:46:41.267Z",
+    "note": "third-party smart-wallet user burn: 0.07961 VVV from 0x6295..51d3 (1 transfer(s), 2026-11-26). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:07.838Z",
+    "decidedBy": null
+  },
+  {
+    "id": 25,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xbf258fb073290253d4220a3c9b912fd69f234eaa",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xbf258fb073290253d4220a3c9b912fd69f234eaa",
+      "transfers": 1,
+      "tokens": 0.25,
+      "first": {
+        "tx": "0xbf06a0ab498f2136e48710acded53b74443e2cf4ab61320da6657a0cf6c3dcef",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0xbf06a0ab498f2136e48710acded53b74443e2cf4ab61320da6657a0cf6c3dcef",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 0.25 VVV from 0xbf25..4eaa (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:06.578Z",
+    "decidedBy": null
+  },
+  {
+    "id": 24,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xd44c0fa359ce6f86d2b1f1b34e2d214c0205df24",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xd44c0fa359ce6f86d2b1f1b34e2d214c0205df24",
+      "transfers": 1,
+      "tokens": 2,
+      "first": {
+        "tx": "0x78ecba41b61d5b14cb11b8ae423d2048c34ca31124f7131050314cc21d38e1bb",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0x78ecba41b61d5b14cb11b8ae423d2048c34ca31124f7131050314cc21d38e1bb",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 2 VVV from 0xd44c..df24 (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:05.298Z",
+    "decidedBy": null
+  },
+  {
+    "id": 23,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x5f1bacf9d5185c862edbde2b9f531c1c5af894a1",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x5f1bacf9d5185c862edbde2b9f531c1c5af894a1",
+      "transfers": 1,
+      "tokens": 0.482671044244602,
+      "first": {
+        "tx": "0xb816535f3fb8d243ed98eb56232f1d1c8ca95dec121ebf972c5868eb8620e059",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0xb816535f3fb8d243ed98eb56232f1d1c8ca95dec121ebf972c5868eb8620e059",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 0.4827 VVV from 0x5f1b..94a1 (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:04.029Z",
+    "decidedBy": null
+  },
+  {
+    "id": 22,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x7837657ca694ab6ac0867b500037c63baf0e18a5",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x7837657ca694ab6ac0867b500037c63baf0e18a5",
+      "transfers": 1,
+      "tokens": 0.4817164630718188,
+      "first": {
+        "tx": "0x5ce22698c67e8f5073d44a7ff88d064702a68dda065a0271caf4020d9980284f",
+        "day": "2026-11-18"
+      },
+      "last": {
+        "tx": "0x5ce22698c67e8f5073d44a7ff88d064702a68dda065a0271caf4020d9980284f",
+        "day": "2026-11-18"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-19T00:46:24.773Z",
+    "lastSeenAt": "2026-11-19T00:46:24.773Z",
+    "note": "third-party smart-wallet user burn: 0.4817 VVV from 0x7837..18a5 (1 transfer(s), 2026-11-18). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:02.756Z",
+    "decidedBy": null
+  },
+  {
+    "id": 21,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xfeac1b9218de4fabad3a138364b0d1912be9dd92",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xfeac1b9218de4fabad3a138364b0d1912be9dd92",
+      "transfers": 1,
+      "tokens": 0.551638,
+      "first": {
+        "tx": "0x096c95dae23473d8d6c82efe1808a4181a8e7f318eebafc7f12a62101ce35e53",
+        "day": "2026-11-23"
+      },
+      "last": {
+        "tx": "0x096c95dae23473d8d6c82efe1808a4181a8e7f318eebafc7f12a62101ce35e53",
+        "day": "2026-11-23"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 4,
+    "firstSeenAt": "2026-11-18T00:46:58.767Z",
+    "lastSeenAt": "2026-11-24T00:46:52.555Z",
+    "note": "third-party smart-wallet user burn: 0.5516 VVV from 0xfeac..dd92 (1 transfer(s), 2026-11-23). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:01.483Z",
+    "decidedBy": null
+  },
+  {
+    "id": 20,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x66138244815a5371fbf0d8553e8334be85835f52",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x66138244815a5371fbf0d8553e8334be85835f52",
+      "transfers": 1,
+      "tokens": 0.4776140884174846,
+      "first": {
+        "tx": "0x505638e6b6fef5efc7ff8579bae13c570db432fa78a9d37a2a140cd5a15c475e",
+        "day": "2026-11-17"
+      },
+      "last": {
+        "tx": "0x505638e6b6fef5efc7ff8579bae13c570db432fa78a9d37a2a140cd5a15c475e",
+        "day": "2026-11-17"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-18T00:46:58.767Z",
+    "lastSeenAt": "2026-11-18T00:46:58.767Z",
+    "note": "third-party smart-wallet user burn: 0.4776 VVV from 0x6613..5f52 (1 transfer(s), 2026-11-17). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:05:00.207Z",
+    "decidedBy": null
+  },
+  {
+    "id": 19,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xbf6c68c496fcda5d5c708c87dec9483b17907236",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xbf6c68c496fcda5d5c708c87dec9483b17907236",
+      "transfers": 1,
+      "tokens": 0.887631501610021,
+      "first": {
+        "tx": "0xbbd9a0ef03bc2f93bb64080391c0b3b4709df65d951a01f4cdb0305891148cb2",
+        "day": "2026-11-17"
+      },
+      "last": {
+        "tx": "0xbbd9a0ef03bc2f93bb64080391c0b3b4709df65d951a01f4cdb0305891148cb2",
+        "day": "2026-11-17"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-18T00:46:58.767Z",
+    "lastSeenAt": "2026-11-18T00:46:58.767Z",
+    "note": "third-party smart-wallet user burn: 0.8876 VVV from 0xbf6c..7236 (1 transfer(s), 2026-11-17). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:04:58.935Z",
+    "decidedBy": null
+  },
+  {
+    "id": 18,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xaf612b5b0a94c517b7e5ebe448dcb028b48df50a",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xaf612b5b0a94c517b7e5ebe448dcb028b48df50a",
+      "transfers": 1,
+      "tokens": 0.011,
+      "first": {
+        "tx": "0xf732052086fe5ccc4c37fc910f66a59977f175e3f61f78eca77fbfc9f91f447c",
+        "day": "2026-11-12"
+      },
+      "last": {
+        "tx": "0xf732052086fe5ccc4c37fc910f66a59977f175e3f61f78eca77fbfc9f91f447c",
+        "day": "2026-11-12"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-13T00:46:48.636Z",
+    "lastSeenAt": "2026-11-13T00:46:48.636Z",
+    "note": "third-party smart-wallet user burn: 0.011 VVV from 0xaf61..f50a (1 transfer(s), 2026-11-12). Sender is a beacon proxy (beacon 0xa19a..89a9) driven by keeper 0x6767..7896 via router 0xe7ca..4254; same family as #6-#16. Not a Venice burn leg; not counted; effect on flow_usd.burn nil. Acked by Mike 2026-11-29; structural ignore rule tracked in Linear.",
+    "decidedAt": "2026-11-30T03:04:49.530Z",
+    "decidedBy": null
+  },
+  {
+    "id": 16,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xffc033700fb6c0c8c709a0d09c10c8bb040a4618",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0xffc033700fb6c0c8c709a0d09c10c8bb040a4618",
+      "transfers": 1,
+      "tokens": 0.11330469911940108,
+      "first": {
+        "tx": "0x84663c3807126c6289d24bbcccbabcaf2abcf77ae981e1a5b6ac1fef128699b2",
+        "day": "2026-11-04"
+      },
+      "last": {
+        "tx": "0x84663c3807126c6289d24bbcccbabcaf2abcf77ae981e1a5b6ac1fef128699b2",
+        "day": "2026-11-04"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-05T13:05:57.147Z",
+    "lastSeenAt": "2026-11-05T13:05:57.147Z",
+    "note": "dust: 0.113 VVV from unlisted sender 0xffc0…4618 on 2026-11-04; not counted",
+    "decidedAt": "2026-11-10T00:57:17.529Z",
+    "decidedBy": null
+  },
+  {
+    "id": 14,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x5e69efb017f5472dfb99659f0a390f4de2622a3a",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "sender": "0x5e69efb017f5472dfb99659f0a390f4de2622a3a",
+      "transfers": 1,
+      "tokens": 0.04666825599981727,
+      "first": {
+        "tx": "0x9c2ea4ff20394e2ce5ceac15735ddfd6739769b3d3f8837766872fd386fcd595",
+        "day": "2026-11-02"
+      },
+      "last": {
+        "tx": "0x9c2ea4ff20394e2ce5ceac15735ddfd6739769b3d3f8837766872fd386fcd595",
+        "day": "2026-11-02"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-11-03T13:05:57.177Z",
+    "lastSeenAt": "2026-11-03T13:05:57.177Z",
+    "note": "dust: 0.047 VVV from unlisted sender 0x5e69…2a3a on 2026-11-02; acked by Mike 2026-11-03",
+    "decidedAt": "2026-11-04T00:51:10.761Z",
+    "decidedBy": null
+  },
+  {
+    "id": 12,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0x610e59d9b1a91fd439b139acf1db848b983cdf47",
+    "severity": "degrading",
+    "status": "resolved",
+    "detail": {
+      "sender": "0x610e59d9b1a91fd439b139acf1db848b983cdf47",
+      "transfers": 1,
+      "tokens": 0.03934162691070899,
+      "first": {
+        "tx": "0xef09d639b54c858d369db117698e8b1672085815ef98952f06ab753edc9d45c6",
+        "day": "2026-10-28"
+      },
+      "last": {
+        "tx": "0xef09d639b54c858d369db117698e8b1672085815ef98952f06ab753edc9d45c6",
+        "day": "2026-10-28"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-10-29T12:05:03.055Z",
+    "lastSeenAt": "2026-10-29T12:05:03.055Z",
+    "note": "One transfer of 0.0393 VVV (about $0.92 at $23.46) from 0x610e59…cdf47 to the burn sink on 2026-10-28 (tx 0xef09d6…45c6). This is a new sender, but a single transfer of a trivial amount: third-party dust sent to the dead address, not a Venice burn leg. It looks nothing like the programmatic burn (thousands of aerodrome_pool swaps a day of ~0.15 VVV each) or the monthly buyback_safe lump. The flow excluded it correctly. Obs 27460 (day 2026-10-28) lists only aerodrome_pool as a sender: 6,115 transfers, 907.57 VVV, $22.18k. That is in line with obs 27262 (day 2026-10-27: 6,410 transfers, 906.80 VVV, $23.0k). Effect on flow_usd.burn: nil. This is the sixth unlisted-sender dust event in nine days (anomalies 6-10, 12), from five senders. The fix belongs in the detector (a minimum size before a degrading anomaly is raised), not in the allowlist. If any unlisted sender starts sending recurring or material amounts, treat it as a possible new burn leg. [evidence: #27460, #27262]",
+    "decidedAt": "2026-10-29T12:06:56.889Z",
+    "decidedBy": "ai-infra-analyst"
+  },
+  {
+    "id": 10,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xc124e0b40d3afa80836c146eb2919b617b4d6cb2",
+    "severity": "degrading",
+    "status": "resolved",
+    "detail": {
+      "sender": "0xc124e0b40d3afa80836c146eb2919b617b4d6cb2",
+      "transfers": 1,
+      "tokens": 0.000838429462197187,
+      "first": {
+        "tx": "0x4c92110c162a0c938cecc12d68bccd3346b66c491ff07802a58e63308f65ea2d",
+        "day": "2026-10-27"
+      },
+      "last": {
+        "tx": "0x4c92110c162a0c938cecc12d68bccd3346b66c491ff07802a58e63308f65ea2d",
+        "day": "2026-10-27"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-10-28T12:05:30.131Z",
+    "lastSeenAt": "2026-10-28T12:05:30.131Z",
+    "note": "One transfer of 0.000838 VVV (about $0.02 at $24.41) from 0xc124e0…6cb2 to the burn sink on 2026-10-27 (tx 0x4c9211…ea2d). This is a new sender, but it sent a single transfer of a trivial amount: third-party dust sent to the dead address, not a Venice burn leg. It does not resemble the programmatic burn (thousands of aerodrome_pool swaps a day of ~0.14 VVV each) or the monthly buyback_safe lump. The flow excluded it correctly. Obs 27262 (day 2026-10-27) lists only aerodrome_pool as a sender: 6,410 transfers, 906.80 VVV, $23.0k. That is in line with obs 27064 (day 2026-10-26: 6,616 transfers, $24.0k). Effect on flow_usd.burn: nil. This is the fifth unlisted-sender dust event in eight days (anomalies 6-10), from four senders. The fix belongs in the detector (a minimum size before it raises a degrading anomaly), not in the allowlist. If any unlisted sender starts sending recurring or material amounts, treat it as a possible new burn leg. [evidence: #27262, #27064]",
+    "decidedAt": "2026-10-28T12:06:38.477Z",
+    "decidedBy": "ai-infra-analyst"
+  },
+  {
+    "id": 9,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xcb844c8f5751a65470d875a249c0e12e6f2aa737",
+    "severity": "degrading",
+    "status": "resolved",
+    "detail": {
+      "sender": "0xcb844c8f5751a65470d875a249c0e12e6f2aa737",
+      "transfers": 1,
+      "tokens": 0.018447709461534473,
+      "first": {
+        "tx": "0x57f8b1f13b91d354eb8805bd1c58f465f4ad977567f1929a0d9e1d36c8c85734",
+        "day": "2026-10-26"
+      },
+      "last": {
+        "tx": "0x57f8b1f13b91d354eb8805bd1c58f465f4ad977567f1929a0d9e1d36c8c85734",
+        "day": "2026-10-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-10-27T12:05:30.151Z",
+    "lastSeenAt": "2026-10-27T12:05:30.151Z",
+    "note": "One transfer of 0.0184 VVV (about $0.47 at $25.38) from 0xcb844c…a737 to the burn sink on 2026-10-26 (tx 0x57f8b1…5734). This sender is new, but the event is a single transfer of a trivial amount: third-party dust sent to the dead address, not a Venice burn leg. The flow excluded it correctly. Obs 27064 (day 2026-10-26) lists only aerodrome_pool as a sender: 6,616 transfers, 964.75 VVV, $24.0k. That is in line with the trend (obs 26618: 6,000 transfers, $21.6k). Effect on flow_usd.burn: nil. This is the fourth dust event in seven days (anomalies 6-9). If any unlisted sender starts sending recurring or material amounts, treat it as a possible new burn leg rather than dust. [evidence: #27064, #26618] [evidence: #27064, #26618]",
+    "decidedAt": "2026-10-27T12:06:47.423Z",
+    "decidedBy": "ai-infra-analyst"
+  },
+  {
+    "id": 8,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xb4595ef72e2672d0b78acb4f13b3a8f08b72ac2d",
+    "severity": "degrading",
+    "status": "resolved",
+    "detail": {
+      "sender": "0xb4595ef72e2672d0b78acb4f13b3a8f08b72ac2d",
+      "transfers": 1,
+      "tokens": 0.03962719774558496,
+      "first": {
+        "tx": "0xe4f1924d0911ca2759f9a0dade13f80b5477cb94992b4b2e65f894895e451393",
+        "day": "2026-10-26"
+      },
+      "last": {
+        "tx": "0xe4f1924d0911ca2759f9a0dade13f80b5477cb94992b4b2e65f894895e451393",
+        "day": "2026-10-26"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-10-27T12:05:30.151Z",
+    "lastSeenAt": "2026-10-27T12:05:30.151Z",
+    "note": "One transfer of 0.0396 VVV (about $1.00 at $25.38) from 0xb4595e…2ac2d to the burn sink on 2026-10-26 (tx 0xe4f192…1393). This is the same sender as anomaly 6 (0.0074 VVV on 20 Oct), so it is a repeat dust sender, not a new one. Both amounts are trivial and both were single transfers. It does not look like the programmatic burn (thousands of aerodrome_pool swaps a day) or the monthly buyback_safe lump, so it is not a new Venice burn leg. The flow excluded it correctly. Obs 27064 (day 2026-10-26) lists only aerodrome_pool as a sender: 6,616 transfers, 964.75 VVV, $24.0k. Effect on flow_usd.burn: nil. Dust is now recurring: four unlisted-sender events in seven days from three senders (anomalies 6, 7, 8, 9). Allowlisting is the wrong fix. The right one is a minimum-size threshold before unlisted_sender raises a degrading anomaly; that is flagged in the journal for the user. [evidence: #27064, #26618] [evidence: #27064, #26618]",
+    "decidedAt": "2026-10-27T12:06:47.423Z",
+    "decidedBy": "ai-infra-analyst"
+  },
+  {
+    "id": 7,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xbdc0204f0bcec6620adece8c7eb4718c94e772c9",
+    "severity": "degrading",
+    "status": "resolved",
+    "detail": {
+      "sender": "0xbdc0204f0bcec6620adece8c7eb4718c94e772c9",
+      "transfers": 1,
+      "tokens": 0.15831552283701417,
+      "first": {
+        "tx": "0x23748adf00b47e926b1906b6ceb28a54c26df2c2b9b0d615cb1a161e23588307",
+        "day": "2026-10-22"
+      },
+      "last": {
+        "tx": "0x23748adf00b47e926b1906b6ceb28a54c26df2c2b9b0d615cb1a161e23588307",
+        "day": "2026-10-22"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-10-23T12:05:18.917Z",
+    "lastSeenAt": "2026-10-23T12:05:18.917Z",
+    "note": "One transfer of 0.158 VVV (about $4.10 at $25.96) from 0xbdc020…72c9 to the burn sink on 2026-10-22 (tx 0x23748a…8307). It is a third-party transfer to the dead address, not a new Venice burn leg: it is a single transfer, a trivial amount, and it does not look like the programmatic burn (~6,000 swaps a day of ~0.13 VVV each, all from aerodrome_pool) or the monthly buyback_safe lump. The flow excluded it correctly. Obs 25150 (day 2026-10-22) lists only aerodrome_pool as a sender: 5,955 transfers, 802.03 VVV, $21.47k, in line with the previous day (obs 24960: 6,050 transfers, $21.48k). Effect on flow_usd.burn: nil. This is the second such dust event in three days, from a different sender than anomaly 6 (0xb4595e…). If unlisted dust keeps appearing, the fix is a minimum-size threshold for unlisted senders in the asset config, not a change to the allowlist. If any unlisted sender sends recurring or material amounts, treat it as a possible new burn leg. [evidence: #25150, #24960]",
+    "decidedAt": "2026-10-23T12:06:51.419Z",
+    "decidedBy": "ai-infra-analyst"
+  },
+  {
+    "id": 6,
+    "assetId": "vvv",
+    "kind": "unlisted_sender",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "0xb4595ef72e2672d0b78acb4f13b3a8f08b72ac2d",
+    "severity": "degrading",
+    "status": "resolved",
+    "detail": {
+      "sender": "0xb4595ef72e2672d0b78acb4f13b3a8f08b72ac2d",
+      "transfers": 1,
+      "tokens": 0.00743558174401167,
+      "first": {
+        "tx": "0xfe23d12e84f9e801d39f70f615b9b1596f528598c19c627363e8907593808bd3",
+        "day": "2026-10-20"
+      },
+      "last": {
+        "tx": "0xfe23d12e84f9e801d39f70f615b9b1596f528598c19c627363e8907593808bd3",
+        "day": "2026-10-20"
+      },
+      "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+    },
+    "occurrences": 1,
+    "firstSeenAt": "2026-10-21T12:05:47.733Z",
+    "lastSeenAt": "2026-10-21T12:05:47.733Z",
+    "note": "One transfer of 0.0074 VVV (about $0.20 at $27.55) from 0xb4595e…2ac2d to the burn sink on 2026-10-20 (tx 0xfe23d1…8bd3). This is dust sent to the dead address by a third party. It is not a new Venice burn source. The flow excludes it correctly: obs 24771 (day 2026-10-20) lists only aerodrome_pool as a sender (6,398 transfers, 902.24 VVV, $22.47k). No buyback_safe or unlisted contribution was counted. Today's fetch (obs 24960, day 2026-10-21) raised no new unlisted transfers, and occurrences are still 1. The effect on flow_usd.burn is nil. If this sender or others start sending material, recurring amounts, the anomaly should reopen and be treated as a possible new burn leg. [evidence: #24771, #24960]",
+    "decidedAt": "2026-10-22T12:10:13.767Z",
+    "decidedBy": "ai-infra-analyst"
+  },
+  {
+    "id": 2,
+    "assetId": "vvv",
+    "kind": "cross_check_mismatch",
+    "metricKey": "flow_usd.burn",
+    "dedupeKey": "defillama:venice:dailyHoldersRevenue",
+    "severity": "degrading",
+    "status": "acknowledged",
+    "detail": {
+      "months": [
+        {
+          "month": "2026-04",
+          "primary": 135704.1237434594,
+          "check": 147822.03,
+          "diff_pct": 8.929652189088058
+        }
+      ],
+      "tolerance_pct": 5,
+      "primary_source": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]",
+      "check_source": "defillama:venice:dailyHoldersRevenue"
+    },
+    "occurrences": 34,
+    "firstSeenAt": "2026-10-12T15:53:29.664Z",
+    "lastSeenAt": "2026-11-13T00:46:48.636Z",
+    "note": "April is pre-window backfill history (200-day backfill 2026-10-12); tokens within 1.5% of Venice burn history; USD gap is daily CoinGecko close vs execution-time pricing. May-Oct within tolerance. Acked by Mike 2026-10-14.",
+    "decidedAt": "2026-10-14T16:39:47.577Z",
+    "decidedBy": null
+  },
+  {
+    "id": 1,
+    "assetId": "vvv",
+    "kind": "revenue_disclosure_stale",
+    "metricKey": "revenue_run_rate_usd",
+    "dedupeKey": "2026-08-17T00:00:00.000Z",
+    "severity": "advisory",
+    "status": "acknowledged",
+    "detail": {
+      "revenue_observed_at": "2026-08-17T00:00:00.000Z",
+      "index_at_disclosure": {
+        "value": 10428.849599212428,
+        "observed_at": "2026-08-17T00:00:00.000Z"
+      },
+      "index_latest": {
+        "value": 21239.09108705108,
+        "observed_at": "2026-11-03T00:00:00.000Z"
+      },
+      "move_pct": 103.65708494496869,
+      "threshold_pct": 30,
+      "basis": "near_disclosure",
+      "note": "usage_index has moved since the revenue figure was disclosed; the disclosed revenue may be stale"
+    },
+    "occurrences": 42,
+    "firstSeenAt": "2026-09-20T14:46:17.571Z",
+    "lastSeenAt": "2026-11-03T13:05:57.177Z",
+    "note": "watching for new disclosure",
+    "decidedAt": "2026-09-20T15:08:12.309Z",
+    "decidedBy": null
+  }
+]

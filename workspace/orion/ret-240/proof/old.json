@@ -1,0 +1,650 @@
+{
+  "assetId": "vvv",
+  "dryRun": true,
+  "fetchRunId": null,
+  "outcome": "ok",
+  "startedAt": "2026-11-30T04:04:40.099Z",
+  "endedAt": "2026-11-30T04:05:42.719Z",
+  "sources": [
+    {
+      "sourceId": "adapter:price.token",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "price_usd",
+        "diem_price_usd"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:price.token_check",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [
+        {
+          "metricKey": "price_usd",
+          "sourceId": "adapter:price.token_check",
+          "label": "level",
+          "primary": 25.588695370420417,
+          "check": 25.539450966652822,
+          "diffPct": 0.1924459338576515,
+          "tolerancePct": 2,
+          "ok": true
+        }
+      ],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "chain_levels",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "total_supply",
+        "staked_supply",
+        "locked_supply",
+        "emission_rate_annual",
+        "diem_supply",
+        "diem_locked_yield_share"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_stats",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [
+        {
+          "metricKey": "total_supply",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_stats",
+          "label": "level",
+          "primary": 81314152.88995975,
+          "check": 81314152.88995975,
+          "diffPct": 0,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "circulating_supply",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_stats",
+          "label": "level",
+          "primary": 49594014.502666116,
+          "check": 49594014.50266602,
+          "diffPct": 1.9530088203446975e-13,
+          "tolerancePct": 2,
+          "ok": true
+        },
+        {
+          "metricKey": "staked_supply",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_stats",
+          "label": "level",
+          "primary": 32526846.256477453,
+          "check": 32526846.256477453,
+          "diffPct": 0,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "locked_supply",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_stats",
+          "label": "level",
+          "primary": 8619963.813704632,
+          "check": 8619963.81370463,
+          "diffPct": 2.160850311540277e-14,
+          "tolerancePct": 0.1,
+          "ok": true
+        }
+      ],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:chain.view_sum",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "circulating_supply"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:vvv.staker_emission_share",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "staker_emission_share"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:vvv.staker_share_from_api",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [
+        {
+          "metricKey": "staker_emission_share",
+          "sourceId": "adapter:vvv.staker_share_from_api",
+          "label": "level",
+          "primary": 0.9469978506632007,
+          "check": 0.9469754887321958,
+          "diffPct": 0.0023613497104824563,
+          "tolerancePct": 1,
+          "ok": true
+        }
+      ],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_staking_yield",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [
+        {
+          "metricKey": "emission_rate_annual",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/vvv_staking_yield",
+          "label": "level",
+          "primary": 2000000,
+          "check": 1997060.1851851852,
+          "diffPct": 0.14699074074074162,
+          "tolerancePct": 1,
+          "ok": true
+        }
+      ],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:vvv.burn_history_tokens",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-04",
+          "primary": 19223.52982384248,
+          "check": 19223.52982384248,
+          "diffPct": 0,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-05",
+          "primary": 17956.76484735325,
+          "check": 17956.764847353243,
+          "diffPct": 4.051931222597633e-14,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-06",
+          "primary": 14579.435559678313,
+          "check": 14579.435559678308,
+          "diffPct": 3.742921451451564e-14,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-07",
+          "primary": 38093.24638197939,
+          "check": 38093.24638197937,
+          "diffPct": 5.7301162058155e-14,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-08",
+          "primary": 55498.41782516686,
+          "check": 55498.417825166835,
+          "diffPct": 5.2440829121323145e-14,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-09",
+          "primary": 36417.98171884965,
+          "check": 36417.9817188497,
+          "diffPct": 1.3985317388668507e-13,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "flow_tokens.burn",
+          "sourceId": "adapter:vvv.burn_history_tokens",
+          "label": "2026-10",
+          "primary": 42574.52499818815,
+          "check": 42574.789004256294,
+          "diffPct": 0.0006201033790875219,
+          "tolerancePct": 0.1,
+          "ok": true
+        }
+      ],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/diem_stats",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [
+        {
+          "metricKey": "diem_supply",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/diem_stats",
+          "label": "level",
+          "primary": 37438.73707029932,
+          "check": 37438.73707029932,
+          "diffPct": 0,
+          "tolerancePct": 0.1,
+          "ok": true
+        },
+        {
+          "metricKey": "diem_target_supply",
+          "sourceId": "http_json:https://outerface.venice.ai/api/app/vvv/diem_stats",
+          "label": "level",
+          "primary": 40000,
+          "check": 39500,
+          "diffPct": 1.25,
+          "tolerancePct": 5,
+          "ok": true
+        }
+      ],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:vvv.diem_target_supply",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "diem_target_supply"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.burn",
+        "flow_tokens.burn",
+        "flow_usd.burn_programmatic"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [
+        {
+          "txHash": "0xe8cc10bb7db5a8e7e8c7d28aaaa46bbe8f4df83b3eaac71314a247e3e94978aa",
+          "logIndex": 44,
+          "blockNumber": 63107415,
+          "from": "0x6a98d9ac09119bda622f1e825f2ed5f1158b4644",
+          "tokens": 0.11401384579948283,
+          "day": "2026-11-27"
+        },
+        {
+          "txHash": "0x49d3663447de2c9e9836603dc6351e07a7a805af2c43df619f91432fef6e4009",
+          "logIndex": 22,
+          "blockNumber": 63185025,
+          "from": "0xc548126e9a706b560561093daf4588f2a2d920a6",
+          "tokens": 0.25,
+          "day": "2026-11-28"
+        },
+        {
+          "txHash": "0x4eafa1e0c43901df1e94450f89efea451de7d6f0fd10356cdb42d286b7cee7f7",
+          "logIndex": 22,
+          "blockNumber": 63193451,
+          "from": "0xcb07f486ff3079c90de80c2f054868e530746ef7",
+          "tokens": 0.16265280176490404,
+          "day": "2026-11-28"
+        },
+        {
+          "txHash": "0x77f8ab9f36d0468c9688bca0ca9da0e1b6984a36e149e0b7ca87c065d53d832a",
+          "logIndex": 54,
+          "blockNumber": 63411199,
+          "from": "0xc5168aa71914e72c33a5af63bcdfd11ea7ca4e54",
+          "tokens": 0.5,
+          "day": "2026-11-28"
+        }
+      ],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "derived:burn_momentum",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": [
+        "usage_index: no new day with 30 complete days behind it"
+      ]
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "price_usd",
+      "value": 25.588695370420417,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "diem_price_usd",
+      "value": 1945.7564998160503,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "total_supply",
+      "value": 81314152.88995975,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "staked_supply",
+      "value": 32526846.256477453,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "locked_supply",
+      "value": 8619963.813704632,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "emission_rate_annual",
+      "value": 2000000,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "diem_supply",
+      "value": 37438.73707029932,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "diem_locked_yield_share",
+      "value": 0.8,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "circulating_supply",
+      "value": 49594014.502666116,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "staker_emission_share",
+      "value": 0.9469978506632007,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "diem_target_supply",
+      "value": 40000,
+      "observedAt": "2026-11-30T04:04:40.000Z",
+      "periodDays": null,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_usd.burn",
+      "value": 26733.544286883844,
+      "observedAt": "2026-11-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_tokens.burn",
+      "value": 1003.9486448110367,
+      "observedAt": "2026-11-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_usd.burn_programmatic",
+      "value": 26733.544286883844,
+      "observedAt": "2026-11-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_usd.burn",
+      "value": 26179.15645687943,
+      "observedAt": "2026-11-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_tokens.burn",
+      "value": 994.5530508289761,
+      "observedAt": "2026-11-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_usd.burn_programmatic",
+      "value": 26179.15645687943,
+      "observedAt": "2026-11-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_usd.burn",
+      "value": 26887.922160285336,
+      "observedAt": "2026-11-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_tokens.burn",
+      "value": 1055.902753537564,
+      "observedAt": "2026-11-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    },
+    {
+      "metricKey": "flow_usd.burn_programmatic",
+      "value": 26887.922160285336,
+      "observedAt": "2026-11-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": null
+    }
+  ],
+  "anomalies": [
+    {
+      "id": null,
+      "status": "acknowledged",
+      "kind": "unlisted_sender",
+      "metricKey": "flow_usd.burn",
+      "dedupeKey": "0x6a98d9ac09119bda622f1e825f2ed5f1158b4644",
+      "severity": "degrading",
+      "detail": {
+        "sender": "0x6a98d9ac09119bda622f1e825f2ed5f1158b4644",
+        "transfers": 1,
+        "tokens": 0.11401384579948283,
+        "first": {
+          "tx": "0xe8cc10bb7db5a8e7e8c7d28aaaa46bbe8f4df83b3eaac71314a247e3e94978aa",
+          "day": "2026-11-27"
+        },
+        "last": {
+          "tx": "0xe8cc10bb7db5a8e7e8c7d28aaaa46bbe8f4df83b3eaac71314a247e3e94978aa",
+          "day": "2026-11-27"
+        },
+        "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+      }
+    },
+    {
+      "id": null,
+      "status": "acknowledged",
+      "kind": "unlisted_sender",
+      "metricKey": "flow_usd.burn",
+      "dedupeKey": "0xc548126e9a706b560561093daf4588f2a2d920a6",
+      "severity": "degrading",
+      "detail": {
+        "sender": "0xc548126e9a706b560561093daf4588f2a2d920a6",
+        "transfers": 1,
+        "tokens": 0.25,
+        "first": {
+          "tx": "0x49d3663447de2c9e9836603dc6351e07a7a805af2c43df619f91432fef6e4009",
+          "day": "2026-11-28"
+        },
+        "last": {
+          "tx": "0x49d3663447de2c9e9836603dc6351e07a7a805af2c43df619f91432fef6e4009",
+          "day": "2026-11-28"
+        },
+        "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+      }
+    },
+    {
+      "id": null,
+      "status": "acknowledged",
+      "kind": "unlisted_sender",
+      "metricKey": "flow_usd.burn",
+      "dedupeKey": "0xcb07f486ff3079c90de80c2f054868e530746ef7",
+      "severity": "degrading",
+      "detail": {
+        "sender": "0xcb07f486ff3079c90de80c2f054868e530746ef7",
+        "transfers": 1,
+        "tokens": 0.16265280176490404,
+        "first": {
+          "tx": "0x4eafa1e0c43901df1e94450f89efea451de7d6f0fd10356cdb42d286b7cee7f7",
+          "day": "2026-11-28"
+        },
+        "last": {
+          "tx": "0x4eafa1e0c43901df1e94450f89efea451de7d6f0fd10356cdb42d286b7cee7f7",
+          "day": "2026-11-28"
+        },
+        "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+      }
+    },
+    {
+      "id": null,
+      "status": "acknowledged",
+      "kind": "unlisted_sender",
+      "metricKey": "flow_usd.burn",
+      "dedupeKey": "0xc5168aa71914e72c33a5af63bcdfd11ea7ca4e54",
+      "severity": "degrading",
+      "detail": {
+        "sender": "0xc5168aa71914e72c33a5af63bcdfd11ea7ca4e54",
+        "transfers": 1,
+        "tokens": 0.5,
+        "first": {
+          "tx": "0x77f8ab9f36d0468c9688bca0ca9da0e1b6984a36e149e0b7ca87c065d53d832a",
+          "day": "2026-11-28"
+        },
+        "last": {
+          "tx": "0x77f8ab9f36d0468c9688bca0ca9da0e1b6984a36e149e0b7ca87c065d53d832a",
+          "day": "2026-11-28"
+        },
+        "scan": "transfer_flow:token>burn_sink[aerodrome_pool,buyback_safe]"
+      }
+    },
+    {
+      "id": null,
+      "status": "open",
+      "kind": "revenue_disclosure_stale",
+      "metricKey": "revenue_run_rate_usd",
+      "dedupeKey": "2026-10-14T00:00:00.000Z",
+      "severity": "advisory",
+      "detail": {
+        "revenue_observed_at": "2026-10-14T00:00:00.000Z",
+        "index_at_disclosure": {
+          "value": 17547.166452942918,
+          "observed_at": "2026-10-14T00:00:00.000Z"
+        },
+        "index_latest": {
+          "value": 23642.44034187031,
+          "observed_at": "2026-11-30T00:00:00.000Z"
+        },
+        "move_pct": 34.73651375721194,
+        "threshold_pct": 30,
+        "basis": "near_disclosure",
+        "note": "usage_index has moved since the revenue figure was disclosed; the disclosed revenue may be stale"
+      }
+    }
+  ],
+  "watch": []
+}

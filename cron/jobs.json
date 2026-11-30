@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2029
+        "completed": 2030
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-11-29T20:15:00-08:00",
-      "last_run_at": "2026-11-29T18:16:03.159562-08:00",
+      "next_run_at": "2026-11-29T21:15:00-08:00",
+      "last_run_at": "2026-11-29T19:17:31.588249-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-29T19:16:43.051597-08:00",
-        "by": "uranus:4130526:ba0d871ed70b4c3a9d9d8d8390ad8361"
+        "at": "2026-11-29T20:15:53.948859-08:00",
+        "by": "uranus:4130526:ded3409b26554ff18c159c55d99a3ada"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-29T19:15:00-08:00",
-        "dispatched_at": "2026-11-29T19:15:52.503226-08:00",
+        "scheduled_at": "2026-11-29T20:15:00-08:00",
+        "dispatched_at": "2026-11-29T20:15:52.484595-08:00",
         "lateness_seconds": 52.5,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "1a24f0e8aa82471fac8bf1b83ba62f42"
+        "7664b7cead6e4774ac8c5eb44c0b357c"
       ],
       "last_failure": {
         "at": "2026-11-29T15:15:54.076020-08:00",
@@ -470,5 +470,5 @@
       "timezone": "America/Los_Angeles"
     }
   ],
-  "updated_at": "2026-11-29T19:16:43.052464-08:00"
+  "updated_at": "2026-11-29T20:15:53.949480-08:00"
 }
