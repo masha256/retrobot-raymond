@@ -30,6 +30,7 @@ Use when Mike asks to record a new series (growth, revenue, yield), to cut a thi
   - A re-price that reads active rows only leaves superseded and rejected rows carrying the old source's USD. Count them per metric in the re-price output (dry run and `--yes`) and in the proof table rather than rewriting history no report reads, and put keep-vs-purge to Mike as a decision.
   - A re-price must recompute derived rows over EVERY day it prices, including unchanged or 0→0 days and days an interrupted earlier run already wrote. Counting only the days whose value changes in this run leaves derived rates stale for good after a partial `--yes`.
 - VVV revenue is disclosure-based; its only daily series is DefiLlama. Keep it as a labelled proxy next to the disclosures, not as the official figure.
+- **`revenue_disclosure_stale` triage:** the usage index has moved past the threshold since the last disclosure, so look for a newer one first: web-search the founder's X posts and news for "annualized revenue" (Voorhees posts milestone run rates; community-call recaps repeat them). Compare the disclosed change with the index `move_pct` (a matching move validates both). Recommend recording it (`data set ... --citation <post url> --quote <exact text>`) and resolving the anomaly; flag the observed date when the post's UTC and US dates differ. If nothing new exists, ack with a "watching for new disclosure" note.
 
 ## Circulating supply (owned definitions, no CoinGecko)
 The market-cap basis only: it feeds `marketCap`, `multiples.mcapTo*` and `perToken.*`, never a `yields.*` field (those divide by total/staked/locked supply), growth or flows. Say so whenever a brief claims a supply change moves "yields on market cap".
@@ -153,11 +154,24 @@ Monitor-only flows raise no `unlisted_sender` anomaly by design, so nothing flag
 
 ### Triage unlisted senders
 
+**Known VVV family (as of 2026-11-29):** nearly every VVV burn-sink `unlisted_sender` so far is one third-party smart-wallet product. Senders are beacon proxies (284 bytes, beacon `0xa19a…89a9`; earlier 164-byte proxies via router `0x3a73…7495`) driven by keeper `0x6767…7896` through router `0xe7ca…4254`, selector `0xb0fc55b9`, with users calling `burn()` for round amounts. Match the tx `to`/selector and the sender bytecode first; a match is "ack, effect nil" (template: notes on #18-#66). The structural ignore rule is RET-240. Bulk-ack by looping `ack <id> <shlex-quoted note>` over ssh (about 1.3 s each), then re-read `data anomalies vvv --all`.
+
 **A single `unlisted_sender` anomaly on a valuation flow (the recurring VVV burn-sink case):**
 1. Read the anomaly's `detail` (sender, tokens, tx, day) and the same asset's earlier `unlisted_sender` rows (`note` = precedent).
 2. Decode the tx: `eth_getTransactionByHash` + receipt, then `eth_getCode` / nonce of the sender. A tiny contract triggered inside a batch or keeper tx that touches many orders is a third-party wallet, not a protocol leg. The keyless `https://mainnet.base.org` returns 403 to Python urllib's default User-Agent, so send a `user-agent` header.
 3. Compare that day's stored row `sourceDetail.senders` with the days before (count, tokens, USD). Only listed senders appear, so the effect on the flow is nil, and you state it as nil.
 4. Recommend the disposition, plus the structural fix if dust keeps recurring.
+
+**A backlog of open `unlisted_sender` rows (Mike asks "what are all the <asset> decisions"):** don't triage row by row. Decode every row's tx in one execute_code loop and group by tx `from` (keeper), tx `to` (router), selector, and sha of the sender's runtime code. Dozens of "dust" anomalies usually collapse into ONE third-party product (e.g. 48 identical beacon-proxy user wallets swept by one keeper/router, burning round user-chosen amounts), and that one finding is the disposition for all of them. Then:
+- Re-check the resolved/acked precedents with the same grouping: earlier "random dust" may be the same family through an older router.
+- Search the protocol's recent announcements for a NEW burn/buyback mechanism launched in the window (VVV: Minds' markup burn) before calling the senders third-party; a new protocol burner would look exactly like an unlisted sender. Say whether anything in the backlog could be it.
+- Size it: total tokens, per day, and % of the listed flow, so Mike sees it's immaterial (or not).
+- One ack note template for the whole family, citing beacon/keeper/router, "not a protocol leg; not counted; effect nil". Acks run one `ack <id> <note>` per row (no bulk verb); do them only on Mike's go.
+- Watch the trend (per-transfer size and senders/day rising) and say it: a growing family means a structural ignore rule, not more acks.
+
+**Beacon proxies are not EIP-1167 clones:** a beacon proxy's runtime calls `implementation()` (`0x5c60da1b`) on a beacon address embedded in its bytecode, then delegatecalls; `from_ignore_clones_of` won't match it, and per-user wallets mean `from_ignore` can't list them. The fitting fix is an ignore rule keyed on the beacon address (read it from the code; `eth_call` the beacon's `implementation()`/`owner()` to tie it to the router) or on the runtime-code hash. It's an engine option, so it needs a spec and release. Prefer it over a dust floor whenever the family's transfer sizes overlap the protocol's own legs.
+
+**Explorer lookups for an unknown contract** (Blockscout v2, 4byte) are often blocked or empty; don't stall on naming the product. The on-chain grouping (same code, same keeper/router, beacon owned by the router) is enough evidence for the disposition.
 
 **Dust rule (`ignore_below_tokens`) limits:** it drops transfers below N tokens from *unlisted* senders only; listed senders count whatever their size (`src/ingest/flow.ts`). Before proposing it, compare N with the size of the protocol's own per-transfer legs. When the programmatic legs are as small as the dust (VVV: ~0.16 VVV per Aerodrome burn, dust 0.01–0.16), a per-transfer floor would also hide a new burner address. Name that blind spot and the backstop that would still catch it (e.g. a first-party monthly-sum cross-check and its tolerance in tokens). Offer a per-sender daily count/sum threshold as the stronger, generic alternative (an engine option, so it needs a spec). The floor never moves a stored value, but it moves the config hash, so re-pin the asset test.
 

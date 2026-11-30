@@ -2,6 +2,12 @@
 
 Linear is the project board for Orion. Workspace "Retrograde Capital", team `RET`, project `orion`.
 
+## Linear tickets (Mike, 2026-11-29)
+- All Orion code changes go through Linear. Every suggested fix comes with a suggestion to open a ticket in Linear project **Orion** (team RET); open it when Mike says so. Labels are `Bug`, `Improvement`, `Feature`, `Question`, `Blocked`, `Future` and `Soaking`; apply the one he names.
+- Outside a Linear session the first `linear_issue_create` returns APPROVAL_REQUIRED. Call it again with identical arguments to ask Mike in chat.
+- Ticket body: problem, the on-chain/DB evidence (addresses, ids, sizes), why the existing knobs don't fit, the proposed fix, acceptance (tests, value-neutral proof, hash re-pin, spec then soak then prod). Examples: RET-240 (Bug), RET-241 (Improvement).
+- Prod has no remote verb for manual data entry yet: `data set ... --citation --quote` is CLI-only. A cited disclosure can't be recorded on prod over ssh until RET-241 ships, so flag it as a blocker. Pending once it ships: VVV $200M (observed 2026-11-24) and resolve anomaly #36.
+
 ## Rules (Mike)
 - One parent issue per phase; one sub-issue per step/sub-task inside it (nesting allowed, e.g. R2 -> its rollout steps).
 - Anything that needs Mike to act (a decision, a go, a sudo step, a sign-off) gets the `Blocked` label. Remove it once he has done his part.
