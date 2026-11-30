@@ -180,7 +180,7 @@ merges second rebases. Decisions Mike made:
 - **systemd behaviour,** checked on uranus with throwaway user units:
   - With `SuccessExitStatus=1`, an exit of 1 gives `ExecStopPost` the values `SERVICE_RESULT=success` and `EXIT_STATUS=1`.
     After that, `show -p ExecMainStatus` reads 0, so judge a day's outcome with `runs`, not the unit status.
-  - A `Persistent=true` timer enabled for the first time does not fire for a slot that has already passed today. This holds only while it has no stamp file. A timer that has ever fired catches up at once when it is re-enabled after its slot. So before `timer enable`, check that `status`'s `timer.last_trigger` is empty.
+  - A `Persistent=true` timer enabled for the first time does not fire for a slot that has already passed today. This holds only while it has no stamp file (`~/.local/share/systemd/timers/stamp-pluto-run.timer`). A timer that has ever fired catches up at once when it is re-enabled after its slot. So before `timer enable`, check `status`'s `timer.stamp`, not `timer.last_trigger`: after `timer disable` the unit can unload and `last_trigger` reads `n/a` even though the stamp exists.
 
 ## Moving judgement into Pluto (Orion precedent)
 
@@ -234,6 +234,21 @@ Lessons from the first live runs (2026-11-29, opus-5-5):
   local `claude` CLI on uranus is stale, so the version is the newer of `claude --version` and npm latest.
 - A shadow-day script exists: `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]`
   (scratch under `workspace/pluto/ret208-shadow`, aborts if Gordon's run for the day is missing).
+
+## venus production (RET-209)
+
+The runbook is `docs/ops/venus.md` and the spec and plan are the `2026-11-29-pluto-on-venus` docs. Mike runs
+`scripts/provision/pluto-host.sh` as root; Raymond deploys over the `pluto-prod` forced-command key with
+`scripts/release/deploy.sh`.
+
+- Root code on venus never opens, stats, chmods or chowns anything under `/home/pluto-prod`. Do the work as
+  `runuser -u pluto-prod --` instead, and refuse symlinks in preflight. Why: `pluto-prod` owns that tree, so it can
+  swap a file for a symlink and turn a root `chown` or SQLite open into a root escalation. Two review rounds
+  caught this, in `pluto-backup` and in `lib.sh`.
+- Opening a WAL-mode DB read-only, even a `.backup` copy, leaves a 32 KB `-shm` and an empty `-wal` beside it.
+  Code that copies, checks or cleans up a DB directory must handle those two files.
+- A run's outcome comes from `runs`, not `status`: after a partial run (exit 1 with `SuccessExitStatus=1`),
+  systemd shows `ExecMainStatus=0`.
 
 The subscription-OAuth request recipe and its pitfalls are in `references/claude-subscription-oauth.md`.
 It covers the identity block, the disguised 429, the per-model version floor, what server tools

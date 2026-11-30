@@ -191,20 +191,20 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2026
+        "completed": 2027
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-11-29T17:15:00-08:00",
-      "last_run_at": "2026-11-29T15:15:54.076020-08:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: Provider 'anthropic' is set in config.yaml but its only credential is cooling down after a rate limit / quota error (429); the next one resets at 2026-11-29 23:40 UTC. Wait for the reset, add another credential with `hermes auth add anthropic`, or switch to a different provider with `hermes model`.",
+      "next_run_at": "2026-11-29T18:15:00-08:00",
+      "last_run_at": "2026-11-29T16:16:17.524879-08:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "failure_streak": 2,
+      "failure_streak": 0,
       "deliver": "local",
       "origin": {
         "platform": "telegram",
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-29T16:15:54.171152-08:00",
-        "by": "uranus:4130526:59a8ae61153a418386dd3c8ec442555a"
+        "at": "2026-11-29T17:15:53.885529-08:00",
+        "by": "uranus:4130526:ecff7bfb769940c6bd205949dec0cc29"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-29T16:15:00-08:00",
-        "dispatched_at": "2026-11-29T16:15:52.550839-08:00",
-        "lateness_seconds": 52.6,
+        "scheduled_at": "2026-11-29T17:15:00-08:00",
+        "dispatched_at": "2026-11-29T17:15:52.476347-08:00",
+        "lateness_seconds": 52.5,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "92c806a27eb74aa9985af9a3ad38de1e"
+        "12e2da9dd2ce435a938dace3751eb9c8"
       ],
       "last_failure": {
         "at": "2026-11-29T15:15:54.076020-08:00",
@@ -470,5 +470,5 @@
       "timezone": "America/Los_Angeles"
     }
   ],
-  "updated_at": "2026-11-29T16:15:54.171768-08:00"
+  "updated_at": "2026-11-29T17:15:53.886158-08:00"
 }

@@ -141,3 +141,13 @@ Task 8: docs fix round DONE 1dbcc16 — controller read the diff (README run ord
 Task 8: complete (commits 938d6ba..1dbcc16, review clean)
 Phase A code complete at 1dbcc16. Controller verification: vitest 228/228, typecheck ok, provision harness 356/0 (incl. 143 py), release harness 133/0, /usr/bin/python3 unittest OK. 31 files, +8029.
 Final whole-branch review: dispatched sa-0-a142c76b, range 38b7b39..1dbcc16
+Final review (sa-0-a142c76b): Ready with fixes. 0 Critical; 2 Important (I1 Task 9 snapshot path wrong + 3 inconsistent procedures; I2 no self-check for python3 tarfile.data_filter); 8 Minor. Real-CLI end-to-end Phase A flow passed on a scratch .backup of the live 30 MB DB (counts equal, board byte-equal). All ledger deferred minors triaged 'can wait'.
+Ruling: canonical snapshot = uranus git archive | tar --strip-components=2 into /home/hermes/pluto-provision-<sha>; Mike scp -r to venus /tmp/pluto-provision; run from there.
+Ruling: fix all 8 minors in the one fix wave (m1 deploy retry->switch, m2 plan text, m3 status timer.stamp for the pre-check, m4 emit BrokenPipe, m5 load schema compare refusing newer, m6 backup reports/ rule = load's, m7 runuser children off Mike's tty, m8 timer.enabled enabled*).
+Final fix wave: dispatched sa-0-1345c15c, FIX_BASE 1dbcc16
+Final fix wave: DONE_WITH_CONCERNS abe1bf9 (vitest 228, provision 386/0, release 145/0, py 152); dispatched scoped re-review, range 1dbcc16..abe1bf9
+Final re-review (sa-0-e20b54b3): all 10 findings ADDRESSED, no new Critical/Important. Verified live reports/ = 74 flat .md regular files (m6 safe for tonight).
+Task final: parked — deploy.sh <older installed tag> now switches (switch has no schema-downgrade guard; rollback has one) — Ruling: forward deploys only in Phase A/B and the runbook routes going back through rollback; carry a downgrade guard to the Phase B T13 re-check — costs an unguarded downgrade if someone deploys an old tag by hand.
+Task final: parked — lib.sh:259-262 comment says HOME_USER children never hold Mike's terminal; runuser without --pty may not setsid, so /dev/tty stays openable — Ruling: fds are detached and Ubuntu sudo use_pty is on; soften the comment in Phase B — costs a misleading comment.
+Ruling: SDD workspace is kept (not deleted) — Phase B Tasks 12-16 continue under this plan and ledger after RET-208 merges.
+Task 9 step 1: PR https://github.com/masha256/pluto/pull/3 opened at abe1bf9 (branch pushed over HTTPS). Awaiting Mike's merge.
