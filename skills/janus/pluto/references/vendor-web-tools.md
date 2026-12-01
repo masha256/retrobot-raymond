@@ -1,0 +1,61 @@
+# Vendor web tools (client-side search/fetch) for an in-process agent
+
+Use when an in-process agent (Pluto, Orion) should search through a vendor (Parallel, Exa, Tavily,
+Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike asks MCP vs code.
+
+## How it works and what it costs
+
+- Custom tools executed locally work on the subscription OAuth token unchanged: the model emits
+  `tool_use`, the app runs the vendor call and sends a `tool_result`. Pluto's `runLoop` already
+  does this for the submit tool, so the change is a dispatch in `runTool`, not a new loop.
+- Every client tool call is a round trip. A run needs about searches + fetches + 1 requests
+  instead of ~1, so raise the `requests` budget (asset 8 → ~12, regime 12 → ~18).
+- `usage.server_tool_use` stays 0: count searches/fetches in the adapter, or budgets never trip.
+- `citations.ts` only reads server-tool result blocks in assistant turns. Feed the retrieved-URL
+  set from the adapter, or every high-catalyst rationale is rejected as uncited.
+- Put an `ephemeral` `cache_control` on the last block of the last message each turn; later round
+  trips then read the prefix from cache (measured: 5.2k cache_read vs 0.6k uncached input).
+- Cap tool-result text (~20k chars) like `MAX_FETCH_CONTENT_TOKENS`. Fetching through a vendor
+  (not local `fetch`) avoids SSRF on the host.
+- The Pluto prompts say only "web search and fetch", so keep the tool names `web_search` and
+  `web_fetch`; transcripts and docs stay comparable with the server-tool path.
+
+## MCP vs coded adapters (the answer Mike got, with evidence)
+
+- MCP standardises transport and discovery, not tool shapes. Parallel's hosted MCP exposes
+  `web_search(objective, search_queries[])` and `web_fetch(urls[], …)`; other vendors pick their own
+  names and args. Pluto's prompts, budgets, citation check and caps depend on fixed names and
+  outputs, so a per-vendor mapping is needed either way.
+- Recommended shape: a small `WebProvider` interface (`search(query) → [{url,title,excerpt}]`,
+  `extract(url) → {url,title,content}`) with one coded adapter per vendor and a config switch;
+  an MCP-backed adapter can implement the same interface later. Hermes's own
+  `plugins/web/<vendor>/provider.py` is the precedent (Parallel's is ~90 lines).
+- Anthropic's hosted MCP connector (`mcp_servers` + `mcp_toolset`, beta header
+  `mcp-client-2025-11-20`) answered `400 … Error while communicating with MCP server` on the
+  subscription token for every server tried, including a public no-auth one. Before designing on
+  it, re-probe with `https://mcp.deepwiki.com/mcp` first: a failure there is the connector/billing
+  path, not the vendor's auth.
+
+## Parallel API (the vendor Hermes and Gordon already use)
+
+- New code: `POST https://api.parallel.ai/v1/search` and `/v1/extract`, header `x-api-key`.
+  v1 moves `max_results`/`fetch_policy` (search) and `full_content`/`excerpt_settings` (extract)
+  inside `advanced_settings`; v1beta top-level shapes get a 422 on v1.
+- Search needs `search_queries` (1–3 short keyword queries) plus a goal-style `objective`. Sending
+  the raw question as both is the documented quality pitfall, so give the tool schema both fields
+  (or derive keywords) rather than one `query` string copied twice.
+- Modes: `turbo`/`fast` $1 per 1k (~0.2/0.7 s; `fast` is their agent default), `basic`/`advanced`
+  $5 per 1k (`advanced` is the API default, ~3 s). Extract $1 per 1k URLs. Pluto's volume
+  (~250 searches + ~75 extracts a day) is ~$0.33/day in fast mode.
+- venus `.env` comes from `scripts/provision/files/env.template` once and is never overwritten, so
+  a new key (`PARALLEL_API_KEY`) needs a template line, the blank-key invariant (`nonBlank`), and a
+  runbook step for Mike to add it by hand on the existing host.
+
+## Probing
+
+`scripts/web_tools_probe.py` (Hermes venv python: it has `anthropic` and `parallel`):
+- `loop` runs one client-tool search/extract loop on the subscription token and prints requests,
+  cache tokens, tool timings and whether the cited URL was retrieved;
+- `list <mcp url>` does raw MCP JSON-RPC (`initialize` → reuse the `mcp-session-id` header →
+  `tools/list`), accepting JSON or SSE bodies. Exa/Tavily hosted MCPs refuse without a key.
+It parses the profile `.env` itself (lines may be `export`-prefixed) and never prints secrets.

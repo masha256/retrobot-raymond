@@ -146,6 +146,10 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
   claim taken from docs alone has been wrong before.
 - Spell out cost and billing consequences in the question itself, e.g. metered key vs subscription,
   and whether search is billed per use.
+- For a "how easy is X" research ticket, answer with a live one-request spike (scripts or probes,
+  never docs alone) plus a table of measured requests/tokens/latency and the vendor's $/1k at Pluto's
+  daily volume, then the concrete change list against the real files. Mike follows up with design
+  questions and then says "build with superpowers" on the same ticket.
 - Mike usually takes the recommended option and approves design sections as they are. So keep the
   number of questions small, about five decisions, and present the design in about three sections.
   Put any extras you added while writing the spec into the spec-review select as a short list, so
@@ -257,6 +261,9 @@ The runbook is `docs/ops/venus.md` and the spec and plan are the `2026-11-29-plu
   Code that copies, checks or cleans up a DB directory must handle those two files.
 - A run's outcome comes from `runs`, not `status`: after a partial run (exit 1 with `SuccessExitStatus=1`),
   systemd shows `ExecMainStatus=0`.
+
+Searching through a vendor (Parallel) instead of Anthropic's server tools, MCP vs coded adapters, and
+Parallel's API/pricing: `references/vendor-web-tools.md`, with `scripts/web_tools_probe.py`.
 
 The subscription-OAuth request recipe and its pitfalls are in `references/claude-subscription-oauth.md`.
 It covers the identity block, the disguised 429, the per-model version floor, what server tools
