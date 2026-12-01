@@ -24,7 +24,7 @@ Live since 2026-10-10 (main `901070a`, spec `docs/superpowers/specs/2026-10-10-o
 - Daily totals only, never raw logs. No new general DefiLlama deps; Llama Airforce OK for CRV. VVV/HYPE revenue = DefiLlama dailyRevenue as labelled proxy (VVV plus disclosures).
 
 ## Pitfalls
-- Hyperliquid `userFillsByTime` keeps only ~12 days: `hype.fund_buys_daily` can't be backfilled; it grows forward. Move HYPE valuation off DefiLlama only after ~180 days of overlap.
+- HYPE revenue is first-party: the Assistance Fund's balance change / 0.99, plus burned fees and reserve yield. The fills API is count-capped, not time-capped; see `hyperliquid-and-dev-gotchas.md`. Days the API no longer serves come from stored history rows, never from zero-filled days.
 - A full `data fetch <asset> --backfill-days 362` re-scans every series (VVV alone >30 min). For new report series, backfill with `--metric <key>` per new metric only (~40 min total for all 7).
 - Any new `reporting` block changes every asset hash: re-pin the hashes in the ingest tests and cadence test.
 - The full vitest run can time out CLI subprocess tests under load; rerun those files with `--maxWorkers=1` before calling it a failure.
