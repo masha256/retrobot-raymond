@@ -107,7 +107,11 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    the run supplies the symbol and date and submits through a tool.
 13. Agent-layer tests drive a scripted `ModelClient` (`tests/agent/scripted.ts`: `textMsg`,
    `toolUseMsg`, `searchMsg`, `fetchMsg`, `usage`). Extend those builders rather than hand-rolling
-   message shapes; the builders match the SDK types.
+   message shapes; the builders match the SDK types. In a fake-timer test of the real client,
+   `await import('@anthropic-ai/sdk')` BEFORE `vi.useFakeTimers()` and assert `vi.getTimerCount() > 0`
+   before advancing: the client imports the SDK lazily and only arms its deadline timer after that
+   import resolves, which under full-suite load can outlast a short `setImmediate` loop, so the test
+   hangs on one run in two. Run the full suite at least twice before calling it green.
 14. Every command that goes through `openInstall` (`board`, `config show`, and others) runs the
    migrations and needs `pluto.config.json`. `config check` opens no DB. A tool that has to read
    without side effects (forced-command verbs, comparing backups) opens the file directly with
@@ -152,9 +156,10 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
 The design is `docs/superpowers/specs/2026-11-29-pluto-on-venus-design.md`, with its plan beside it,
 split into Phase A (independent of the judgement-layer work) and Phase B (cutover). Read both before
 any deploy work. The work runs on branch `ret-209-pluto-on-venus`. A copy of its SDD ledger is in
-`workspace/pluto/ret-209-sdd/`; when resuming, trust that ledger and `git log`. The RET-208 and RET-209
-branches merge to main through separate PRs. Both add a command registration in `src/cli.ts`, so whichever
-merges second rebases. Decisions Mike made:
+`workspace/pluto/ret-209-sdd/`; when resuming, trust that ledger and `git log`. The in-process layer and
+the venus Phase A scripts are both on main. The deployed checkout `/home/hermes/pluto` (the `pluto` on PATH
+that Gordon's cron runs) is NOT auto-updated and stays on the pre-merge main until the cutover; don't pull
+or rebuild it casually, because the new build migrates the live DB on first open. Decisions Mike made:
 
 - **Host:** user `pluto-prod` on venus, with one prod install and no staging.
 - **Releases:** an annotated tag `pluto-YYYY.MM.DD.N` on main, built on uranus by `build.sh`, then
@@ -222,18 +227,21 @@ the same rule to any new submit tool. Keep every submit tool's input flat (scala
 the DB columns) and count rejections per response, not per call. Nested objects get garbled by
 opus, and a per-call counter ends the run before the model sees the error.
 
-Lessons from the first live runs (2026-11-29, opus-5-5):
-- Keep custom submit-tool schemas FLAT (scalar fields like `catalyst_score`/`catalyst_rationale`). With nested
-  objects, 40% of submit turns leaked tool-call markup into strings (`"\n<parameter name=\"score\">0"`) or split
-  one read into one call per field; the flat schema took it to 0/49.
-- Count submit rejections per model RESPONSE, not per call, or a fragmented response hits the limit before the
-  model ever sees an error.
-- Every model request needs its own wall-clock deadline (`REQUEST_TIMEOUT_MS`, 5 min): one streamed request stalled
-  1 h 50 m with the SDK's timeout in place.
-- The API enforces a minimum Claude Code version per model (`400 ... version 2.1.280 or newer is required`); the
-  local `claude` CLI on uranus is stale, so the version is the newer of `claude --version` and npm latest.
-- A shadow-day script exists: `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]`
-  (scratch under `workspace/pluto/ret208-shadow`, aborts if Gordon's run for the day is missing).
+Measured live behaviour (opus-5-5, 49 markets), the baseline to judge prod days against:
+- With the flat submit schema, the 5-minute per-request deadline (`REQUEST_TIMEOUT_MS`) and the npm-version
+  lookup in place, a day runs in about 10 min. Each asset run takes 1 request (35–55 s, 3–5 searches). A day
+  costs about 6 M input tokens (no caching is possible, mostly search results), 170 k output, 200 searches.
+  A day far over that means a stalled request or retries: read `pluto runs --date`.
+- The SDK's own timeout does not bound a stalled stream. Keep the per-request deadline on any new model call.
+- Against Gordon's harness: technical, macro and inertia sign agree on every market. Catalyst sign
+  agrees on 65–80% of markets, and almost every gap is Pluto scoring ±1/2 on a small item Gordon holds at 0.
+  Mike accepted that, so don't tune the prompt to close it.
+- Pluto has only web_search/web_fetch, no on-chain RPC. It misses governance or contract events that
+  only show on-chain (it holds 0 until news reports them). That is the known capability gap; surface it
+  rather than calling it a judgement error.
+- Multi-day shadow proofs are driven by `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]`
+  (scratch under `workspace/pluto/ret208-shadow`; it aborts before touching anything if Gordon's run for the
+  day is missing), scheduled as one-shot crons after Gordon's 07:00 run.
 
 ## venus production (RET-209)
 
