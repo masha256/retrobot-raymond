@@ -1,0 +1,483 @@
+{
+  "asset": "hype",
+  "day": "2026-11-29",
+  "windowDays": 91,
+  "price": 65.75462402652,
+  "marketCap": 15624782040.479856,
+  "fdv": 62416455841.31982,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-11-29",
+    "windowDays": 91,
+    "category": "perp_dex",
+    "scope": "protocol_share_only",
+    "revenue": {
+      "annualized": 1073841993.7925463,
+      "growth": {
+        "current": 267724990.23321015,
+        "prior": 159759460.44755337,
+        "change": 0.6758005409081878,
+        "annualized": 6.931462708906266
+      },
+      "growthExNew": {
+        "current": 220557024,
+        "prior": 157329331,
+        "change": 0.4018811533623059,
+        "annualized": 2.8766536322045835
+      },
+      "excludedFromExNew": [
+        "reserve_yield"
+      ],
+      "provisional": true,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "trading",
+          "label": "trading fees (DefiLlama dailyRevenue)",
+          "method": "measured",
+          "sourceTypes": [
+            "third_party"
+          ],
+          "priceBasis": "legacy",
+          "annualized": 884651799.5604396,
+          "windowSum": 220557024,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 220557024,
+            "prior": 157329331,
+            "change": 0.4018811533623059,
+            "annualized": 2.8766536322045835
+          }
+        },
+        {
+          "id": "reserve_yield",
+          "label": "reserve yield on user deposits",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "legacy",
+          "annualized": 189190194.2321067,
+          "windowSum": 47167966.23321016,
+          "settlement": "periodic",
+          "started": "2026-08-26",
+          "daysMeasured": 55,
+          "provisionalDays": 36,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": 47167966.23321016,
+            "prior": 2430129.4475533804,
+            "change": 18.409651728922586,
+            "annualized": 146629.7353140848
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": null,
+      "measuredAnnualized": 0,
+      "notMeasured": [
+        "hlp",
+        "builders",
+        "deployers",
+        "referrers"
+      ],
+      "lines": [
+        {
+          "id": "hlp",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "HLP vault share of trading fees: not read from the Hyperliquid API yet (Phase 3)",
+          "to": "lps"
+        },
+        {
+          "id": "builders",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "builder fees: not read yet (Phase 3)",
+          "to": "builders"
+        },
+        {
+          "id": "deployers",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "HIP-3 deployer shares: not read yet (Phase 3)",
+          "to": "deployers"
+        },
+        {
+          "id": "referrers",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "referral rebates: not read yet (Phase 3)",
+          "to": "referrers"
+        }
+      ]
+    },
+    "grossProfit": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "cost of revenue not measured"
+      }
+    },
+    "holders": {
+      "annualized": 1073841993.7925463,
+      "growth": {
+        "current": 267724990.23321015,
+        "prior": 159759460.44755337,
+        "change": 0.6758005409081878,
+        "annualized": 6.931462708906266
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "af_buyback",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "third_party"
+          ],
+          "priceBasis": "legacy",
+          "annualized": 884651799.5604396,
+          "growth": {
+            "current": 220557024,
+            "prior": 157329331,
+            "change": 0.4018811533623059,
+            "annualized": 2.8766536322045835
+          },
+          "note": "burned by validator vote (Dec 2025); tokens sit in a keyless system address, not destroyed on chain",
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 884651799.5604396,
+          "net": 884651799.5604396,
+          "yield": 0.014173374435252671
+        },
+        {
+          "id": "reserve_yield_paid",
+          "label": null,
+          "of": "reserve_yield",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "legacy",
+          "annualized": 189190194.2321067,
+          "growth": {
+            "current": 47167966.23321016,
+            "prior": 2430129.4475533804,
+            "change": 18.409651728922586,
+            "annualized": 146629.7353140848
+          },
+          "note": "paid into the Assistance Fund",
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 189190194.2321067,
+          "net": 189190194.2321067,
+          "yield": 0.00303109479194207
+        }
+      ],
+      "byBucket": {
+        "burn": {
+          "annualized": 1073841993.7925463
+        },
+        "hold": null,
+        "cash": null
+      }
+    },
+    "protocol": {
+      "annualized": -5.976839379949884e-8,
+      "growth": {
+        "current": -1.4901161193847656e-8,
+        "prior": -1.3969838619232178e-8,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: a window is zero or negative"
+      },
+      "remainder": true,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "remainder",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "derived",
+          "sourceTypes": [],
+          "priceBasis": "legacy",
+          "annualized": -5.976839379949884e-8,
+          "growth": {
+            "current": -1.4901161193847656e-8,
+            "prior": -1.3969838619232178e-8,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: a window is zero or negative"
+          },
+          "note": "revenue less holders and the other uses, before the costs not measured"
+        }
+      ]
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": 0,
+      "pct": 0,
+      "basis": "revenue"
+    },
+    "belowLine": {
+      "toHolders": 0,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "holderFlow": {
+      "gross": 1073841993.7925463,
+      "net": 1073841993.7925463,
+      "netOfDilution": 422281824.16075015,
+      "growth": {
+        "current": 267724990.23321015,
+        "prior": 159759460.44755337,
+        "change": 0.6758005409081878,
+        "annualized": 6.931462708906266
+      },
+      "byBucket": {
+        "burn": {
+          "gross": 1073841993.7925463,
+          "net": 1073841993.7925463,
+          "yield": 0.017204469227194742,
+          "fromRevenue": 1073841993.7925463,
+          "fromBelowLine": 0
+        },
+        "hold": null,
+        "cash": null
+      },
+      "fromRevenue": 1073841993.7925463,
+      "fromBelowLine": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "af_buyback",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "measured",
+          "sourceTypes": [
+            "third_party"
+          ],
+          "priceBasis": "legacy",
+          "metric": "flow_usd.af_buyback",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 884651799.5604396,
+          "net": 884651799.5604396,
+          "yield": 0.014173374435252671,
+          "growth": {
+            "current": 220557024,
+            "prior": 157329331,
+            "change": 0.4018811533623059,
+            "annualized": 2.8766536322045835
+          }
+        },
+        {
+          "id": "reserve_yield_paid",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "legacy",
+          "metric": "flow_usd.reserve_yield",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 189190194.2321067,
+          "net": 189190194.2321067,
+          "yield": 0.00303109479194207,
+          "growth": {
+            "current": 47167966.23321016,
+            "prior": 2430129.4475533804,
+            "change": 18.409651728922586,
+            "annualized": 146629.7353140848
+          }
+        }
+      ]
+    },
+    "volume": null,
+    "dilution": {
+      "pct": 0.01043891648202912,
+      "tokensPerYear": 9908963.502992738,
+      "emissionsPerYear": 9908963.502992738,
+      "releases": [],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": null,
+      "payoutRatio": 1,
+      "payoutRatioBasis": "revenue"
+    },
+    "multiples": {
+      "mcapToRevenue": 14.550354829481908,
+      "mcapToGrossProfit": null,
+      "mcapToHolderFlow": {
+        "burn": 14.550354829481908,
+        "hold": null,
+        "cash": null,
+        "total": 14.550354829481908
+      }
+    },
+    "yields": {
+      "cash": 0,
+      "buyback": 0.017204469227194742,
+      "shareholder": 0.017204469227194742,
+      "dilution": 0.01043891648202912,
+      "netShareholder": 0.006765552745165623,
+      "multiple": 58.12443190164338,
+      "pegTrailing": 0.08385593970946284
+    },
+    "perToken": {
+      "revenue": 4.519107939092185,
+      "grossProfit": null,
+      "holderFlow": {
+        "total": 4.519107939092185,
+        "netOfDilution": 1.7771116748371871,
+        "byBucket": {
+          "burn": 4.519107939092185,
+          "hold": null,
+          "cash": null
+        }
+      },
+      "dilution": 2.741996264254998,
+      "circulatingSupply": 237622559.20097885,
+      "totalSupply": 949232951.5281869,
+      "supplyAsOf": "2026-11-30T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 1.1312734056100233,
+        "grossProfit": null,
+        "holderFlow": {
+          "total": 1.1312734056100233,
+          "netOfDilution": 0.4448663770899558,
+          "byBucket": {
+            "burn": 1.1312734056100233,
+            "hold": null,
+            "cash": null
+          }
+        },
+        "dilution": 0.6864070285200676
+      }
+    },
+    "priceBasis": {
+      "price": 65.75462402652,
+      "metric": "price_usd",
+      "sourceType": "first_party_api",
+      "source": "first_party_api:price.token",
+      "day": "2026-11-29",
+      "asOf": "2026-11-30T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [],
+    "provenance": {
+      "methods": {
+        "measured": 0.9286568063778494,
+        "derived": 0.07134319362215077,
+        "disclosed": 0
+      },
+      "thirdParty": [
+        "revenue.trading",
+        "holders.af_buyback"
+      ],
+      "sources": [
+        "first_party_api:hype.reserve_yield_payments",
+        "third_party:api.llama.fi"
+      ],
+      "basis": "observations"
+    },
+    "flags": [
+      "cost of revenue not measured: hlp, builders, deployers, referrers",
+      "payout ratio on revenue: cost of revenue not measured",
+      "third_party: revenue.trading, holders.af_buyback"
+    ]
+  },
+  "notes": [
+    "revenue: reserve_yield has 36 unpaid day(s) at the last period's daily rate (provisional)"
+  ]
+}

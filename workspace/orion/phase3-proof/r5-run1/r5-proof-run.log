@@ -1,0 +1,13 @@
+== prod copy 06:25:19
+== reports old + new (before backfill/purge) D=2026-11-29 D91=2026-08-30 06:38:59
+== stored-row counts before 06:39:49
+== DefiLlama dev-only reference pull 06:39:49
+== backfill 63 days (2026-09-29..2026-11-30), history read before the purge 06:39:49
+run 1 exit 0 outcome ok 9s
+days stored: af_fee_buys 63/63 af_fee_inflow 63/63 hype_burned 59/59
+== purge dry + --yes on the copy 06:39:58
+old-series rows after: 0
+== reports new (after) 06:40:03
+== acceptance (dev-only) 06:40:28
+acceptance exit 0
+ALL DONE 06:40:28

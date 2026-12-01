@@ -1,0 +1,1592 @@
+{
+  "assetId": "hype",
+  "dryRun": false,
+  "fetchRunId": 785,
+  "outcome": "ok",
+  "startedAt": "2026-12-01T07:00:55.561Z",
+  "endedAt": "2026-12-01T07:01:03.238Z",
+  "sources": [
+    {
+      "sourceId": "adapter:hype.spot_balance",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "af_hype_balance"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:hype.gross_supply",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "hype_supply_gross"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:hype.fund_fee_buys_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.af_fee_buys"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:hype.fund_fee_inflow_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.af_fee_inflow"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    },
+    {
+      "sourceId": "adapter:hype.supply_burn_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.hype_burned"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": [
+        "flow_usd.hype_burned: not in the series, skipped: 2026-09-29, 2026-09-30, 2026-10-01, 2026-10-02"
+      ]
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "af_hype_balance",
+      "value": 49464941.90473923,
+      "observedAt": "2026-12-01T07:00:55.561Z",
+      "periodDays": null,
+      "source": "api",
+      "observationId": 35306
+    },
+    {
+      "metricKey": "hype_supply_gross",
+      "value": 998652489.7104751,
+      "observedAt": "2026-12-01T07:00:55.561Z",
+      "periodDays": null,
+      "source": "api",
+      "observationId": 35307
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2133568.87621,
+      "observedAt": "2026-09-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35308
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2179235.923140004,
+      "observedAt": "2026-10-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35309
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1754636.838909998,
+      "observedAt": "2026-10-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35310
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2501902.5863399976,
+      "observedAt": "2026-10-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35311
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 705549.92047,
+      "observedAt": "2026-10-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35312
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 0,
+      "observedAt": "2026-10-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35313
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2715020.460519743,
+      "observedAt": "2026-10-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35314
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1326042.6194399993,
+      "observedAt": "2026-10-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35315
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2149376.5173799978,
+      "observedAt": "2026-10-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35316
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 3076799.5154599994,
+      "observedAt": "2026-10-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35317
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1334478.0907500002,
+      "observedAt": "2026-10-10T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35318
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 867283.51697,
+      "observedAt": "2026-10-11T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35319
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1119250.362,
+      "observedAt": "2026-10-12T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35320
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2078686.8219700006,
+      "observedAt": "2026-10-13T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35321
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1981828.4646300015,
+      "observedAt": "2026-10-14T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35322
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2014160.2594699995,
+      "observedAt": "2026-10-15T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35323
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2867117.616340001,
+      "observedAt": "2026-10-16T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35324
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1807987.4682700022,
+      "observedAt": "2026-10-17T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35325
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 801268.8902000001,
+      "observedAt": "2026-10-18T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35326
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1093558.8079200007,
+      "observedAt": "2026-10-19T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35327
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1674965.8661900007,
+      "observedAt": "2026-10-20T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35328
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1791104.3805499987,
+      "observedAt": "2026-10-21T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35329
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1706228.974519999,
+      "observedAt": "2026-10-22T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35330
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2162083.7926000026,
+      "observedAt": "2026-10-23T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35331
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1396067.0807700043,
+      "observedAt": "2026-10-24T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35332
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1410825.5238799988,
+      "observedAt": "2026-10-25T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35333
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 995598.9537100001,
+      "observedAt": "2026-10-26T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35334
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1554718.3747700003,
+      "observedAt": "2026-10-27T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35335
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1213069.2897200005,
+      "observedAt": "2026-10-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35336
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1427381.7137299997,
+      "observedAt": "2026-10-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35337
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 4204235.039540006,
+      "observedAt": "2026-10-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35338
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 3115931.9859199976,
+      "observedAt": "2026-10-31T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35339
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 750492.8050200007,
+      "observedAt": "2026-11-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35340
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 664103.4943200003,
+      "observedAt": "2026-11-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35341
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1927406.9280702805,
+      "observedAt": "2026-11-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35342
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1530058.573222747,
+      "observedAt": "2026-11-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35343
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 3350547.7690799977,
+      "observedAt": "2026-11-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35344
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2995488.4278999977,
+      "observedAt": "2026-11-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35345
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1584845.461359998,
+      "observedAt": "2026-11-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35346
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 496407.90351000015,
+      "observedAt": "2026-11-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35347
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1338765.1048299994,
+      "observedAt": "2026-11-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35348
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2013986.47945,
+      "observedAt": "2026-11-10T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35349
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2123577.7812999985,
+      "observedAt": "2026-11-11T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35350
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1607304.5139100011,
+      "observedAt": "2026-11-12T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35351
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1895070.5088599976,
+      "observedAt": "2026-11-13T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35352
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2818408.211039997,
+      "observedAt": "2026-11-14T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35353
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 3295468.725789995,
+      "observedAt": "2026-11-15T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35354
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2548685.251459998,
+      "observedAt": "2026-11-16T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35355
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2049116.434390003,
+      "observedAt": "2026-11-17T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35356
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1774898.505199999,
+      "observedAt": "2026-11-18T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35357
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1900244.6366800016,
+      "observedAt": "2026-11-19T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35358
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2324668.505589992,
+      "observedAt": "2026-11-20T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35359
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 3352973.5039200033,
+      "observedAt": "2026-11-21T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35360
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2366255.1817699987,
+      "observedAt": "2026-11-22T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35361
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1378980.7856200007,
+      "observedAt": "2026-11-23T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35362
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2708005.747329995,
+      "observedAt": "2026-11-24T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35363
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1790819.5320400002,
+      "observedAt": "2026-11-25T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35364
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 2247764.1869599973,
+      "observedAt": "2026-11-26T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35365
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1233268.5127499998,
+      "observedAt": "2026-11-27T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35366
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1925631.2048700019,
+      "observedAt": "2026-11-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35367
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 748633.553630002,
+      "observedAt": "2026-11-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35368
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1586455.7000899995,
+      "observedAt": "2026-11-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35369
+    },
+    {
+      "metricKey": "flow_usd.af_fee_buys",
+      "value": 1806906.6729399988,
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35370
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2133568.87621,
+      "observedAt": "2026-09-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35371
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2179235.923140004,
+      "observedAt": "2026-10-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35372
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1754636.838909998,
+      "observedAt": "2026-10-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35373
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2501902.5863399976,
+      "observedAt": "2026-10-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35374
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 705549.92047,
+      "observedAt": "2026-10-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35375
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 0,
+      "observedAt": "2026-10-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35376
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2715020.460519743,
+      "observedAt": "2026-10-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35377
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1326042.6194399993,
+      "observedAt": "2026-10-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35378
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2149376.5173799978,
+      "observedAt": "2026-10-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35379
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 3076799.5154599994,
+      "observedAt": "2026-10-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35380
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1334478.0907500002,
+      "observedAt": "2026-10-10T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35381
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 867283.51697,
+      "observedAt": "2026-10-11T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35382
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1119250.362,
+      "observedAt": "2026-10-12T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35383
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2078686.8219700006,
+      "observedAt": "2026-10-13T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35384
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1981828.4646300015,
+      "observedAt": "2026-10-14T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35385
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2014160.2594699995,
+      "observedAt": "2026-10-15T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35386
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2867117.616340001,
+      "observedAt": "2026-10-16T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35387
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1807987.4682700022,
+      "observedAt": "2026-10-17T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35388
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 801268.8902000001,
+      "observedAt": "2026-10-18T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35389
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1093558.8079200007,
+      "observedAt": "2026-10-19T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35390
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1674965.8661900007,
+      "observedAt": "2026-10-20T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35391
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1791104.3805499987,
+      "observedAt": "2026-10-21T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35392
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1706228.974519999,
+      "observedAt": "2026-10-22T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35393
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2162083.7926000026,
+      "observedAt": "2026-10-23T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35394
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1396067.0807700043,
+      "observedAt": "2026-10-24T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35395
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1410825.5238799988,
+      "observedAt": "2026-10-25T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35396
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 995598.9537100001,
+      "observedAt": "2026-10-26T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35397
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1554718.3747700003,
+      "observedAt": "2026-10-27T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35398
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1213069.2897200005,
+      "observedAt": "2026-10-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35399
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1427381.7137299997,
+      "observedAt": "2026-10-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35400
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 4204235.039540006,
+      "observedAt": "2026-10-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35401
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 3115931.9859199976,
+      "observedAt": "2026-10-31T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35402
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 750492.8050200007,
+      "observedAt": "2026-11-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35403
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 664103.4943200003,
+      "observedAt": "2026-11-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35404
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1927406.9280702805,
+      "observedAt": "2026-11-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35405
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1530058.573222747,
+      "observedAt": "2026-11-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35406
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 3350547.7690799977,
+      "observedAt": "2026-11-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35407
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2995488.4278999977,
+      "observedAt": "2026-11-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35408
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1584845.461359998,
+      "observedAt": "2026-11-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35409
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 496407.90351000015,
+      "observedAt": "2026-11-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35410
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1338765.1048299994,
+      "observedAt": "2026-11-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35411
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2013986.47945,
+      "observedAt": "2026-11-10T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35412
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2123577.7812999985,
+      "observedAt": "2026-11-11T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35413
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1607304.5139100011,
+      "observedAt": "2026-11-12T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35414
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1895070.5088599976,
+      "observedAt": "2026-11-13T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35415
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2818408.211039997,
+      "observedAt": "2026-11-14T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35416
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 3295468.725789995,
+      "observedAt": "2026-11-15T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35417
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2548685.251459998,
+      "observedAt": "2026-11-16T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35418
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2049116.434390003,
+      "observedAt": "2026-11-17T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35419
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1774898.505199999,
+      "observedAt": "2026-11-18T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35420
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1900244.6366800016,
+      "observedAt": "2026-11-19T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35421
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2324668.505589992,
+      "observedAt": "2026-11-20T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35422
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 3352973.5039200033,
+      "observedAt": "2026-11-21T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35423
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2366255.1817699987,
+      "observedAt": "2026-11-22T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35424
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1378980.7856200007,
+      "observedAt": "2026-11-23T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35425
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2708005.747329995,
+      "observedAt": "2026-11-24T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35426
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1790819.5320400002,
+      "observedAt": "2026-11-25T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35427
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 2247764.1869599973,
+      "observedAt": "2026-11-26T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35428
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1233268.5127499998,
+      "observedAt": "2026-11-27T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35429
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1925631.2048700019,
+      "observedAt": "2026-11-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35430
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 748633.553630002,
+      "observedAt": "2026-11-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35431
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1586455.7000899995,
+      "observedAt": "2026-11-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35432
+    },
+    {
+      "metricKey": "flow_usd.af_fee_inflow",
+      "value": 1806906.6729399988,
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35433
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 203031.78353966866,
+      "observedAt": "2026-10-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35434
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 102625.11210131599,
+      "observedAt": "2026-10-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35435
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 248646.7903321004,
+      "observedAt": "2026-10-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35436
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 206646.87145580174,
+      "observedAt": "2026-10-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35437
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 301098.40298892144,
+      "observedAt": "2026-10-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35438
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 426933.4294187261,
+      "observedAt": "2026-10-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35439
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 152416.49831168333,
+      "observedAt": "2026-10-10T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35440
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 150189.96196089985,
+      "observedAt": "2026-10-11T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35441
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 207957.31106543285,
+      "observedAt": "2026-10-12T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35442
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 255000.3817978813,
+      "observedAt": "2026-10-13T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35443
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 237384.33108294228,
+      "observedAt": "2026-10-14T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35444
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 272284.25857658597,
+      "observedAt": "2026-10-15T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35445
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 297730.69036155177,
+      "observedAt": "2026-10-16T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35446
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 241012.7952107061,
+      "observedAt": "2026-10-17T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35447
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 213884.79214558733,
+      "observedAt": "2026-10-18T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35448
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 222449.48483844448,
+      "observedAt": "2026-10-19T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35449
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 202388.98418702322,
+      "observedAt": "2026-10-20T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35450
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 202672.6304958766,
+      "observedAt": "2026-10-21T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35451
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 299220.3304976603,
+      "observedAt": "2026-10-22T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35452
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 261482.5989791446,
+      "observedAt": "2026-10-23T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35453
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 175054.39154666202,
+      "observedAt": "2026-10-24T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35454
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 142054.03032184867,
+      "observedAt": "2026-10-25T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35455
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 132541.18604743495,
+      "observedAt": "2026-10-26T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35456
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 154507.77715990905,
+      "observedAt": "2026-10-27T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35457
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 217780.31799639185,
+      "observedAt": "2026-10-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35458
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 277535.23310585215,
+      "observedAt": "2026-10-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35459
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 466845.1027592317,
+      "observedAt": "2026-10-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35460
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 446284.2795900836,
+      "observedAt": "2026-10-31T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35461
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 187780.236595496,
+      "observedAt": "2026-11-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35462
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 137405.02111545892,
+      "observedAt": "2026-11-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35463
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 213123.0813226778,
+      "observedAt": "2026-11-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35464
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 296135.1669523202,
+      "observedAt": "2026-11-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35465
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 339288.38134155114,
+      "observedAt": "2026-11-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35466
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 556301.9818315764,
+      "observedAt": "2026-11-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35467
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 676865.9974616675,
+      "observedAt": "2026-11-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35468
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 152215.67999068456,
+      "observedAt": "2026-11-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35469
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 273337.6041699392,
+      "observedAt": "2026-11-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35470
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 432645.00743688375,
+      "observedAt": "2026-11-10T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35471
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 472002.5643256393,
+      "observedAt": "2026-11-11T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35472
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 343838.6533812538,
+      "observedAt": "2026-11-12T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35473
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 391112.5183615927,
+      "observedAt": "2026-11-13T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35474
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 428425.41327898024,
+      "observedAt": "2026-11-14T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35475
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 387063.4168614329,
+      "observedAt": "2026-11-15T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35476
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 319276.5479823551,
+      "observedAt": "2026-11-16T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35477
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 291441.69934866566,
+      "observedAt": "2026-11-17T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35478
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 376526.71856519085,
+      "observedAt": "2026-11-18T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35479
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 232581.5794134733,
+      "observedAt": "2026-11-19T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35480
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 468061.0503114231,
+      "observedAt": "2026-11-20T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35481
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 549065.956316247,
+      "observedAt": "2026-11-21T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35482
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 376318.01173718605,
+      "observedAt": "2026-11-22T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35483
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 201298.5994583919,
+      "observedAt": "2026-11-23T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35484
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 767708.1099389632,
+      "observedAt": "2026-11-24T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35485
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 378578.71435328946,
+      "observedAt": "2026-11-25T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35486
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 466955.7395261546,
+      "observedAt": "2026-11-26T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35487
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 149000.03355588877,
+      "observedAt": "2026-11-27T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35488
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 326407.1798107369,
+      "observedAt": "2026-11-28T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35489
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 157210.05315094095,
+      "observedAt": "2026-11-29T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35490
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 219829.7445903735,
+      "observedAt": "2026-11-30T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35491
+    },
+    {
+      "metricKey": "flow_usd.hype_burned",
+      "value": 303982.0214316327,
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "api",
+      "observationId": 35492
+    }
+  ],
+  "anomalies": [
+    {
+      "id": 128,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.hype_burned",
+      "dedupeKey": "hype:supply_gap:2026-10-11",
+      "severity": "advisory",
+      "detail": {
+        "from": "2026-10-11T00:10:11.537Z",
+        "to": "2026-10-12T12:10:11.545Z",
+        "hours": 36.00000222222222,
+        "spread_hype": 3649.605909228325
+      }
+    }
+  ],
+  "watch": []
+}

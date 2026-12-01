@@ -1,0 +1,637 @@
+{
+  "asset": "sdcrv",
+  "day": "2026-11-29",
+  "windowDays": 91,
+  "price": 0.09337532975275728,
+  "marketCap": 10966130.822602604,
+  "fdv": 11116331.75835285,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-11-29",
+    "windowDays": 91,
+    "category": "liquid_locker",
+    "scope": "complete",
+    "revenue": {
+      "annualized": 1967447.214683431,
+      "growth": {
+        "current": 490514.2370854581,
+        "prior": 467238.80744093016,
+        "change": 0.04981484687029236,
+        "annualized": 0.21529818561731195
+      },
+      "growthExNew": null,
+      "excludedFromExNew": [],
+      "provisional": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "vecrv_fees_rev",
+          "label": "veCRV crvUSD fees: stakers' 85 percent",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 828692.189146236,
+          "windowSum": 206605.44989673284,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 206605.44989673284,
+            "prior": 180597.6591169101,
+            "change": 0.14400956749382088,
+            "annualized": 0.7153814536343801
+          }
+        },
+        {
+          "id": "crv_fee_share_rev",
+          "label": "CRV fee: accumulator part",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 197876.70952945173,
+          "windowSum": 49333.64538953454,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 49333.64538953454,
+            "prior": 50366.166012664384,
+            "change": -0.020500282329812824,
+            "annualized": -0.07972334147261662
+          }
+        },
+        {
+          "id": "vesdt_rev",
+          "label": "CRV fee: veSDT part",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 360878.53670175275,
+          "windowSum": 89972.45709550548,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 89972.45709550548,
+            "prior": 92634.72585033572,
+            "change": -0.028739424987682227,
+            "annualized": -0.11038135976295949
+          }
+        },
+        {
+          "id": "treasury_crv_rev",
+          "label": "CRV fee: treasury part",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 330904.5768326852,
+          "windowSum": 82499.49723773796,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 82499.49723773796,
+            "prior": 84940.64246012631,
+            "change": -0.02873942498768245,
+            "annualized": -0.11038135976296037
+          }
+        },
+        {
+          "id": "liquidity_fee_rev",
+          "label": "veCRV crvUSD fees: liquidity part (10 percent)",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 97493.19872308658,
+          "windowSum": 24306.52351726268,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 24306.52351726268,
+            "prior": 21246.783425518835,
+            "change": 0.14400956749382066,
+            "annualized": 0.7153814536343788
+          }
+        },
+        {
+          "id": "treasury_fees_rev",
+          "label": "veCRV crvUSD fees: treasury part",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 48746.59936154329,
+          "windowSum": 12153.26175863134,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 12153.26175863134,
+            "prior": 10623.391712759418,
+            "change": 0.14400956749382066,
+            "annualized": 0.7153814536343788
+          }
+        },
+        {
+          "id": "boost_delegators_rev",
+          "label": "CRV fee: boost delegators part",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 102855.40438867557,
+          "windowSum": 25643.402190053363,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 25643.402190053363,
+            "prior": 26829.43886261537,
+            "change": -0.04420654038406491,
+            "annualized": -0.16585713783871148
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": 0,
+      "measuredAnnualized": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "grossProfit": {
+      "annualized": 1967447.214683431,
+      "growth": {
+        "current": 490514.2370854581,
+        "prior": 467238.80744093016,
+        "change": 0.04981484687029236,
+        "annualized": 0.21529818561731195
+      }
+    },
+    "holders": {
+      "annualized": 1026568.8986756878,
+      "growth": {
+        "current": 255939.09528626737,
+        "prior": 230963.82512957448,
+        "change": 0.10813498669188282,
+        "annualized": 0.509595862644119
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "vecrv_fees",
+          "label": null,
+          "of": "vecrv_fees_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 828692.189146236,
+          "growth": {
+            "current": 206605.44989673284,
+            "prior": 180597.6591169101,
+            "change": 0.14400956749382088,
+            "annualized": 0.7153814536343801
+          },
+          "bucket": "cash",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "valuedPer": "recipients",
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 828692.189146236,
+          "net": 828692.189146236,
+          "yield": 0.08310430922127617
+        },
+        {
+          "id": "crv_fee_share",
+          "label": null,
+          "of": "crv_fee_share_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 197876.70952945173,
+          "growth": {
+            "current": 49333.64538953454,
+            "prior": 50366.166012664384,
+            "change": -0.020500282329812824,
+            "annualized": -0.07972334147261662
+          },
+          "bucket": "cash",
+          "haircut": 0.005,
+          "recipientBase": "staked",
+          "valuedPer": "recipients",
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 197876.70952945173,
+          "net": 196887.32598180446,
+          "yield": 0.019744587235701223
+        }
+      ],
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "annualized": 1026568.8986756878
+        }
+      }
+    },
+    "protocol": {
+      "annualized": 838022.9116190677,
+      "growth": {
+        "current": 208931.73960913744,
+        "prior": 209445.5434487403,
+        "change": -0.0024531619586768416,
+        "annualized": -0.009803325532999452
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "vesdt",
+          "label": null,
+          "of": "vesdt_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 360878.53670175275,
+          "growth": {
+            "current": 89972.45709550548,
+            "prior": 92634.72585033572,
+            "change": -0.028739424987682227,
+            "annualized": -0.11038135976295949
+          }
+        },
+        {
+          "id": "treasury_crv",
+          "label": null,
+          "of": "treasury_crv_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 330904.5768326852,
+          "growth": {
+            "current": 82499.49723773796,
+            "prior": 84940.64246012631,
+            "change": -0.02873942498768245,
+            "annualized": -0.11038135976296037
+          }
+        },
+        {
+          "id": "liquidity_fee",
+          "label": null,
+          "of": "liquidity_fee_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 97493.19872308658,
+          "growth": {
+            "current": 24306.52351726268,
+            "prior": 21246.783425518835,
+            "change": 0.14400956749382066,
+            "annualized": 0.7153814536343788
+          }
+        },
+        {
+          "id": "treasury_fees",
+          "label": null,
+          "of": "treasury_fees_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 48746.59936154329,
+          "growth": {
+            "current": 12153.26175863134,
+            "prior": 10623.391712759418,
+            "change": 0.14400956749382066,
+            "annualized": 0.7153814536343788
+          }
+        }
+      ]
+    },
+    "operatingCosts": {
+      "annualized": 102855.40438867557,
+      "growth": {
+        "current": 25643.402190053363,
+        "prior": 26829.43886261537,
+        "change": -0.04420654038406491,
+        "annualized": -0.16585713783871148
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "boost_delegators",
+          "label": null,
+          "of": "boost_delegators_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 102855.40438867557,
+          "growth": {
+            "current": 25643.402190053363,
+            "prior": 26829.43886261537,
+            "change": -0.04420654038406491,
+            "annualized": -0.16585713783871148
+          }
+        }
+      ]
+    },
+    "unreconciled": {
+      "annualized": 0,
+      "pct": 0,
+      "basis": "grossProfit"
+    },
+    "belowLine": {
+      "toHolders": 1756067.923637582,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "bribes",
+          "label": null,
+          "to": "holders",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 1756067.923637582,
+          "growth": {
+            "current": 437814.1946603287,
+            "prior": 402377.23703293095,
+            "change": 0.08806899189602402,
+            "annualized": 0.4029059374271582
+          },
+          "bucket": "cash",
+          "haircut": 0.05,
+          "recipientBase": "staked",
+          "captureRule": "programmatic",
+          "note": "vote incentives (Votemarket, botmarket to merkle stash): third parties, not paid by users"
+        }
+      ]
+    },
+    "holderFlow": {
+      "gross": 2782636.8223132696,
+      "net": 2693844.042583743,
+      "netOfDilution": 2693844.042583743,
+      "growth": {
+        "current": 671615.9119866319,
+        "prior": 612970.3694807956,
+        "change": 0.09567435136466851,
+        "annualized": 0.44265352707381167
+      },
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "gross": 2782636.8223132696,
+          "net": 2693844.042583743,
+          "yield": 0.2701486163872441,
+          "fromRevenue": 1026568.8986756878,
+          "fromBelowLine": 1756067.923637582
+        }
+      },
+      "fromRevenue": 1026568.8986756878,
+      "fromBelowLine": 1756067.923637582,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "vecrv_fees",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.fees",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "gross": 828692.189146236,
+          "net": 828692.189146236,
+          "yield": 0.08310430922127617,
+          "growth": {
+            "current": 206605.44989673284,
+            "prior": 180597.6591169101,
+            "change": 0.14400956749382088,
+            "annualized": 0.7153814536343801
+          }
+        },
+        {
+          "id": "crv_fee_share",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.crv",
+          "haircut": 0.005,
+          "recipientBase": "staked",
+          "gross": 197876.70952945173,
+          "net": 196887.32598180446,
+          "yield": 0.019744587235701223,
+          "growth": {
+            "current": 49333.64538953454,
+            "prior": 50366.166012664384,
+            "change": -0.020500282329812824,
+            "annualized": -0.07972334147261662
+          }
+        },
+        {
+          "id": "bribes",
+          "section": "below_line",
+          "fromBelowLine": true,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.bribes",
+          "haircut": 0.05,
+          "recipientBase": "staked",
+          "gross": 1756067.923637582,
+          "net": 1668264.527455703,
+          "yield": 0.16729971993026668,
+          "growth": {
+            "current": 437814.1946603287,
+            "prior": 402377.23703293095,
+            "change": 0.08806899189602402,
+            "annualized": 0.4029059374271582
+          }
+        }
+      ]
+    },
+    "volume": {
+      "metrics": [
+        "flow_usd.sd_gross_crv"
+      ],
+      "annualized": 5923022.920530124,
+      "growth": {
+        "current": 1476698.8651184693,
+        "prior": 1413112.2957348877,
+        "change": 0.04499753457350919,
+        "annualized": 0.19308427364820724
+      }
+    },
+    "dilution": {
+      "pct": 0,
+      "tokensPerYear": 0,
+      "emissionsPerYear": 0,
+      "releases": [],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": 1,
+      "payoutRatio": 0.5217770982693766,
+      "payoutRatioBasis": "grossProfit"
+    },
+    "multiples": {
+      "mcapToRevenue": 5.573786549778969,
+      "mcapToGrossProfit": 5.573786549778969,
+      "mcapToHolderFlow": {
+        "burn": null,
+        "hold": null,
+        "cash": 4.070811319902793,
+        "total": 4.070811319902793
+      }
+    },
+    "yields": {
+      "cash": 0.2701486163872441,
+      "buyback": 0,
+      "shareholder": 0.2701486163872441,
+      "dilution": 0,
+      "netShareholder": 0.2701486163872441,
+      "multiple": 3.7016661916437568,
+      "pegTrailing": 0.08362445943024216
+    },
+    "perToken": {
+      "revenue": 0.01675258442691174,
+      "grossProfit": 0.01675258442691174,
+      "holderFlow": {
+        "total": 0.02293776901332459,
+        "netOfDilution": 0.02293776901332459,
+        "byBucket": {
+          "burn": null,
+          "hold": null,
+          "cash": 0.02293776901332459
+        }
+      },
+      "dilution": 0,
+      "circulatingSupply": 117441414.6824342,
+      "totalSupply": 119049986.62695052,
+      "supplyAsOf": "2026-11-30T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 0.01652622793523305,
+        "grossProfit": 0.01652622793523305,
+        "holderFlow": {
+          "total": 0.022627839942771663,
+          "netOfDilution": 0.022627839942771663,
+          "byBucket": {
+            "burn": null,
+            "hold": null,
+            "cash": 0.022627839942771663
+          }
+        },
+        "dilution": 0
+      }
+    },
+    "priceBasis": {
+      "price": 0.09337532975275728,
+      "metric": "price_usd",
+      "sourceType": "contract_state",
+      "source": "contract_state:price.token",
+      "day": "2026-11-29",
+      "asOf": "2026-11-30T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [
+      {
+        "id": "crv_fee",
+        "type": "sum",
+        "status": "ok",
+        "lhs": 0,
+        "rhs": 0,
+        "gapPct": 0,
+        "tolerancePct": 2,
+        "evaluatedAt": "2026-11-30T00:48:05.429Z"
+      }
+    ],
+    "provenance": {
+      "methods": {
+        "measured": 1.0000000000000002,
+        "derived": 0,
+        "disclosed": 0
+      },
+      "thirdParty": [],
+      "sources": [
+        "log_scan:eip155:1"
+      ],
+      "basis": "observations"
+    },
+    "flags": []
+  },
+  "notes": [
+    "yields are per token of each flow's recipients (staked or locked supply), i.e. to a holder in every flow's base"
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "asset": "aero",
+  "day": "2026-11-29",
+  "windowDays": 91,
+  "price": 0.378938962858297,
+  "marketCap": 303113413.44045496,
+  "fdv": 817296482.9582524,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-11-29",
+    "windowDays": 91,
+    "window": {
+      "windowDays": 91,
+      "daysMeasured": 39,
+      "since": "2026-10-22"
+    },
+    "category": "dex",
+    "scope": "complete",
+    "revenue": {
+      "annualized": 98763564.39810057,
+      "growth": {
+        "current": 10552819.20966006,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-10-22"
+      },
+      "growthExNew": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-10-22"
+      },
+      "excludedFromExNew": [
+        "voter_rev",
+        "lp_rev"
+      ],
+      "provisional": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "voter_rev",
+          "label": "pool fees to sAERO allocators (gauged pools, 8 chains)",
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "annualized": 89375897.15233204,
+          "windowSum": 9549753.394358765,
+          "settlement": "daily",
+          "started": "2026-10-22",
+          "daysMeasured": 39,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": 9549753.394358765,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          }
+        },
+        {
+          "id": "lp_rev",
+          "label": "pool fees kept by LPs (unstaked, ungauged and Aero Lite pools)",
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "annualized": 9387667.24576854,
+          "windowSum": 1003065.8153012958,
+          "settlement": "daily",
+          "started": "2026-10-22",
+          "daysMeasured": 39,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": 1003065.8153012958,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": 9387667.24576854,
+      "measuredAnnualized": 9387667.24576854,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "lp_fees",
+          "label": null,
+          "of": "lp_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "annualized": 9387667.24576854,
+          "growth": {
+            "current": 1003065.8153012958,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          },
+          "to": "lps"
+        }
+      ]
+    },
+    "grossProfit": {
+      "annualized": 89375897.15233204,
+      "growth": {
+        "current": 9549753.394358765,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-10-22"
+      }
+    },
+    "holders": {
+      "annualized": 89375897.15233204,
+      "growth": {
+        "current": 9549753.394358765,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-10-22"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "voter_fees",
+          "label": null,
+          "of": "voter_rev",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "annualized": 89375897.15233204,
+          "growth": {
+            "current": 9549753.394358765,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          },
+          "bucket": "cash",
+          "haircut": 0.02,
+          "recipientBase": "locked",
+          "valuedPer": null,
+          "captureRule": "contractual",
+          "paidMetric": null,
+          "gross": 89375897.15233205,
+          "net": 87588379.20928541,
+          "yield": 0.21326725830419957
+        }
+      ],
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "annualized": 89375897.15233204
+        }
+      }
+    },
+    "protocol": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": 0,
+      "pct": 0,
+      "basis": "grossProfit"
+    },
+    "belowLine": {
+      "toHolders": 1778210.64385129,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "vote_incentives",
+          "label": null,
+          "to": "holders",
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "annualized": 1778210.64385129,
+          "growth": {
+            "current": 190000.58934301455,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          },
+          "bucket": "cash",
+          "haircut": 0.03,
+          "recipientBase": "locked",
+          "captureRule": "programmatic",
+          "started": "2026-10-22"
+        },
+        {
+          "id": "protocol_subsidy",
+          "label": null,
+          "to": "holders",
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "annualized": 2896537.578095996,
+          "growth": {
+            "current": 309493.0562897091,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          },
+          "bucket": null,
+          "haircut": null,
+          "recipientBase": null,
+          "captureRule": null,
+          "note": "Aero Foundation TGE wallet and governance multisig programs: Aero's own money recycled",
+          "started": "2026-10-22",
+          "inHolderFlow": false
+        }
+      ]
+    },
+    "holderFlow": {
+      "gross": 91154107.79618335,
+      "net": 89313243.53382117,
+      "netOfDilution": -156661636.10096112,
+      "growth": {
+        "current": 9543058.898134314,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-10-22"
+      },
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "gross": 91154107.79618335,
+          "net": 89313243.53382117,
+          "yield": 0.2174670972412976,
+          "fromRevenue": 89375897.15233205,
+          "fromBelowLine": 1778210.6438512902
+        }
+      },
+      "fromRevenue": 89375897.15233205,
+      "fromBelowLine": 1778210.6438512902,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "voter_fees",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "metric": "flow_usd.voter_fees",
+          "haircut": 0.02,
+          "recipientBase": "locked",
+          "gross": 89375897.15233205,
+          "net": 87588379.20928541,
+          "yield": 0.21326725830419957,
+          "growth": {
+            "current": 9549753.394358765,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          }
+        },
+        {
+          "id": "vote_incentives",
+          "section": "below_line",
+          "fromBelowLine": true,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "pool_scan"
+          ],
+          "priceBasis": "onchain_usd",
+          "metric": "flow_usd.vote_incentives",
+          "haircut": 0.03,
+          "recipientBase": "locked",
+          "gross": 1778210.6438512902,
+          "net": 1724864.3245357515,
+          "yield": 0.004199838937098035,
+          "growth": {
+            "current": 190000.58934301455,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-10-22"
+          }
+        }
+      ]
+    },
+    "volume": null,
+    "dilution": {
+      "pct": 0.30096162746774807,
+      "tokensPerYear": 649114775.0535322,
+      "emissionsPerYear": 376022409.0931348,
+      "releases": [
+        {
+          "id": "aero_upgrade",
+          "tokensPerYear": 262700563.04443344,
+          "yield": 0.12180093880011614
+        },
+        {
+          "id": "velo_upgrade",
+          "tokensPerYear": 10391802.915964054,
+          "yield": 0.004818152410187713
+        }
+      ],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": 0.9049480716600273,
+      "payoutRatio": 1,
+      "payoutRatioBasis": "grossProfit"
+    },
+    "multiples": {
+      "mcapToRevenue": 3.0690813488530235,
+      "mcapToGrossProfit": 3.391444708228543,
+      "mcapToHolderFlow": {
+        "burn": null,
+        "hold": null,
+        "cash": 3.393823821051487,
+        "total": 3.393823821051487
+      }
+    },
+    "yields": {
+      "cash": 0.2174670972412976,
+      "buyback": 0,
+      "shareholder": 0.2174670972412976,
+      "dilution": 0.30096162746774807,
+      "netShareholder": -0.08349453022645048,
+      "multiple": 4.598396781332019,
+      "pegTrailing": null,
+      "dilutionLines": [
+        {
+          "id": "aero_upgrade",
+          "tokensPerYear": 262700563.04443344,
+          "yield": 0.12180093880011614
+        },
+        {
+          "id": "velo_upgrade",
+          "tokensPerYear": 10391802.915964054,
+          "yield": 0.004818152410187713
+        }
+      ]
+    },
+    "perToken": {
+      "revenue": 0.12346983340793947,
+      "grossProfit": 0.11173378765069965,
+      "holderFlow": {
+        "total": 0.11165546087212411,
+        "netOfDilution": -0.19585143801445173,
+        "byBucket": {
+          "burn": null,
+          "hold": null,
+          "cash": 0.11165546087212411
+        }
+      },
+      "dilution": 0.30750689888657584,
+      "circulatingSupply": 799900361.6680168,
+      "totalSupply": 2156802448.588212,
+      "supplyAsOf": "2026-11-30T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 0.0457916599931295,
+        "grossProfit": 0.04143907440889416,
+        "holderFlow": {
+          "total": 0.0414100251009467,
+          "netOfDilution": -0.0726360618718269,
+          "byBucket": {
+            "burn": null,
+            "hold": null,
+            "cash": 0.0414100251009467
+          }
+        },
+        "dilution": 0.1140460869727736
+      }
+    },
+    "priceBasis": {
+      "price": 0.378938962858297,
+      "metric": "price_usd",
+      "sourceType": "contract_state",
+      "source": "contract_state:chain.v2_pool_twap_price",
+      "day": "2026-11-29",
+      "asOf": "2026-11-30T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [],
+    "provenance": {
+      "methods": {
+        "measured": 1.0000000000000002,
+        "derived": 0,
+        "disclosed": 0
+      },
+      "thirdParty": [],
+      "sources": [
+        "pool_scan:pool.tape_fees_daily",
+        "pool_scan:pool.vrm_incentives_daily"
+      ],
+      "basis": "observations"
+    },
+    "flags": [
+      "not in holder flow: protocol_subsidy"
+    ]
+  },
+  "notes": [
+    "yields are per token of each flow's recipients (staked or locked supply), i.e. to a holder in every flow's base"
+  ]
+}
