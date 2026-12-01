@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2065
+        "completed": 2066
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-01T08:15:00-08:00",
-      "last_run_at": "2026-12-01T06:16:05.173318-08:00",
+      "next_run_at": "2026-12-01T09:15:00-08:00",
+      "last_run_at": "2026-12-01T07:16:09.175458-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-01T07:15:53.856902-08:00",
-        "by": "uranus:4130526:decd141e87d947e3be84ccfa560ab4ee"
+        "at": "2026-12-01T08:15:53.962509-08:00",
+        "by": "uranus:4130526:3f58eb1863c44193a68f3669e77474eb"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-01T07:15:00-08:00",
-        "dispatched_at": "2026-12-01T07:15:52.481988-08:00",
+        "scheduled_at": "2026-12-01T08:15:00-08:00",
+        "dispatched_at": "2026-12-01T08:15:52.499545-08:00",
         "lateness_seconds": 52.5,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "df46bdf70f654072b502e12e603c1257"
+        "a0beaeda1ee1457aa3b9e2f18b2d6f81"
       ],
       "last_failure": {
         "at": "2026-11-29T15:15:54.076020-08:00",
@@ -443,7 +443,7 @@
       "schedule_display": "once at 2026-12-01 08:15",
       "repeat": {
         "times": 1,
-        "completed": 0
+        "completed": 1
       },
       "enabled": true,
       "state": "scheduled",
@@ -472,8 +472,16 @@
         "file"
       ],
       "workdir": null,
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "run_claim": {
+        "at": "2026-12-01T08:15:52.499545-08:00",
+        "by": "uranus:4130526"
+      },
+      "fire_claim": {
+        "at": "2026-12-01T08:15:54.013476-08:00",
+        "by": "uranus:4130526:853957480f324b12a534b9264dff1e34"
+      }
     }
   ],
-  "updated_at": "2026-12-01T07:15:53.857535-08:00"
+  "updated_at": "2026-12-01T08:15:54.024191-08:00"
 }
