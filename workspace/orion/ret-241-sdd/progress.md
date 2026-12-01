@@ -47,3 +47,4 @@ Mike orion-host.sh re-run: SELF-CHECK 61 passed, 0 failed. New orion-remote live
 Stage soak nightly 2026-12-01T02:45Z on .2: done, no failed sources.
 Stage: dry run OK (approved_by 'mike via raymond'); refusals over ssh OK (constructor unknown_metric; usage_index/flow not_manual_metric; 1e8 64; 2099 64); real write obs 35298 confirmed 200000000 @2026-11-24, in data show.
 Stage: run-now refresh vvv job 1351640 done, anomalies_raised [] ; #36 not re-raised (last_seen 02:48Z unchanged). usage_index 11-24 23046 -> 12-01 23870 (+3.6%, < 30%).
+Prod (Mike go): deploy.sh prod orion-2026.11.30.2 EXIT 0 (from .28.1, migrations none, SOAK OK). Dry run OK; write obs 35294 confirmed 200000000 @2026-11-24 (in data show above 28638). resolve 36 -> resolved. run-now refresh vvv job 1180601 done, anomalies_raised []; no new stale anomaly. RET-241 DONE.

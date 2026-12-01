@@ -63,6 +63,19 @@ the Claude subscription instead of a metered Console key.
   `max_uses` on code-execution calls and never actually search.
 - Both `web_search_20260209` and `web_search_20250305` work on sonnet-5 and opus-5-5.
 
+## Client-side (vendor) web tools instead of server tools
+
+- Custom `web_search`/`web_extract` tools executed locally work on the subscription token unchanged
+  (RET-248 spike, opus-5-5, Parallel backend: 3 requests, 1 search + 1 extract, cited URL retrieved).
+- Each client tool call costs a round trip, so a run needs ~searches+fetches+1 requests instead of ~1:
+  raise the `requests` budget, count searches/fetches locally (`usage.server_tool_use` stays 0), and
+  feed the retrieved-URL set from the adapter (citations.ts only sees server-tool blocks).
+- An `ephemeral` cache_control on the last message block each turn makes later round trips cache reads
+  (spike: 5.2k cache_read vs 0.6k uncached input).
+- Hermes (Gordon's and Raymond's `web.backend`) is Parallel; Parallel recommends `/v1/search` and
+  `/v1/extract` for new code (v1beta request shapes 422 on v1). Spike script:
+  `cache/scratch/ret248_spike.py` (may be pruned).
+
 ## Custom submit tools (the model hands back structured output)
 
 - Keep a submit tool's `input_schema` FLAT: scalar properties only (`catalyst_score`,

@@ -31,3 +31,32 @@
 - **Then:** create the annotated tag, push it, `ls-remote` it, and run `scripts/release/build.sh <tag>` in the background with `ORION_TEST_DATABASE_URL` set. Log to `workspace/orion/<ticket>-sdd/`, then run `deploy.sh stage <tag>`.
 - **The soak check:** if the `orion-stage-soak` cron is paused or delivers to a stale thread, run `scripts/orion-stage-soak.py` yourself after the first stage nightly on the new tag.
 - **Root-installed parts:** a new orion-remote needs Mike to re-run `orion-host.sh` from a fixed `git archive` snapshot of the tag. The release soaks without it; only the new verb's stage test waits.
+
+## The orion-host.sh handoff (give the whole block up front)
+- **Take the run command from `platform-provisioning.md`, "Canonical venus RE-RUN".** Never take it from `docs/ops/deploy.md` or the provisioning README, which still show the old per-IP `--ssh-from` flags and the deploy-key flags.
+- **Leave the deploy-key flags off a re-run.** With them on, Mike has to produce key files for a re-run that doesn't need them. Pass them only to change a key; see `platform-provisioning.md`, "Deploy keys".
+- **Expected SELF-CHECK:** 61 passed, 0 failed, from the data-set-verb snapshot on. That file still says 57. The count grows as orion-remote gains checks, so a higher count with 0 failed is fine.
+
+Give in one message:
+1. **The snapshot.** `D=/home/hermes/orion-provision-<sha>; mkdir -p $D && git archive <tag> scripts/provision | tar -x -C $D --strip-components=1`. Include the sha256 of the new orion-remote.
+2. **The copy.** `scp -r hermes@uranus:$D/provision /tmp/orion-provision`, then `cd` there.
+3. **The canonical re-run line.** Ask him to paste the SELF-CHECK back.
+
+**After the SELF-CHECK:** send an unknown sub-verb (e.g. `data frob`) to both envs. Its refusal message lists the sub-verbs, which proves the new orion-remote is live on both before you test anything.
+
+## Recording a cited disclosure, and closing its stale anomaly
+1. **Stage first, dry run first.**
+   - Use the `data set ... --note '<where it came from; entered at the floor as earlier disclosures were; Mike approved <date>>' --for mike --dry-run`.
+   - Check `approved_by`, `observedAt` and `status` in the output, then run it again without `--dry-run`.
+   - The quote and note must be single-quoted inside the ssh command string.
+2. **Exercise the refusals over ssh too.** Try a prototype name, a sourced metric, a flow, `1e8` and a future date. Orion's refusals exit 1; orion-remote's exit 64.
+3. **Don't wait a nightly to check the stale-disclosure re-key.**
+   - Run `job run-now refresh <a>` and wait about a minute.
+   - In `sql-ro`, check that the job's `result_json->'report'->'ingest'->'anomalies_raised'` is empty.
+   - Check that the old anomaly's `last_seen_at` didn't move.
+   - Quote the usage_index move since the new date.
+4. **Prod:**
+   - `deploy.sh prod <tag>` from a detached worktree of the tag. Its soak gate prints `SOAK OK` by itself.
+   - Do the same dry run and write.
+   - `data show` must list the new row above the old one.
+   - `resolve <id> '<superseded: ...; recorded as obs <new id> ...>'`, then the same run-now refresh check.
