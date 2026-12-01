@@ -43,3 +43,7 @@ Build: orion-2026.11.30.2 2213 passed/1 skipped, tgz sha256 022f2947bcbd0d14cccc
 Stage: deploy.sh stage orion-2026.11.30.2 EXIT 0 (from .1; migrations none; registry none); daemon heartbeat on .2; old orion-remote refuses `data set` (64) as expected until orion-host.sh re-run.
 Provision snapshot for Mike: /home/hermes/orion-provision-38f159c/provision (orion-remote sha256 13d3132c3b33e6ed608b28466725a49eb25ba847c856b5479f07995788d2f797)
 Next: Mike orion-host.sh (11-30 AM PT) -> stage dry run + real write VVV $200M -> data show -> nightly 2026-12-01T02:45Z re-keys stale check -> soak script -> deploy.sh prod (Mike go) -> prod write -> resolve 36.
+Mike orion-host.sh re-run: SELF-CHECK 61 passed, 0 failed. New orion-remote live on stage+prod (lists "data set"); prod still on orion-2026.11.28.1.
+Stage soak nightly 2026-12-01T02:45Z on .2: done, no failed sources.
+Stage: dry run OK (approved_by 'mike via raymond'); refusals over ssh OK (constructor unknown_metric; usage_index/flow not_manual_metric; 1e8 64; 2099 64); real write obs 35298 confirmed 200000000 @2026-11-24, in data show.
+Stage: run-now refresh vvv job 1351640 done, anomalies_raised [] ; #36 not re-raised (last_seen 02:48Z unchanged). usage_index 11-24 23046 -> 12-01 23870 (+3.6%, < 30%).
