@@ -28,8 +28,8 @@
 - **When to merge:** only after the task reviews and the final whole-branch review are clean (one fix wave plus a scoped re-review), and the full suite is green (`npx vitest run --maxWorkers=2` plus `npm run typecheck`).
 - **The merge is a fast-forward.** Push the branch head to `refs/heads/main` over HTTPS, and GitHub marks the PR merged. Confirm with `ls-remote`, `update-ref` origin/main, and ff the uranus checkout.
 - **Opening the PR without `gh`:** use `POST https://api.github.com/repos/masha256/orion/pulls`, with the token from `git credential fill` (protocol=https, host=github.com).
-- **Then:** create the annotated tag, push it, `ls-remote` it, and run `scripts/release/build.sh <tag>` in the background with `ORION_TEST_DATABASE_URL` set. Log to `workspace/orion/<ticket>-sdd/`, then run `deploy.sh stage <tag>`.
-- **The soak check:** if the `orion-stage-soak` cron is paused or delivers to a stale thread, run `scripts/orion-stage-soak.py` yourself after the first stage nightly on the new tag.
+- **Then:** create the annotated tag, push it, `ls-remote` it, and run `scripts/release/build.sh <tag>` in the background with `ORION_TEST_DATABASE_URL` set. Agent shells don't inherit it, so export it explicitly: `postgresql://orion_dev@/orion_test?host=/var/run/postgresql`. Log to `workspace/orion/<ticket>-sdd/`, then run `deploy.sh stage <tag>`.
+- **The soak check:** if the `orion-stage-soak` cron is paused or delivers to a stale thread, run `scripts/orion-stage-soak.py` yourself after the first stage nightly on the new tag. The script is in the profile, `~/.hermes/profiles/raymond/scripts/orion-stage-soak.py`, not in the repo. It can run for more than 10 minutes, so run it in the background. Run it as soon as the nightly is done; don't wait for Mike to ask.
 - **Root-installed parts:** a new orion-remote needs Mike to re-run `orion-host.sh` from a fixed `git archive` snapshot of the tag. The release soaks without it; only the new verb's stage test waits.
 
 ## The orion-host.sh handoff (give the whole block up front)
