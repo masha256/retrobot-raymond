@@ -191,20 +191,20 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2105
+        "completed": 2106
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-03T00:15:00-08:00",
-      "last_run_at": "2026-12-02T22:32:50.415878-08:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: Hermes can't reach the model provider. You may be offline. Check your internet connection and try again.",
+      "next_run_at": "2026-12-03T01:15:00-08:00",
+      "last_run_at": "2026-12-02T23:16:11.166371-08:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "failure_streak": 2,
+      "failure_streak": 0,
       "deliver": "local",
       "origin": {
         "platform": "telegram",
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-02T23:15:57.842563-08:00",
-        "by": "uranus:592578:6de08a73519c45d09b39771ac1ce753c"
+        "at": "2026-12-03T00:15:57.828835-08:00",
+        "by": "uranus:592578:a4de2b70902e43e58908f2229a14c0e3"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-02T23:15:00-08:00",
-        "dispatched_at": "2026-12-02T23:15:56.294671-08:00",
+        "scheduled_at": "2026-12-03T00:15:00-08:00",
+        "dispatched_at": "2026-12-03T00:15:56.292675-08:00",
         "lateness_seconds": 56.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "a1fffbaa2cd840769eb24c3715dee3d5"
+        "20abc94cac4c41b7b999e4f756866975"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -480,5 +480,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-02T23:15:57.843172-08:00"
+  "updated_at": "2026-12-03T00:15:57.829468-08:00"
 }
