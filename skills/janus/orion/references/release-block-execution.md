@@ -75,3 +75,10 @@ Bring every unallowed path to Mike with before -> after and the mechanism; never
 - Ratios with no entry by design (`ratios.payoutRatio`): a tiny move following the asset's own flow reprice.
 - Absolute floors on degenerate growth: a line whose prior quarter is near zero has `change` in the hundreds, so a 0.02% relative move breaks the 0.05 abs floor. Show current/prior and the relative move.
 Recommend exact-path entries in a separate addendum file used at prod's gate; never re-tag the soaking release for a tools-only change (it voids the soak).
+- Near-zero remainder lines (`protocol.growth.change`, `protocol.lines[id=remainder].growth.change`): a 1e-8 USD remainder whose old `change` is a ratio of two ~1e-8 numbers flips to null when growth turns "not meaningful". The prod copy may show null on both sides, so the proof-built gate has no entry. Mike accepted pinning `new: null` (R5).
+
+Gate day (D) for a re-sourced asset: the old release must have complete data on D. A DefiLlama-fed asset (e.g. pre-R5 HYPE, PUMP) has `revenue.annualized` null for yesterday on prod until DefiLlama catches up, and ratio bounds can't test a null. Check `report yield <a> --day D` on the old release before saving `before/`, and step D back a day if it is null.
+
+Anomaly verbs over orion-remote take a positional note: `ack <id> '<note>'` / `resolve <id> '<note>'` (not `--note`; the local CLI takes `--note`).
+
+The stage soak script lives at `~/.hermes/profiles/raymond/scripts/orion-stage-soak.py` (not in the repo). It runs ~10 min, so run it in the background. Its parity compares each env's LATEST report day; when prod and stage differ by a day (prod DefiLlama lag), confirm same-day parity with `report yield <a> --day <d>` on both before calling a diff a finding.
