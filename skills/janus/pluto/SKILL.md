@@ -27,7 +27,7 @@ places orders (trading was removed). Linear project: "Pluto" in team RET.
 |---|---|
 | Dev clone (worktrees under `.worktrees/`) | `~/git/pluto`, origin `https://github.com/masha256/pluto` (HTTPS) |
 | Deployed checkout the harness runs | `/home/hermes/pluto` (has `dist/`) |
-| Live install (sqlite, config, reports) | `~/.hermes/profiles/gordon/workspace/pluto` (backed up by Gordon's profile backup) |
+| Live install (sqlite, config, reports) | `~/.hermes/profiles/gordon/workspace/pluto` (backed up by Gordon's profile backup) until the venus cutover; then venus `pluto-prod`: `~/install`, releases under `~/releases/<tag>`, `~/current` symlink (see "Operating the venus install") |
 | Daily judgement harness | Gordon's Hermes cron "pluto daily agent prompt", 07:00 PT, opus high effort, prompt = "run agent/PROMPT.md", delivers to Slack `C0CBLJ707L5` |
 | Run transcripts | `~/.hermes/profiles/gordon/cron/output/<job id>/` |
 | Agent contract | `agent/PROMPT.md`, `agent/EXAMPLE.md`, `agent/schemas/*.json` (regenerate with `pluto schema`) |
@@ -247,11 +247,24 @@ Measured live behaviour (opus-5-5, 49 markets), the baseline to judge prod days 
   (scratch under `workspace/pluto/ret208-shadow`; it aborts before touching anything if Gordon's run for the
   day is missing), scheduled as one-shot crons after Gordon's 07:00 run.
 
-## venus production (RET-209)
+## Operating the venus install
 
 The runbook is `docs/ops/venus.md` and the spec and plan are the `2026-11-29-pluto-on-venus` docs. Mike runs
 `scripts/provision/pluto-host.sh` as root; Raymond deploys over the `pluto-prod` forced-command key with
 `scripts/release/deploy.sh`.
+
+The step-by-step procedure is in `references/venus-operations.md`, and every step in it has been verified. It
+covers:
+- reaching venus over the key;
+- checking the SELF-CHECK count Mike reports, and building his copy/paste `pluto-host.sh` commands;
+- tagging, building and deploying a release;
+- loading a copy of the live DB and verifying it;
+- getting and probing the OAuth token;
+- the cutover with its fallback, and how to handle an approval-gated `load`.
+
+Read it before any venus operation.
+
+Rules:
 
 - Root code on venus never opens, stats, chmods or chowns anything under `/home/pluto-prod`. Do the work as
   `runuser -u pluto-prod --` instead, and refuse symlinks in preflight. Why: `pluto-prod` owns that tree, so it can
@@ -261,6 +274,15 @@ The runbook is `docs/ops/venus.md` and the spec and plan are the `2026-11-29-plu
   Code that copies, checks or cleans up a DB directory must handle those two files.
 - A run's outcome comes from `runs`, not `status`: after a partial run (exit 1 with `SuccessExitStatus=1`),
   systemd shows `ExecMainStatus=0`.
+
+Before dispatching a planned task that follows a merge of related work, read the merged code and `git log --grep`
+for the task's subject. Work like the npm version lookup can land in the other ticket first. When it has, close
+the task without code: record a ruling naming the commit that did it and any small remaining gap, then move on.
+Don't rebuild it to match the plan's wording. Re-check the plan's expected outputs against the real state, too.
+An earlier test load can already have migrated the venus DB, which makes a planned `schema 6 -> 7` deploy check moot.
+
+When Mike answers "go" to a message that lists a sequence of steps, the go covers the whole sequence through to
+the next step that needs him. Paid verbs he has already been told about are included.
 
 Searching through a vendor (Parallel) instead of Anthropic's server tools, MCP vs coded adapters, and
 Parallel's API/pricing: `references/vendor-web-tools.md`, with `scripts/web_tools_probe.py`.
