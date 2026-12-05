@@ -47,6 +47,25 @@ price checks are stored on the `prices` row (`check_gap_pct`) and alerted as `OR
 level price cross-checks only where the asset already had one, and make "no reading" (e.g. zero liquidity) a skip,
 not a source failure (which would build a failure streak).
 
+## Explaining posted ORION WATCH lines (Mike: "why are these watch logs happening?")
+1. The lines are NOT in the daemon `logs` verb (it caps at `logs 2000` and only has job start/done lines). They are in
+   `ssh orion-<env> jobs` JSON: `levels` jobs' `result.prices.breaches` (price lines), `result.fired` / `result.cleared`
+   (metric `watch` lines). Dump `jobs` to a scratch file and list the jobs that have breaches/fired/cleared, newest first;
+   "the last N" are usually one levels run's batch (one hour, several assets).
+2. Sign: `check_gap_pct = (check - primary) / primary`. Read each ref's primary/check `kind` in `prices.yaml` (main).
+3. Pull the hour's market move from Coinbase hourly candles
+   (`https://api.exchange.coinbase.com/products/<SYM>-USD/candles?granularity=3600&start=..&end=..`, rows
+   `[t, low, high, open, close, vol]`); Binance's API returns 451 from this host.
+4. Most breaches are a timing mismatch in a fast hour, not bad data: an hourly AVERAGE (TWAP) vs an end-of-hour value
+   (Chainlink latest, v3 spot, or a TWAP ratio x the end-of-hour ETH/USD feed). In a selloff the average sits above the
+   close, so the gap sign is predictable: TWAP check vs end-value primary -> positive (CAKE); spot check vs TWAP primary
+   -> negative (AERO); VVV (VVV/WETH TWAP x end ETH/USD) -> positive when ETH drops; DIEM is chained through VVV and just
+   echoes VVV's gap. Confirm every sign matches the move and gap size tracks the hour's range, and that the next levels
+   runs show `breaches: []` with `missing: 0`. Report per asset, then the structural point.
+5. Noise remedies to offer (staging first, Mike decides): `consecutive: 2` on the check (config only; yCRV/cvxCRV
+   already use it) — recommend this first; or time-align a mixed-timing primary (average the USD feed over the same hour;
+   code change that moves price values).
+
 ## Hour semantics
 Row `ts = H` prices [H, H+1h) and is read at B(H+1h) = first block at or after H+1h; v2 TWAP between B(H) and B(H+1h).
 Pass one block-read cache across consecutive hours (B(H+1h) of hour h = B(H) of hour h+1), so a v2 chain costs N+1
