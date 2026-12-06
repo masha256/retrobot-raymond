@@ -53,6 +53,27 @@ Old rule: Revenue = what users pay the protocol, net of what goes to LPs/supplie
 - **A stream that started or ramped inside the earlier window gives a meaningless 90d/90d** (VVV's burn program ramped from about $0.24M to $1.19M). Mark it n/m and give a steadier measure, such as the monthly trend of the discretionary Safe buybacks.
 - **Before agreeing that Orion used to have a metric, check:** `git log --all -G`, calibration YAML comments, `docs/superpowers/notes`, signal payload keys and `session_search`. Calibration notes record observed trends as prose, not stored numbers. Report what exists, and offer to build it.
 
+## Validating Orion against third-party series
+
+Third-party comparison lives in the separate repo `RetrogradeCapital/orion-compare` (checkout `~/git/orion-compare`; spec and plan under its `docs/superpowers/`; pairs in `mapping.yaml`). It is on-demand only (no schedule, no state), reads Orion's daily series read-only, and labels every gap with a deterministic cause. Use it, or its method, for any "does Orion match DefiLlama?" question. The no-live-DefiLlama rule binds Orion's own code and data only: orion-compare reads DefiLlama's free API by design (Mike accepted the licence risk for this internal side project); its figures never go into Orion or onto the site.
+
+### Method
+1. Score **rolling sums (7/30/91 days)**, never single days. Lumpy flows (batched burns) show ±30% single-day gaps against DefiLlama while 7d/30d sums agree within ~1.5%; shifting a day either way does not fix single days. Single days only locate where a window gap comes from.
+2. Date Orion rows by `source_detail.day` when it is JSON with `day`, else `observed_at` − 1 day (day-end stamps).
+3. Drop DefiLlama's newest day while it is today or yesterday UTC and well below its trailing median: it is partial (e.g. −30%) and reads as a fake gap.
+4. A window short of history (asset onboarded or rebuilt inside it) is "insufficient", not a gap; check Orion's first day before calling a 91-day divergence.
+5. Pair Orion lines to DefiLlama's dataType by what they measure (holder flows ↔ `dailyHoldersRevenue`, gross ↔ `dailyFees`), summing Orion lines when DefiLlama reports them as one. Pairs that aligned within ~2% on 30 days: AERO voter fees + vote incentives, LINK reserve ↔ `dailyRevenue`, LIT buyback, PUMP buyback, SKY buyback + stakers, UNI burn, VVV burn. Wrappers (cvxCRV/sdCRV/yCRV) have no comparable series: DefiLlama reports Convex/Yearn/StakeDAO as whole protocols. Never compare a DefiLlama-sourced Orion row (`source_type = third_party`) against DefiLlama: it is circular.
+
+### Read paths and their shapes
+- Prod `sql-ro` prints `{"rows": [...], "rowCount": n}`; a refused statement exits 1 with `{"error": {"code", "message"}}`. To capture a refusal fixture, use a query orion-remote rejects before execution (e.g. one containing a backslash), never a real write statement against prod.
+- Stage `data show <asset> <metric>` returns the metric's full daily history as JSON (`observedAt`, `periodDays`, `value`, `sourceDetail`, `status`, `supersededBy`); drop superseded and rejected rows yourself. It has no `coverage` field.
+- `observations.coverage` is a basis label (`{"basis": "fills" | "history" | "fills_only" | "measured" | "spread", from?, to?}`), not a completeness fraction.
+
+### DefiLlama API facts
+- `https://api.llama.fi/summary/fees/<slug>?dataType=dailyFees|dailyRevenue|dailyHoldersRevenue`: `totalDataChart` = `[unixSeconds, usd]` at 00:00Z per day; add `&excludeTotalDataChartBreakdown=true` unless you need sub-protocols (the breakdown makes the reply ~1 MB). Per-sub-protocol values are in `totalDataChartBreakdown` as `[ts, {chain: {childName: usd}}]`; summed over chains and children they equal the total. An unknown slug returns HTTP 400 "Fees for <slug> not found".
+- Slugs for Orion assets: aerodrome, chainlink, lighter, pump, sky, uniswap, venice, pancakeswap, curve-finance (parent; `curve-dex` is the DEX child), hyperliquid, convex-finance, stake-dao, yearn-finance.
+- Prices: `https://coins.llama.fi/chart/coingecko:<id>?start=<unix>&span=<days>&period=1d` (a few days can be missing). Ids that resolve: uniswap, pancakeswap-token, venice-token, pump-fun, lighter, sky, chainlink, aerodrome-finance, curve-dao-token, hyperliquid.
+
 ## Like-kind holder-flow buckets (Mike's framework)
 Classify every holder-flow stream into one of four buckets, and compare multiples within a bucket:
 1. **Cash**: stablecoins, or vault shares redeemable 1:1 (e.g. Yearn crvUSD vault shares).

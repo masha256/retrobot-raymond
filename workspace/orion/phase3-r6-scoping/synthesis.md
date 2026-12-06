@@ -37,3 +37,4 @@ dropped; getTransaction maxSupportedTransactionVersion 1.
 - Q4 (Mike): Raydium AMM v4 58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2 primary + Meteora DLMM 5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6 check (2%).
 - Mike asked why not DefiLlama-equivalent coverage -> follow-up probe d-uncovered-fees.md (app fee / Mayhem / graduation / Terminal sweep destinations).
 - Q5 (Mike): fold the Solana historic price-read fix into R6; 11-30 stays blank until R6 ships (R6 rollout re-backfills 11-30 PUMP price + buyback).
+- d-uncovered-fees.md done. Controller check: Mayhem SweepFees tx 5mWpRNm1… at 2026-12-04T00:00:00Z, Gygj9 +723.6927 SOL, err none (matches).

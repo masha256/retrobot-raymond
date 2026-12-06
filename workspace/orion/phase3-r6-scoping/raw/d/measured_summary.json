@@ -1,0 +1,14 @@
+{
+ "note": "R6 scoping (d). SOL/USD = DEV-REF DefiLlama day avg from a-bonding-curve.md (12-03 67.83, 12-04 65.48, 12-05 56.29). DefiLlama figures DEV-ONLY (raw/c/llama-*).",
+ "mayhem_SweepFees_at_Dplus1_0000Z_SOL": {"2026-12-03": 723.692702762, "2026-12-04": 895.673306269, "2026-12-05": 758.679873403,
+   "sweep_sigs": "raw/d/p7_mayhem_sweeps.json", "dest": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+   "also_seen_at_0000Z": {"2026-10-15": 485.748101157, "2026-11-01": 480.41185517, "2026-11-20": 524.402935956}},
+ "app_fee_2026-12-05": {"usdc_into_4iWr1P_from_KfHbT5": 169612.781983, "sweep_txs": 400, "excluded_non_fee_inflow": {"6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF": 5000000.0, "ALqG3dxYf6ovDD1w2C6njRMfTJ2kekxsPHwyNxoHBH3Q": 0.001},
+   "ata_txs_scanned": 4205, "outflows_BNrYN_payouts": {"txs": 3803, "usdc": 1007316.82}},
+ "terminal": {
+   "2026-12-05": {"sweeps_J5XGH_to_GKFwoa_plus_78hoB_SOL": 381.742062712, "J5XGH_bal_start": 608.435980446, "J5XGH_bal_end": 627.735752956, "DoAsx_bal_start": 997.075397979, "DoAsx_bal_end": 1039.721010603, "accrual_revenue_SOL": 443.69},
+   "2026-12-04": {"sweeps_SOL": 0.0, "J5XGH_bal_start": 178.734379274, "J5XGH_bal_end": 608.435980446, "DoAsx_bal_start": 1073.792277055, "DoAsx_bal_end": 997.075397979, "accrual_revenue_SOL": 352.98}},
+ "graduation_2026-12-05": {"39azUY_ok_sigs": 1278, "share_with_fee_in_sample": "6/12", "net_to_39azUY_per_migrate_lamports": 8822721, "est_SOL": "5.6-9.5"},
+ "vault_counter_mapping": {"total_claimed": "lamports (curve)", "total_claimed_token1": "WSOL (exact match to SweepBuybackEvent, 8/8 vaults)", "total_claimed_token2": "raw-unit sum of ALL other mints (USDC, PUMP, xStocks...), exact match 8/8 -> unusable", "file": "raw/d/p10_vault_token_counters.json"},
+ "7VtfL8_2026-12-05": {"ok_txs": 699, "signers": {"C1oVomP6h1TbAyP9KETVFFhgVYXw2KrUsnLvwDQSC5r9": 697, "GhsuheYZYG3KEBnGifZmwtkv8wVvQ1unSU2rKkpwZ9Ak": 2}, "usdc_in": 350838.271982}
+}

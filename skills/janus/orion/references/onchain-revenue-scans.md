@@ -30,17 +30,31 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   - A single low-traffic claimer wallet whose claim instruction emits per-recipient/per-mint events: scan its
     signatures and sum the events (~700 tx/day for PumpSwap). Undocumented event layouts need a decode test and an
     alarm on layout change.
+  - A once-a-day sweep: if a busy fee wallet set is drained by ONE tx at a fixed time (pump Mayhem: `SweepFees` at
+    exactly 00:00:00Z = the previous UTC day's fees), read that single tx (~5-8 calls). A missing or off-time sweep
+    fails the day, never writes zero.
+  - Balances + sweeps: a wallet swept at irregular times (some days not at all) = Δbalance at the two boundaries +
+    Δ of any wallet it tops up (cashback) + Σ sweeps out (~20 calls).
+  - A swap-and-forward wallet: when the fee wallet swaps to USDC and forwards it, scan the low-traffic destination
+    and keep only inflows SIGNED BY the fee wallet; the destination also receives treasury top-ups and pays out
+    rewards, which an unfiltered inflow sum would count.
   - Decode program accounts with the protocol's public IDL (all bytes consumed = layout right); a naive offset decode
     misses fields (it missed the buyback vaults and split bps).
   - `getTransaction` needs `maxSupportedTransactionVersion: 1` on current Solana traffic; `0` fails with -32015 on v1
     txs. `getTokenAccountsByOwner` on a fee vault returns thousands of airdrop/quote-token accounts: filter by `mint`.
+- Scope EVERY child of the third-party breakdown (e.g. DefiLlama's parent `totalDataChartBreakdown`) for a drain
+  point before the first revenue-scope select: tracing each busy wallet's outflows to its destination is cheap
+  (~1-2k calls per child), and asking scope on a partial picture forces a later amendment select.
 - When on-chain coverage is partial vs the third-party figure, put the WHY and the alternatives in the coverage
   select itself, because Mike asks for them next: DefiLlama reads a third-party indexer (Dune decoded tables), Solana
   RPC has no past balances so busy wallets mean one `getTransaction` per tx (an app-fee wallet ran ~1.1M tx/day).
   Price these options for the uncovered slices: (a) one accurate TOTAL "other fees" line read where the busy fee
   wallets converge downstream (inflows by counterparty, non-fee money excluded, minus the lines already measured);
   (b) a sampled ratio estimate (random full `getBlock`s, line share / sampled measured line x the exact measured
-  line, CI by block bootstrap, validated on a line measured exactly), labelled estimated; (c) `not_measured`;
+  line, CI by block bootstrap, validated on a line measured exactly), labelled estimated. Validate before offering
+  it: a heavy-tailed line (few large trades) fails because one block can hold most of the sample (pump Mayhem came
+  out 4.5x high, app fee 2.5x low), and +-10% on a diffuse line needed ~1,800 blocks/day, about an exact scan's
+  cost, so sampling rarely beats per-line exact reads; (c) `not_measured`;
   (d) an own event-stream indexer (forward-only, new infra, own ticket). Volume x fee rate alone does not work when
   each slice is charged on a different volume (app users, special coin modes, other quote mints).
 - Count the rows a release will purge by their locator, not by `source_type`. An adapter that fills old days from a
@@ -55,7 +69,12 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   as a live defect with its reproduced cause, whether it self-heals (revision window), and a select: separate bug
   ticket shipped ahead vs folded into the release. Mike folds the fix in when the release touches the same code.
 - Solana historic price reads give up after a fixed tx budget: a non-swap program touching the quote vault
-  (e.g. `Hutus9…`) can fill the budget and drop the hour every night. Count only real swaps toward the budget.
+  (e.g. `Hutus9…`) can fill the budget and drop the hour every night, and the nightly retry fails identically.
+  A tx can't be classed as a swap without fetching it, so the fix is a larger budget (`MAX_PRIMARY_TX` 8 -> 32),
+  still bounded by the 6 h staleness and signature-page caps, plus a refill of the lost hour at rollout.
+- A new SOL (or other base) price ref on a constant-product pool whose base is the token and quote is USDC fits
+  the existing `solana_vaults` method unchanged (it only requires quote = USDC); a CLMM (Orca/Raydium CLMM) needs
+  a new sqrt-price method. Chainlink SOL/USD on Ethereum is a ~2% deviation feed: a check, not an hourly primary.
 
 ## Method rules (protocol-agnostic)
 - Day boundaries: `s` = first block >= D 00:00Z, `e` = first block >= D+1 00:00Z, found by timestamp search;
