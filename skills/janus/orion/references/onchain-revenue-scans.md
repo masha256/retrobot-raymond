@@ -21,6 +21,28 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   then means nothing, and a per-tx scan is infeasible (millions of txs/day). Measure at the sweep destination or at
   a program-state counter instead, and correct the phase spec's method in the first select. pump.fun's bonding-curve
   fee recipients are this shape (10-100 tx/s each, 3-6 SOL held).
+- Solana fee measurement points that worked (look for these before any per-tx scan):
+  - A program-state lifetime counter on the account the fee is swept FROM: Σ(`total_claimed` + lamports) over
+    pump's 8 BuybackVault PDAs (`Global.buyback_fee_recipients`, owner fee program `pfeeU…`) is monotonic, so its
+    daily delta is the buyback half exactly; full fee = delta x 10000 / `buyback_basis_points` read from Global in the
+    same `getMultipleAccounts`. One call per approximate day; an exact 00:00Z cut needs the boundary slot
+    (`getBlockTime` search) plus each vault's last pre-boundary tx (~40-60 calls).
+  - A single low-traffic claimer wallet whose claim instruction emits per-recipient/per-mint events: scan its
+    signatures and sum the events (~700 tx/day for PumpSwap). Undocumented event layouts need a decode test and an
+    alarm on layout change.
+  - Decode program accounts with the protocol's public IDL (all bytes consumed = layout right); a naive offset decode
+    misses fields (it missed the buyback vaults and split bps).
+  - `getTransaction` needs `maxSupportedTransactionVersion: 1` on current Solana traffic; `0` fails with -32015 on v1
+    txs. `getTokenAccountsByOwner` on a fee vault returns thousands of airdrop/quote-token accounts: filter by `mint`.
+- When on-chain coverage is partial vs the third-party figure, put the WHY and the alternatives in the coverage
+  select itself, because Mike asks for them next: DefiLlama reads a third-party indexer (Dune decoded tables), Solana
+  RPC has no past balances so busy wallets mean one `getTransaction` per tx (an app-fee wallet ran ~1.1M tx/day).
+  Price these options for the uncovered slices: (a) one accurate TOTAL "other fees" line read where the busy fee
+  wallets converge downstream (inflows by counterparty, non-fee money excluded, minus the lines already measured);
+  (b) a sampled ratio estimate (random full `getBlock`s, line share / sampled measured line x the exact measured
+  line, CI by block bootstrap, validated on a line measured exactly), labelled estimated; (c) `not_measured`;
+  (d) an own event-stream indexer (forward-only, new infra, own ticket). Volume x fee rate alone does not work when
+  each slice is charged on a different volume (app users, special coin modes, other quote mints).
 - Count the rows a release will purge by their locator, not by `source_type`. An adapter that fills old days from a
   third-party `history` param stamps those rows with its own rung (e.g. `contract_state`), so a
   `source_type = third_party` count misses them. Split the rows on `locator.params.history` plus the first on-chain
@@ -30,7 +52,10 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   (a cited unlock schedule, a replaced price check) are dropped from the design and named as done in the first reply.
 - In the prod pull, gap-check every live daily series of the asset (consecutive dates per metric) and read its
   `report yield` for null figures: one missing day in the window nulls that line's `annualized` on prod. Report it
-  to Mike as a separate live defect with its cause, rather than folding it into the release.
+  as a live defect with its reproduced cause, whether it self-heals (revision window), and a select: separate bug
+  ticket shipped ahead vs folded into the release. Mike folds the fix in when the release touches the same code.
+- Solana historic price reads give up after a fixed tx budget: a non-swap program touching the quote vault
+  (e.g. `Hutus9…`) can fill the budget and drop the hour every night. Count only real swaps toward the budget.
 
 ## Method rules (protocol-agnostic)
 - Day boundaries: `s` = first block >= D 00:00Z, `e` = first block >= D+1 00:00Z, found by timestamp search;

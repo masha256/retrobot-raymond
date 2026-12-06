@@ -29,3 +29,11 @@ USDC/other-quote curves, Terminal (4%; proxy via 78hoB sweeps possible), Perps (
 Q1 revenue scope; Q2 burn history; Q3 cost lines; Q4 SOL/USD ref; Q5 12-01 prod gap (separate Bug ticket?).
 Also folded into R6 without a question: retarget burn_wallet_a/b monitors to 2ifjK.../78hoB...; pump.yaml history param
 dropped; getTransaction maxSupportedTransactionVersion 1.
+
+## Rulings
+- Q1 (Mike, 2026-12-06): Curve + PumpSwap measured; rest not_measured with a coverage note.
+- Q2 (Mike): drop history param, delete all 363 DefiLlama-filled burn rows; short-labelled until 2027-01-15.
+- Q3 (Mike): creator + LP fees both not_measured with reasons stated.
+- Q4 (Mike): Raydium AMM v4 58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2 primary + Meteora DLMM 5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6 check (2%).
+- Mike asked why not DefiLlama-equivalent coverage -> follow-up probe d-uncovered-fees.md (app fee / Mayhem / graduation / Terminal sweep destinations).
+- Q5 (Mike): fold the Solana historic price-read fix into R6; 11-30 stays blank until R6 ships (R6 rollout re-backfills 11-30 PUMP price + buyback).
