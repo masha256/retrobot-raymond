@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "id": 35415,
+      "observed_at": "2026-12-02T00:00:00.000Z",
+      "source_detail": "solana supply drop of pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn (usd): 6 days from 50 getTokenSupply readings; no price (fewer than 24 chain hours of solana:mainnet/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn) for 2026-11-30; supply now 819276777253 at slot 476372386",
+      "inp": null,
+      "loc": "{\"params\": {\"days\": 7, \"mint\": \"token\", \"unit\": \"usd\", \"history\": {\"slug\": \"pump\", \"data_type\": \"dailyHoldersRevenue\"}, \"supply_metric\": \"total_supply\"}, \"adapter\": \"solana.supply_burn_daily\"}"
+    },
+    {
+      "id": 36373,
+      "observed_at": "2026-12-06T00:00:00.000Z",
+      "source_detail": "solana supply drop of pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn (usd): 6 days from 54 getTokenSupply readings; no price (fewer than 24 chain hours of solana:mainnet/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn) for 2026-11-30; supply now 818624245196 at slot 477984706",
+      "inp": null,
+      "loc": "{\"params\": {\"days\": 7, \"mint\": \"token\", \"unit\": \"usd\", \"history\": {\"slug\": \"pump\", \"data_type\": \"dailyHoldersRevenue\"}, \"supply_metric\": \"total_supply\"}, \"adapter\": \"solana.supply_burn_daily\"}"
+    },
+    {
+      "id": 36374,
+      "observed_at": "2026-12-06T00:00:00.000Z",
+      "source_detail": "solana supply drop of pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn (tokens): 7 days from 54 getTokenSupply readings; supply now 818624245196 at slot 477984706",
+      "inp": null,
+      "loc": "{\"params\": {\"days\": 7, \"mint\": \"token\", \"unit\": \"tokens\", \"history\": {\"slug\": \"pump\", \"data_type\": \"dailyHoldersRevenue\"}, \"supply_metric\": \"total_supply\"}, \"adapter\": \"solana.supply_burn_daily\"}"
+    }
+  ],
+  "rowCount": 3
+}

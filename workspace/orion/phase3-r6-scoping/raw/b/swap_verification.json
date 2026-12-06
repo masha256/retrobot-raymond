@@ -1,0 +1,130 @@
+[
+ {
+  "sig": "3rCfdrswV4GPQvuEUtPsCX9px3SMyr7mMovHvtXNjAFU9oe2gL33kSWvVnbEJzeWKyTKaW112r3UdYj9amjoA7r8",
+  "event": "BuyEvent",
+  "ix": "buy_exact_quote_in",
+  "pool": "FhDHL6bnQr1czdSxHeZ89fnCBzr2iDtMY57CjSPdzwjM",
+  "quote_mint": "So11111111111111111111111111111111111111112",
+  "pool_creator_is_canonical": true,
+  "bps": {
+   "lp": 20,
+   "protocol": 5,
+   "creator": 5,
+   "buyback_of_protocol": 5000
+  },
+  "ev_fees": {
+   "lp": 356,
+   "protocol": 89,
+   "buyback": 44,
+   "creator": 89,
+   "cashback": 0,
+   "holder_rewards": 0
+  },
+  "trade_quote": 178455,
+  "delta_pool_quote_vault": 178277,
+  "delta_protocol_recipient_ata": 45,
+  "delta_buyback_ata": [
+   44
+  ],
+  "delta_creator_vault_ata": 89,
+  "creator_vault_ata": "Eov2k6tbHRWVdxjxJud9uQbP2eWyLj4N7RfyZbdFQy2f",
+  "user_quote_delta": 0,
+  "mcap_quote": 2966061.310877875
+ },
+ {
+  "sig": "2Uy1JURMFqY1zRTVCKQ1onZvSvgxD8LCbqv5mBWcAX19Chw9TA9d9JCZyJnBnmZGEgZDLsbfjxESH5YKLKFa93av",
+  "event": "BuyEvent",
+  "ix": "buy_exact_quote_in",
+  "pool": "AU5Guv7nrmGnhM2kfJu8xNeag4ETgj8jUGGfke9ZhBzJ",
+  "quote_mint": "So11111111111111111111111111111111111111112",
+  "pool_creator_is_canonical": true,
+  "bps": {
+   "lp": 20,
+   "protocol": 5,
+   "creator": 30,
+   "buyback_of_protocol": 5000
+  },
+  "ev_fees": {
+   "lp": 48056,
+   "protocol": 12014,
+   "buyback": 6007,
+   "creator": 72084,
+   "cashback": 0,
+   "holder_rewards": 0
+  },
+  "trade_quote": 24159981,
+  "delta_pool_quote_vault": 24075883,
+  "delta_protocol_recipient_ata": 6007,
+  "delta_buyback_ata": [
+   6007
+  ],
+  "delta_creator_vault_ata": 72084,
+  "creator_vault_ata": "AXZa1ipLrUKG1915nMTfvM9eyHu1qd8a3AGLPaQLGN6",
+  "user_quote_delta": 0,
+  "mcap_quote": 51089.75591698
+ },
+ {
+  "sig": "4DKuaXeiUyWBnt8dEzEerMs9U7RyDajhRhuxnmbTx7ZDBzeSrKTSLaTv7cb1CBFKNdeGzjjqXkzuGbJCbJ8DC7vM",
+  "event": "SellEvent",
+  "ix": null,
+  "pool": "AEcH9VwznjhcCibQwTHwDWSGUKAEa2VusQ2bAwyWAppG",
+  "quote_mint": "So11111111111111111111111111111111111111112",
+  "pool_creator_is_canonical": true,
+  "bps": {
+   "lp": 2,
+   "protocol": 93,
+   "creator": 30,
+   "buyback_of_protocol": 5000
+  },
+  "ev_fees": {
+   "lp": 367443,
+   "protocol": 17086084,
+   "buyback": 8543042,
+   "creator": 5511640,
+   "cashback": 0,
+   "holder_rewards": 0
+  },
+  "trade_quote": 1837213308,
+  "delta_pool_quote_vault": -1836845865,
+  "delta_protocol_recipient_ata": 8543042,
+  "delta_buyback_ata": [
+   8543042
+  ],
+  "delta_creator_vault_ata": 5511640,
+  "creator_vault_ata": "AoGpb9CghT1MtKJKcJJG2JGnuXA6bTaYrt1KmcGX876h",
+  "user_quote_delta": 0,
+  "mcap_quote": 82.941846292
+ },
+ {
+  "sig": "ajYNrpaJq4ySePSUdjdbTd8TUzynAtxJdxyPK2HuajPGRCSwJpc6MHXZN2CvhUYXF9duoHbHHGVZaqmtuYjwZ7x",
+  "event": "SellEvent",
+  "ix": null,
+  "pool": "44L49U6GBnBwDG56TmePHC2k4m6gL291hyR3iLfJ1V4P",
+  "quote_mint": "So11111111111111111111111111111111111111112",
+  "pool_creator_is_canonical": true,
+  "bps": {
+   "lp": 20,
+   "protocol": 5,
+   "creator": 75,
+   "buyback_of_protocol": 5000
+  },
+  "ev_fees": {
+   "lp": 3795549,
+   "protocol": 948888,
+   "buyback": 474444,
+   "creator": 14233307,
+   "cashback": 0,
+   "holder_rewards": 0
+  },
+  "trade_quote": 1897774138,
+  "delta_pool_quote_vault": -1893978589,
+  "delta_protocol_recipient_ata": 474444,
+  "delta_buyback_ata": [
+   474444
+  ],
+  "delta_creator_vault_ata": 14233307,
+  "creator_vault_ata": "42pfFnGikG9UGBQx1iJfFY9zisz9nsB5m69oNAbRv9b3",
+  "user_quote_delta": 0,
+  "mcap_quote": 9048.784428045
+ }
+]
