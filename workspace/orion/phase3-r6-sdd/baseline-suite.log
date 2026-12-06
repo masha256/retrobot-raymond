@@ -1,0 +1,20 @@
+
+ RUN  v5.0.1 /home/hermes/git/orion/.worktrees/ret-22-pump-revenue
+
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+
+ Test Files  161 passed | 1 skipped (162)
+      Tests  2285 passed | 1 skipped (2286)
+   Start at  16:04:46
+   Duration  134.81s (tests 74%, import 24%, transform 2%)
+
+    Isolate  162 workers spawned · ~101ms startup each (spawn + environment, per file)
+             at least ~8.06s faster with isolate: false — reuses workers across files instead of one per file
+

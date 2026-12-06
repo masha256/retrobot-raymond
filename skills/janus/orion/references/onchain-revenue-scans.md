@@ -15,6 +15,22 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   headline finding with one read of your own before it goes into a spec.
 - Reconcile scoping sums against the stored prod rows (pulled read-only) before trusting a sub-agent's DEV-REF
   comparison; a DefiLlama row stamped D covers UTC day D-1.
+- Before designing a `balance_delta` read of a fee account (especially on Solana), probe it in two calls first:
+  the time span of its last 1000 signatures (`getSignaturesForAddress` limit 1000) and its balance. If the span is
+  seconds and the balance is small next to the daily fee flow, the account is swept continuously. Its balance change
+  then means nothing, and a per-tx scan is infeasible (millions of txs/day). Measure at the sweep destination or at
+  a program-state counter instead, and correct the phase spec's method in the first select. pump.fun's bonding-curve
+  fee recipients are this shape (10-100 tx/s each, 3-6 SOL held).
+- Count the rows a release will purge by their locator, not by `source_type`. An adapter that fills old days from a
+  third-party `history` param stamps those rows with its own rung (e.g. `contract_state`), so a
+  `source_type = third_party` count misses them. Split the rows on `locator.params.history` plus the first on-chain
+  reading's date, and state the window/growth loss of deleting them as a priced option (delete and label the short
+  window, or backfill on chain).
+- Before scoping, re-read the ticket's checklist against the asset YAML: items an earlier release already shipped
+  (a cited unlock schedule, a replaced price check) are dropped from the design and named as done in the first reply.
+- In the prod pull, gap-check every live daily series of the asset (consecutive dates per metric) and read its
+  `report yield` for null figures: one missing day in the window nulls that line's `annualized` on prod. Report it
+  to Mike as a separate live defect with its cause, rather than folding it into the release.
 
 ## Method rules (protocol-agnostic)
 - Day boundaries: `s` = first block >= D 00:00Z, `e` = first block >= D+1 00:00Z, found by timestamp search;
