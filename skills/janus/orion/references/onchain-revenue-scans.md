@@ -67,7 +67,9 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   line, CI by block bootstrap, validated on a line measured exactly), labelled estimated. Validate before offering
   it: a heavy-tailed line (few large trades) fails because one block can hold most of the sample (pump Mayhem came
   out 4.5x high, app fee 2.5x low), and +-10% on a diffuse line needed ~1,800 blocks/day, about an exact scan's
-  cost, so sampling rarely beats per-line exact reads; (c) `not_measured`;
+  cost, so sampling rarely beats per-line exact reads; (c) `not_measured` (as a revenue LINE it blanks the revenue
+  total and every ratio on it, so offer it as a coverage note on the measured total instead, unless Mike wants the
+  blank);
   (d) an own event-stream indexer (forward-only, new infra, own ticket). Volume x fee rate alone does not work when
   each slice is charged on a different volume (app users, special coin modes, other quote mints).
 - Count the rows a release will purge by their locator, not by `source_type`. An adapter that fills old days from a
@@ -216,9 +218,14 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   yesterday. Finalized chain data doesn't change, so don't re-read the whole revision window (it triples the
   nightly), but always re-read yesterday: `writeApiFlow` throws on an empty series, so a planner that skips every
   stored day fails a same-day rerun as a source failure (failure streak). The cap matters because a first run with no
-  cursor gets `ctx.backfillDays` = 90 by default. A killed backfill then resumes when re-queued; run one job per
-  metric, cheapest first. Redoing a stored day = purge, then backfill. Export the planner once and reuse it in every
-  adapter of the family.
+  cursor gets `ctx.backfillDays` = 90 by default. An explicit `--backfill-days` run lifts the cap to its window (a
+  SourceContext flag set only when the operator passed the option), but adapters return their whole series at the end
+  and nothing is written before that, so one long job (5-7 h for a ~50-day app-fee or curve line) that is killed or
+  hits one bad day stores nothing, and it blocks the daemon's single worker meanwhile. Queue each line in growing
+  windows (`--backfill-days` 7, 14, 21, … to the line's span, each waited for): stored days are skipped, so each job
+  reads ~7 new days + yesterday (≲1.5 h), progress survives per step, and hourly levels run between steps. Refuse to
+  queue while a backfill of the asset is already queued/running. Redoing a stored day = purge, then backfill. Export
+  the planner once and reuse it in every adapter of the family.
 - An adapter valued at a chain price that config doesn't otherwise reference (e.g. SOL for SOL-paid fees) takes an
   explicit `price_ref` param, and `entriesFor`/`chainPricedSources` must count it: the asset hash covers only the
   prices.yaml entries `entriesFor` finds, so an implicit ref leaves a price-method change invisible to the hash.
