@@ -62,6 +62,12 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   `source_type = third_party` count misses them. Split the rows on `locator.params.history` plus the first on-chain
   reading's date, and state the window/growth loss of deleting them as a priced option (delete and label the short
   window, or backfill on chain).
+- Check every wallet the asset YAML monitors is still live (last signature date) during scoping: protocols move
+  buyback/burn wallets and fee recipients without notice, and a monitor on a dead wallet reads a flat level forever.
+  Retarget them in the same release.
+- Cross-check the holder line against the measured revenue split before the proof (e.g. burned USD vs the sum of the
+  measured buyback halves): a material gap means an unmeasured funding source or a different split; report it as an
+  open item, never tune to it.
 - Before scoping, re-read the ticket's checklist against the asset YAML: items an earlier release already shipped
   (a cited unlock schedule, a replaced price check) are dropped from the design and named as done in the first reply.
 - In the prod pull, gap-check every live daily series of the asset (consecutive dates per metric) and read its
@@ -156,8 +162,20 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - Backfill jobs: `job run-now backfill <a> --metric <k>` (repeatable) `--backfill-days N` (<= 400, one attempt, kept
   clear of the nightly). For a long multi-chain history, cap days scanned per run in the adapter (oldest missing
   first, from the stored days) and loop the job, so a lost lease costs one chunk.
+- Fee recipient/vault lists are read from the program's global accounts every run and compared with the named
+  addresses in config; a difference fails the read by name (pump rotated its recipients mid-year). Each scanned
+  destination also gets a `valid_from` instant: days before it are not written, never zero.
+- One revenue source paid in two tokens (SOL + USDC claims) becomes one metric per token, each row carrying a single
+  `token`/`amount`: `data reprice` recomputes value = amount x new price, so a mixed row would drop the other token.
+  USDC series are `usdNative` (par), as Lighter's.
+- For a long RPC-bound backfill (hundreds of thousands of `getTransaction`), make the adapter skip days older than its
+  revision window that already have a live row, so a killed or lease-lost job resumes when re-queued; run one job per
+  metric, cheapest first.
 - `data purge` refuses a metric that is still configured: the per-env order is deploy, export+purge the old key,
   backfill, verify one active row per metric per day.
+- `data purge` selects by metric + `--source-type` only and refuses a configured metric's current type: deleting the
+  third-party-filled days of a metric that stays configured (rows stamped with the live rung) needs a day bound
+  (`--until <day>`) added to purge in the release plan, with the export unchanged.
 
 ## Prod-copy proof (controller)
 - Old side = a detached worktree at the prod tag, new side = a detached worktree at the commit under test, both built,

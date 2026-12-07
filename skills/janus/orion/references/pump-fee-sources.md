@@ -1,0 +1,24 @@
+# PUMP (pump.fun) fee sources on Solana — where each fee stream is measurable (R6 scoping, 2026-12)
+
+Full scoping: `~/.hermes/profiles/raymond/workspace/orion/phase3-r6-scoping/` (a-d findings, synthesis.md, raw probes).
+Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md` (RET-22).
+
+- Fee recipients (PFRs, buyback vaults, app-fee wallet) run 10-100 tx/s and are swept every few minutes: a balance
+  delta of a fee account is meaningless and a per-tx scan is infeasible. Measure where the fees DRAIN to.
+- Curve (0.95%, split 50/50 by Global `buyback_basis_points`): 8 BuybackVaults (fee program pfeeUx...) carry a lifetime
+  `total_claimed`; Δ Σ(total_claimed + lamports) x 10000/bps = curve protocol fee (matched exact scan within 0.16%).
+  Vault `total_claimed_token1` = WSOL; `token2` = raw-unit sum of every other mint (useless).
+- PumpSwap: claimer C1oVom... calls undocumented `ClaimProtocolFees` every ~5 min; scan its WSOL ATA AKJRX...,
+  sum events (WSOL+USDC), x2. Depth only from 2026-11-25 (recipient rotation).
+- Mayhem: one `SweepFees` tx at exactly 00:00:00Z into Gygj9... = previous day's fees (agent's trading wallet).
+- Terminal: J5XGH... balance + DoAsx... cashback + sweeps (to GKFwoa... / 78hoB...). ~27% under DefiLlama (open).
+- App fee (web+mobile 0.45%): KfHbT5...-signed USDC inflows to 4iWr1P...; ~4.2k getTransaction/day; since 10-19.
+- No single convergence wallet; sampling random blocks FAILED exact checks (Mayhem 4.5x high, app fee 2.5x low) —
+  don't propose sampled estimators for lumpy fee streams.
+- Burn wallets 99mRw3/9jHrTC retired 2026-11-05/06; burns now via 2ifjK... and 78hoB.... Nothing burned before
+  2026-04-28 (one 124B lump); DefiLlama holdersRevenue counts PUMP bought, not burned.
+- RPC quirk: `getTransaction` needs `maxSupportedTransactionVersion: 1` (v1 txs exist; 0 -> error -32015).
+- Price-read pitfall: Solana historic `lastTx` budget (MAX_PRIMARY_TX 8) can be spent on non-swap txs touching the
+  quote vault (program Hutus9...), dropping an hour permanently (PUMP 2026-11-30T06:00).
+- DefiLlama `pump` parent = pump.fun 72% / PumpSwap 19% / Mobile 5% / Terminal 4% / Perps ~0 (30d to 12-05);
+  prod row stamped D = DefiLlama day D-1.
