@@ -40,3 +40,4 @@ dropped; getTransaction maxSupportedTransactionVersion 1.
 - d-uncovered-fees.md done. Controller check: Mayhem SweepFees tx 5mWpRNm1… at 2026-12-04T00:00:00Z, Gygj9 +723.6927 SOL, err none (matches).
 - Spec a6d1034 review: 1/4 architecture APPROVED (Mike). 2/4, 3/4 (R6-H), 4/4 pending.
 - Spec review: 2/4, 3/4 (R6-H = backfill each line to its reach, capped 2026-10-17), 4/4 APPROVED (Mike, "approve all recommendations").
+- Plan approved, subagent-driven (Mike). SDD started; T1 (RET-264) dispatched. Ledger copy: workspace/orion/phase3-r6-sdd/progress.md
