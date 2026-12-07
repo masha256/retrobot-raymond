@@ -83,3 +83,16 @@ Ruling R19: Terminal treats any lamport flow from treasury/buyback (or the fee w
 Ruling R20: M2 — Mayhem fetches may run up to the reader's 4-in-flight concurrency (order of results irrelevant; checks unchanged). M3, M4, M5, M6 fixed in the round.
 Task 5: fix round 1 dispatched (I1/R19, M2-M6).
 Note for T9: the nightly must not start before 00:05Z (Mayhem needs the finalized boundary at today 00:01Z) — orion's nightly runs later; verify in T9.
+Task 4: re-review — all findings addressed (mutation-verified per-mint scan). Minor (deferred): no test for an all-unmatched day; out-of-day error no longer names the day. Carried to T8: config test that the usdc pumpswap source resolves to AT8Sy.
+Task 4: complete (commits eef0e33..12ed092 incl. 86cf439, review clean after 1 fix round)
+Task 5: fix round 1 DONE (1e4fac8); suite 2398/1. Concerns: top-ups detected by balance changes (any treasury/buyback→J5XGH/DoAsx movement in a tx), visible in slice; closed WSOL ATA rent excluded from mayhem. Re-review dispatched (review-12ed092..1e4fac8.diff). Task 6: dispatched in parallel (BASE 1e4fac8).
+Task 5: re-review — all findings addressed (mutation-verified). Minor (deferred): N1 fee-wallet-signed tx that both sweeps and receives a top-up fails the read (loud, never miscounts; unlikely shape); N2 first-failing error order under concurrency; mayhem excludes closed-ATA rent (T9/T10 comparison allows it).
+Task 5: complete (commits 12ed092..1e4fac8 incl. 08f25c5, review clean after 1 fix round)
+Task 6: implementer DONE_WITH_CONCERNS (90c6c2e); suite 2409/1. Nightly now ≈ 13.7k calls (~30 min at 8/s) — T9 budgets it.
+Task 6: review dispatched (review-1e4fac8..90c6c2e.diff). Task 8: dispatched in parallel (BASE 90c6c2e; files: assets/pump.yaml, income statement, PUMP re-pins).
+Task 6: review approved (0 Critical/Important); fix round 1 dispatched for M1 (signer-set tests) + M2 (warn on excluded inflows); M3-M5 minor (deferred), accepted.
+Task 8: implementer DONE_WITH_CONCERNS (6108c77); suite 2410/1; PUMP hash 528e63e1→1dd9ef1a; other 12 assets zero diff.
+Task 8: BLOCKER-level product questions for Mike (spec consequences I missed): (1) spec §6's `other` not_measured revenue line makes PUMP's revenue total null (and growth, payout ratio, mcap/revenue); (2) after the purge, holder flow is null (not "short-labelled") until 2027-01-15 because holders lines can't take `started`. Asked Mike via clarify; T8 review waits for the answer.
+Task 6: fix round 1 DONE (dccfbdb); suite 2412/1; paramsDoc left unchanged (pack golden embeds it). Re-review dispatched (review-6108c77..dccfbdb.diff).
+Ruling R22: explicit backfills lift the R10 cap: when the run is an explicit `--backfill-days` run (run.ts opts.backfillDays set; distinct from the first-run default window), planScanDays' cap = the window, so one backfill job per metric fills every missing day; routine and first-run stay capped at max_scan_days. Done in T9 (small src change + tests). — without it the T9 runner would need ~17 jobs per metric — if wrong: an explicit 50-day backfill is one long job (resumable per R4/decision 3).
+Task 9: dispatched (BASE dccfbdb) in parallel with T6 re-review; purge step of the runner parametrized pending Mike's Q-B.

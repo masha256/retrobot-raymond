@@ -34,10 +34,17 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
     signatures and sum the events (~700 tx/day for PumpSwap). Undocumented event layouts need a decode test and an
     alarm on layout change.
   - A once-a-day sweep: if a busy fee wallet set is drained by ONE tx at a fixed time (pump Mayhem: `SweepFees` at
-    exactly 00:00:00Z = the previous UTC day's fees), read that single tx (~5-8 calls). A missing or off-time sweep
-    fails the day, never writes zero.
+    exactly 00:00:00Z = the previous UTC day's fees), read that tx. Proving it is the ONLY sweep needs every tx of
+    the signer in [B(d+1), B(d+1)+60 s); a busy signer (an AI trading agent, ~1k tx/min) makes that ~1k
+    `getTransaction`/day, fetched 4 in flight, not the ~5 calls of reading one tx. Missing, duplicate or off-time
+    sweeps fail the day, never write zero (say in the error that a skipped slot at 00:00:00 can cause "late").
+    Measure the amount as the drop of the swept accounts (+ their WSOL ATAs, WSOL counted once), not the
+    destination's inflow: the two differ by the signer's tx fee, and the destination may be a trading wallet.
   - Balances + sweeps: a wallet swept at irregular times (some days not at all) = Δbalance at the two boundaries +
-    Δ of any wallet it tops up (cashback) + Σ sweeps out (~20 calls).
+    Δ of any wallet it tops up (cashback) + Σ sweeps out (~20 calls). Any flow from the sweep destinations
+    (treasury, buyback) back INTO the measured wallets is a top-up/refund, not a fee, whoever signs it: subtract
+    it, warn, list it in the row slice, and don't fail (top-ups recur and failing stalls the line). Top-ups from
+    wallets you don't scan stay invisible; state that limit in the row detail.
   - A swap-and-forward wallet: when the fee wallet swaps to USDC and forwards it, scan the low-traffic destination
     and keep only inflows SIGNED BY the fee wallet; the destination also receives treasury top-ups and pays out
     rewards, which an unfiltered inflow sum would count.
@@ -197,7 +204,13 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   destination also gets a `valid_from` instant: days before it are not written, never zero.
 - One revenue source paid in two tokens (SOL + USDC claims) becomes one metric per token, each row carrying a single
   `token`/`amount`: `data reprice` recomputes value = amount x new price, so a mixed row would drop the other token.
-  USDC series are `usdNative` (par), as Lighter's.
+  USDC series are `usdNative` (par), as Lighter's. Each metric scans the account ITS token lands in (the claimer's
+  WSOL ATA vs its USDC ATA), never one shared account: count both accounts' signatures per day first; the USDC ATA
+  carried ~2x the WSOL ATA's txs, i.e. USDC-only claims a WSOL-ATA scan never sees. Check each scan account's first
+  signature for its `valid_from`. A high-frequency claim/sweep line (hundreds/day) fails a day with no event of its
+  mint rather than writing 0.
+- Re-cost the nightly from the built adapters, not the spec: per-line estimates grow once exactness checks land
+  (pump went 5.5k -> ~13.7k calls, ~30 min at 8/s). Put the measured total in the gate report and stage soak.
 - For RPC-bound day reads, plan days as pool.ts does: (closed days in the window that `ctx.storedFlowDays(metric)`
   does not hold) ∪ {yesterday}, oldest first, capped by a `max_scan_days` param (default 3) that never drops
   yesterday. Finalized chain data doesn't change, so don't re-read the whole revision window (it triples the
