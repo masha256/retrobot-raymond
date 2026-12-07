@@ -94,8 +94,16 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - Solana day boundaries are SLOTS: B(D) = the exactly-first produced block with blockTime >= D 00:00Z (step back
   until the previous produced block is earlier; a bisection stopped ~10 slots late moved real wallet balances), plus
   that block's first signature. Page `getSignaturesForAddress` with `before = B(D+1).signature` and keep rows with
-  `slot >= B(D).slot`; never rely on `until` with a signature that isn't the address's own. A past balance = the
-  account's postBalance in its last successful tx before the boundary signature.
+  `slot >= B(D).slot` (and `slot < B(D+1).slot` as a guard, with its own test); never rely on `until` with a
+  signature that isn't the address's own. Re-query a slot answering -32009 once before treating it as skipped: a
+  transient reply on the true boundary block moves B(D) a block late, and two runs computing the same boundary then
+  drop or double one block's txs. A past balance = the account's postBalance in its last successful tx before the
+  boundary block, re-checking `meta.err` and the slot on the fetched tx, not only the signature row.
+- The shared reader's `getTransaction` result is an unchecked cast: every decoder validates the fields it reads
+  (pre/postBalances length vs static + loaded account keys, base64 length, discriminator) and throws by name. For a
+  sweep-based line also check each vault's decoded `authority` equals the configured sweeper, and throw when a
+  sweeper tx drains a configured vault without emitting its event (an `emit_cpi` move would otherwise undercount
+  history silently).
 - Read each factory's own tape/accumulator getter; never assume one address per protocol (Arc Lite used
   different tapes). Pools absent at `s-1` start at 0. Pools not registered with the tape record nothing: count and
   list them, and treat a gauge on one as drift.
@@ -165,6 +173,10 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - Retiring the old metric key (new keys for the new series) lets one `data purge <asset> --metric <old> --yes`
   remove every source type of it (third_party and derived corrections) plus its cursor; keeping the key needs a
   two-step purge before any backfill.
+- `createHttpTransport` spaces requests to one host 250 ms apart (`defaultSpacingMs`), which caps any RPC reader at
+  ~4 req/s whatever its own limiter allows (a ~7k-call nightly takes ~30 min). Give the RPC host its own
+  `hostSpacingMs` in `src/ingest/deps.ts`, built from the env var's host only, never logging the URL. The transport
+  also retries 429s itself inside the reader's backoff; that stacking is bounded and acceptable on the failure path.
 - `CHAINS.maxLogRange` (Base 2,000) is tuned for transfer scans; a once-a-day scan should carry its own per-chain
   `log_range` from the measured provider span (1M on Alchemy except Ink 10k), or Base costs ~216 getLogs/day.
   Don't change the CHAINS row itself: transfer_flow assets would move.
@@ -173,7 +185,10 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - Scoping probes usually save tx SUMMARIES, not full `getTransaction` JSON: the controller re-fetches the full txs
   (and boundary txs at the exact first block) into `tests/fixtures/<asset>/` before Task 1, recomputes each line's
   day total from them to the lamport against the scoping figure, and writes a README with each file's source and
-  expected value. Grep the fixture tree for key patterns before the implementer commits it.
+  expected value. Grep the fixture tree for key patterns before the implementer commits it. The fixtures hold a
+  SAMPLE of a day's txs, so a full-day scoping figure can't be a unit-test sum: tests sum the fixture txs against
+  hand sums of their events, and the full-day figure goes in the README and the adapter's doc comment as the
+  acceptance target checked live. Fix any brief that asks for a full-day sum from fixtures before dispatch.
 - Backfill jobs: `job run-now backfill <a> --metric <k>` (repeatable) `--backfill-days N` (<= 400, one attempt, kept
   clear of the nightly). For a long multi-chain history, cap days scanned per run in the adapter (oldest missing
   first, from the stored days) and loop the job, so a lost lease costs one chunk.
@@ -183,10 +198,14 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - One revenue source paid in two tokens (SOL + USDC claims) becomes one metric per token, each row carrying a single
   `token`/`amount`: `data reprice` recomputes value = amount x new price, so a mixed row would drop the other token.
   USDC series are `usdNative` (par), as Lighter's.
-- For RPC-bound day reads, compute only closed days in the window that `ctx.storedFlowDays(metric)` does not hold, in
-  routine runs too: finalized chain data doesn't change, so the revision window is a catch-up for missed nightlies,
-  and re-reading 3 days triples the nightly. A killed or lease-lost backfill then resumes when re-queued; run one job
-  per metric, cheapest first. Redoing a stored day = purge, then backfill.
+- For RPC-bound day reads, plan days as pool.ts does: (closed days in the window that `ctx.storedFlowDays(metric)`
+  does not hold) ∪ {yesterday}, oldest first, capped by a `max_scan_days` param (default 3) that never drops
+  yesterday. Finalized chain data doesn't change, so don't re-read the whole revision window (it triples the
+  nightly), but always re-read yesterday: `writeApiFlow` throws on an empty series, so a planner that skips every
+  stored day fails a same-day rerun as a source failure (failure streak). The cap matters because a first run with no
+  cursor gets `ctx.backfillDays` = 90 by default. A killed backfill then resumes when re-queued; run one job per
+  metric, cheapest first. Redoing a stored day = purge, then backfill. Export the planner once and reuse it in every
+  adapter of the family.
 - An adapter valued at a chain price that config doesn't otherwise reference (e.g. SOL for SOL-paid fees) takes an
   explicit `price_ref` param, and `entriesFor`/`chainPricedSources` must count it: the asset hash covers only the
   prices.yaml entries `entriesFor` finds, so an implicit ref leaves a price-method change invisible to the hash.
@@ -195,6 +214,12 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - `data purge` selects by metric + `--source-type` only and refuses a configured metric's current type: deleting the
   third-party-filled days of a metric that stays configured (rows stamped with the live rung) needs a day bound
   (`--until <day>`) added to purge in the release plan, with the export unchanged.
+- `--until X` bounds `observed_at` (rows with observed_at < X+1 00:00Z), and a daily flow row for data day D is
+  stamped D+1 00:00Z. To delete data days <= D use `--until D+1`. Implementers and reviewers get this off by one in
+  opposite directions, so settle it on prod read-only before writing the release block: count live rows with
+  `observed_at < <bound>` plus min/max observed_at, and read the run-level `source_detail` ("N days from
+  getTokenSupply readings; M days from DefiLlama") of the rows either side of the bound. Put the expected count in
+  the block and require the dry run to match it.
 
 ## Prod-copy proof (controller)
 - Old side = a detached worktree at the prod tag, new side = a detached worktree at the commit under test, both built,
