@@ -1,0 +1,832 @@
+{
+ "day": "2026-12-01",
+ "n_ok": 198466,
+ "pre0": 213452165338,
+ "post_end": 218633070020,
+ "median_rate": 5820188.960106383,
+ "grid": {
+  "0": [
+   1796083200,
+   213452656431
+  ],
+  "2067": [
+   1796083624,
+   230880535570
+  ],
+  "4134": [
+   1796084181,
+   246910071381
+  ],
+  "6202": [
+   1796084773,
+   264286672182
+  ],
+  "8269": [
+   1796085219,
+   279417640500
+  ],
+  "10336": [
+   1796085691,
+   154046744777
+  ],
+  "12404": [
+   1796086264,
+   169432622319
+  ],
+  "14471": [
+   1796087166,
+   185146215774
+  ],
+  "16538": [
+   1796088235,
+   200104520184
+  ],
+  "18606": [
+   1796089444,
+   164657015810
+  ],
+  "20673": [
+   1796090702,
+   175280426530
+  ],
+  "22740": [
+   1796091969,
+   187866526224
+  ],
+  "24808": [
+   1796093475,
+   149884975708
+  ],
+  "26875": [
+   1796094819,
+   162439066157
+  ],
+  "28942": [
+   1796096688,
+   25382021966
+  ],
+  "31010": [
+   1796098423,
+   38812675747
+  ],
+  "33077": [
+   1796099935,
+   51569105500
+  ],
+  "35145": [
+   1796101408,
+   62951139256
+  ],
+  "37212": [
+   1796102397,
+   80202331617
+  ],
+  "39279": [
+   1796103886,
+   3328554082
+  ],
+  "41347": [
+   1796105990,
+   18174577435
+  ],
+  "43414": [
+   1796107997,
+   26730999567
+  ],
+  "45481": [
+   1796109931,
+   38877713457
+  ],
+  "47549": [
+   1796111470,
+   48620952649
+  ],
+  "49616": [
+   1796113077,
+   59302743531
+  ],
+  "51683": [
+   1796114998,
+   70044474748
+  ],
+  "53751": [
+   1796117354,
+   80514650632
+  ],
+  "55818": [
+   1796119416,
+   90347727018
+  ],
+  "57885": [
+   1796121275,
+   100823759965
+  ],
+  "59953": [
+   1796123045,
+   13351605713
+  ],
+  "62020": [
+   1796124615,
+   24275706710
+  ],
+  "64087": [
+   1796125807,
+   34789096087
+  ],
+  "66155": [
+   1796127387,
+   45126904234
+  ],
+  "68222": [
+   1796128903,
+   55541992930
+  ],
+  "70290": [
+   1796130243,
+   1014280974
+  ],
+  "72357": [
+   1796131072,
+   11836825244
+  ],
+  "74424": [
+   1796132025,
+   20151572568
+  ],
+  "76492": [
+   1796132766,
+   29063557707
+  ],
+  "78559": [
+   1796133616,
+   37457633235
+  ],
+  "80626": [
+   1796134314,
+   6212565416
+  ],
+  "82694": [
+   1796134949,
+   16951544923
+  ],
+  "84761": [
+   1796135508,
+   26739151654
+  ],
+  "86828": [
+   1796136342,
+   36726161321
+  ],
+  "88896": [
+   1796137123,
+   48789405606
+  ],
+  "90963": [
+   1796137735,
+   9122256528
+  ],
+  "93030": [
+   1796138498,
+   21223457930
+  ],
+  "95098": [
+   1796139403,
+   35809265527
+  ],
+  "97165": [
+   1796140318,
+   48636162404
+  ],
+  "99233": [
+   1796141395,
+   4060091855
+  ],
+  "101300": [
+   1796142425,
+   15186465022
+  ],
+  "103367": [
+   1796143265,
+   27394907465
+  ],
+  "105435": [
+   1796143947,
+   38772760009
+  ],
+  "107502": [
+   1796144541,
+   50327941360
+  ],
+  "109569": [
+   1796145182,
+   9752837949
+  ],
+  "111637": [
+   1796145746,
+   22712812315
+  ],
+  "113704": [
+   1796146492,
+   36171356472
+  ],
+  "115771": [
+   1796147206,
+   49365868415
+  ],
+  "117839": [
+   1796147898,
+   61562254220
+  ],
+  "119906": [
+   1796148365,
+   4178789635
+  ],
+  "121973": [
+   1796148909,
+   21550811081
+  ],
+  "124041": [
+   1796149450,
+   41629826935
+  ],
+  "126108": [
+   1796149941,
+   60300974227
+  ],
+  "128175": [
+   1796150303,
+   79623834548
+  ],
+  "130243": [
+   1796150891,
+   91663688920
+  ],
+  "132310": [
+   1796151581,
+   102630463930
+  ],
+  "134378": [
+   1796152208,
+   15218966519
+  ],
+  "136445": [
+   1796153082,
+   28855283065
+  ],
+  "138512": [
+   1796154038,
+   39446572339
+  ],
+  "140580": [
+   1796154892,
+   51479019506
+  ],
+  "142647": [
+   1796155628,
+   14046374352
+  ],
+  "144714": [
+   1796156373,
+   26791532223
+  ],
+  "146782": [
+   1796157204,
+   39226203554
+  ],
+  "148849": [
+   1796157886,
+   52137229446
+  ],
+  "150916": [
+   1796158472,
+   65560366066
+  ],
+  "152984": [
+   1796159083,
+   32166282800
+  ],
+  "155051": [
+   1796159564,
+   45155604514
+  ],
+  "157118": [
+   1796160166,
+   59067651988
+  ],
+  "159186": [
+   1796160805,
+   70856322653
+  ],
+  "161253": [
+   1796161431,
+   83760423454
+  ],
+  "163320": [
+   1796162046,
+   96723686535
+  ],
+  "165388": [
+   1796162704,
+   9015022663
+  ],
+  "167455": [
+   1796163603,
+   21962366206
+  ],
+  "169523": [
+   1796164229,
+   32399040174
+  ],
+  "171590": [
+   1796164892,
+   44219949329
+  ],
+  "173657": [
+   1796165561,
+   54652199902
+  ],
+  "175725": [
+   1796166125,
+   67590295170
+  ],
+  "177792": [
+   1796166281,
+   35990454318
+  ],
+  "179859": [
+   1796166417,
+   58918188484
+  ],
+  "181927": [
+   1796166651,
+   79216690121
+  ],
+  "183994": [
+   1796166994,
+   100135196827
+  ],
+  "186061": [
+   1796167351,
+   120797947159
+  ],
+  "188129": [
+   1796167751,
+   139920052830
+  ],
+  "190196": [
+   1796168163,
+   157823556920
+  ],
+  "192263": [
+   1796168447,
+   176397626669
+  ],
+  "194331": [
+   1796168813,
+   188419507479
+  ],
+  "196398": [
+   1796169160,
+   205892792585
+  ],
+  "198465": [
+   1796169599,
+   218633070020
+  ]
+ },
+ "calls_tx": 286,
+ "found": [
+  {
+   "i": 8471,
+   "sig": "3DEeS5tqyQAh4XD43tsBYdFEeKy3Dza812w5LJELMKfPZhPo9z7yo4QpzHi3h7zjiEQaPj8p2zwMMjTo6Yr7GWdv",
+   "time": "2026-12-01T00:34:09Z",
+   "slot": 475965347,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -100000106000,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 100000000000
+   },
+   "tok": {}
+  },
+  {
+   "i": 8477,
+   "sig": "3qfVo5qxxemjvbeMjPWH7jEGG9rhhgYRYD2raRCQzWduBvrmJaUDRwSgBwSKGwD3iodqMaMYZDcUGZg4EYPxs2xj",
+   "time": "2026-12-01T00:34:10Z",
+   "slot": 475965352,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3591618086,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3591618086,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  },
+  {
+   "i": 17666,
+   "sig": "484294gDnSFhQ7FbTQpgHyHnmx5QcntqHAg2awTw9dQ1YeDpnuPidRsexNcUUNP4QnV2ErtF2NXcCDsnDvWYtJZb",
+   "time": "2026-12-01T01:34:17Z",
+   "slot": 475982178,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3587736339,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3587736339,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  },
+  {
+   "i": 23465,
+   "sig": "3SFXiMugCJtd739eNnNMPd8XqisLhAqZ3e2eWFP18uC43fw4METVabStM48yqvJ4Wtc88RBcTNTpB45Qobc1ww3r",
+   "time": "2026-12-01T02:34:24Z",
+   "slot": 475999030,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3660552125,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3660552125,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  },
+  {
+   "i": 28310,
+   "sig": "b4t6idSXJCkZRYrBrqKvA49rz3HFSaL1rqcqux1s8eCPrdaywGYoDZx1xuT253YdTxZ9jr7SxU6EPoTeTNCpetS",
+   "time": "2026-12-01T03:34:31Z",
+   "slot": 476015908,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -100000106000,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 100000000000
+   },
+   "tok": {}
+  },
+  {
+   "i": 28311,
+   "sig": "4Cvx2mzGbAZmbdF6cS1t4n16c3qBGH9PdJdDHwicmGtRRKhAitXomDhqpAdL2kzj39kEsBXLNHKJAVPzDJufDoGo",
+   "time": "2026-12-01T03:34:32Z",
+   "slot": 476015911,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3671232957,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3671232957,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  },
+  {
+   "i": 38788,
+   "sig": "3c79vwRmZ2Fi7cdP7q3Q8ejqRK3c1FLGn8uNjb3HxBedF2S2yrEadNEoADkLW3nfC97rgZ2t8m1zSeUkFqj4rQjm",
+   "time": "2026-12-01T05:36:04Z",
+   "slot": 476050015,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -92551116456,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 92527941909,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 23068547
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 6766280438,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -6766280438,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 92527941909,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 23068547
+   }
+  },
+  {
+   "i": 58091,
+   "sig": "2jqB3GpSX9Hu2ZwfEJUifTTJbzm7WzYAMK1EtxbUPPGRmxAz3UE8HazQ9FvLs8VuhccQ3GktazXFPS8fFi54Xy7e",
+   "time": "2026-12-01T10:36:19Z",
+   "slot": 476134185,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -100000106000,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 100000000000
+   },
+   "tok": {}
+  },
+  {
+   "i": 70107,
+   "sig": "4dHsZwMuktGFYEhucEC9YBnKX8CxMwa7naHebwMkptQgbwFAn9dxr4bwKnM1VmSXkxcdSYFoQHLeqxVAq8rZhLpP",
+   "time": "2026-12-01T13:03:11Z",
+   "slot": 476175455,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -66166102012,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 66165996012
+   },
+   "tok": {}
+  },
+  {
+   "i": 79073,
+   "sig": "3Rc9pjUwYaCogTHpwVKn8jt4o4EasC2WgFsf2JqBGQSUVBhfeim3KHq818v3Dpud7rj3QaHEeJ6NkgvujKv8LsXi",
+   "time": "2026-12-01T14:03:12Z",
+   "slot": 476192305,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -40186521590,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 40186415590
+   },
+   "tok": {}
+  },
+  {
+   "i": 89517,
+   "sig": "27Vdqeo7eL3TdiQ7JbvGpXmwobP73MguFyWN9bAhUQwiV9kZWDu2nhQG437AtHd5iQsK4G2YfJv8EdWTikitK1cx",
+   "time": "2026-12-01T15:03:13Z",
+   "slot": 476209108,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -53006601769,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 53006495769
+   },
+   "tok": {}
+  },
+  {
+   "i": 98384,
+   "sig": "F6BKqTA9sRhZVRX7SRjC93CGfAVEqeTMtF5kk9BRs7eP2jvoEh6FKsexvTkwW6sxf1VUmUYBahuZvBgP5UssC3t",
+   "time": "2026-12-01T16:03:14Z",
+   "slot": 476225968,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -54894067391,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 54880278948,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 13682443
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 4010529346,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -4010529346,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 54880278948,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 13682443
+   }
+  },
+  {
+   "i": 107754,
+   "sig": "4cEy5tNpDkicKTHLGJwQUqwwz2BCpvciLx4m1T8fqHHVWUocru3pEsRkYXusZnxcdHXtnrq5K97pmPKn1QGSXxui",
+   "time": "2026-12-01T17:03:22Z",
+   "slot": 476242776,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -51451478489,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 51451372489
+   },
+   "tok": {}
+  },
+  {
+   "i": 119194,
+   "sig": "4UBQA5jvGLV54VCJ2oavKFRsLpdQY2jd6FaeVaSoGym9Lp7eYncQ1nwfNbDP3zLZ9NFE2U7B2ki2PzU9zgWJz5hF",
+   "time": "2026-12-01T18:03:23Z",
+   "slot": 476259536,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -70208269946,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 70208163946
+   },
+   "tok": {}
+  },
+  {
+   "i": 132941,
+   "sig": "21819SznMQhQPjwJMMq8Ahga1BsFdJKMt53mhUn3boUczii6knjb7FroQXdW2N6PTvriBGNDF3NJoqXXehZ51Xcg",
+   "time": "2026-12-01T19:03:24Z",
+   "slot": 476276260,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -100000106000,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 100000000000
+   },
+   "tok": {}
+  },
+  {
+   "i": 141963,
+   "sig": "2iQ38JH7hrkLbSdokaLhrcDZGHUySjJuxv7ET9huEiXouTgzJfqucpKEa3RRQd6c9HdmRxiemLDCyzF9wKaVaKeT",
+   "time": "2026-12-01T20:03:26Z",
+   "slot": 476293063,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3671724650,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3671724650,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  },
+  {
+   "i": 152699,
+   "sig": "5v9A5AwRpCQhuaSsmnodAGTATmZfneYAHi1hTVhuXkBUuSV1CPFnPXjQxqJLKd1y26BBvTt31HwuqR3pqsKkFYcS",
+   "time": "2026-12-01T21:03:33Z",
+   "slot": 476309830,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3649580315,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3649580315,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  },
+  {
+   "i": 165167,
+   "sig": "2vd3fQbkH8yJTxQkCABUE2t82pHy1F15H5y1nnY2eeVNnnDc8EPkbuN3wcrwpvAVecv9WpTUViPsGJgCwMZkAb1g",
+   "time": "2026-12-01T22:03:41Z",
+   "slot": 476326597,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -100000106000,
+   "ins": [],
+   "progs": [
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "DoAsxPQgiyAxyaJNvpAAUb2ups6rbJRdYrCPyWxwRxBb": 100000000000
+   },
+   "tok": {}
+  },
+  {
+   "i": 176907,
+   "sig": "5gJxNMMvxGisQRw6wz4TzLXJAJixMZpWZFa8JTqSvCnwxPsJk94dKFofWfLZE41SXwEAGZbmu4MrTmhSEeqaL4uD",
+   "time": "2026-12-01T23:03:43Z",
+   "slot": 476343378,
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "j5_delta": -50000106000,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol_counterparties": {
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 12462612
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 3607466750,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -3607466750,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 49987537388,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 12462612
+   }
+  }
+ ]
+}

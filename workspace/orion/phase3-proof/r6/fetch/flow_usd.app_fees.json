@@ -1,0 +1,175 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 884,
+  "outcome": "ok",
+  "startedAt": "2026-12-08T21:34:45.611Z",
+  "endedAt": "2026-12-08T22:30:38.188Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.app_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.app_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 144579.317437,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36873
+    },
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 146544.751968,
+      "observedAt": "2026-12-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36874
+    },
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 179165.053659,
+      "observedAt": "2026-12-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36875
+    },
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 206327.379352,
+      "observedAt": "2026-12-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36876
+    },
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 169612.781983,
+      "observedAt": "2026-12-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36877
+    },
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 140518.413103,
+      "observedAt": "2026-12-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36878
+    },
+    {
+      "metricKey": "flow_usd.app_fees",
+      "value": 145342.718769,
+      "observedAt": "2026-12-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36879
+    }
+  ],
+  "anomalies": [
+    {
+      "id": 144,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.app_fees",
+      "dedupeKey": "pump:app_fee_excluded_inflow:2026-12-02",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-02",
+        "excluded_inflow_txs": 29,
+        "excluded_inflow_raw": 2100050005989,
+        "signers": [
+          "2us74EmbFoMHv4sfDjFKobQmyGkrinYjcDUTKh47AnpV",
+          "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+          "KfHb4GAzjWDG6oZmEokBc8y5WkBv6mZrxHtb4uMrSFQ",
+          "f2TrCLswx73jiNvPAwGBWmoyVnsHySkar6LJpTBQ13Y"
+        ],
+        "note": "USDC inflows into 4iWr1Pc2cjnPxTUwbfSUZRGX9ffMAZwqpWyorfca2faN not signed by the fee wallet KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ: not fees, excluded (signers of the listed ones)"
+      }
+    },
+    {
+      "id": 145,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.app_fees",
+      "dedupeKey": "pump:app_fee_excluded_inflow:2026-12-03",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-03",
+        "excluded_inflow_txs": 1,
+        "excluded_inflow_raw": 1000,
+        "signers": [
+          "12aoQK8swX6WWxZiFhf9n5m7jVNaU4zoFrPXEZGv6kMY"
+        ],
+        "note": "USDC inflows into 4iWr1Pc2cjnPxTUwbfSUZRGX9ffMAZwqpWyorfca2faN not signed by the fee wallet KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ: not fees, excluded (signers of the listed ones)"
+      }
+    },
+    {
+      "id": 146,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.app_fees",
+      "dedupeKey": "pump:app_fee_excluded_inflow:2026-12-04",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-04",
+        "excluded_inflow_txs": 3,
+        "excluded_inflow_raw": 3000,
+        "signers": [
+          "2RRd4xGqTzrcZtSZ7kXcA7uXaBvY5mJADPABZJernEMb",
+          "DG3UmtX4g5VQtobQmWMwopXcsCRsY96SwC8Mo9VHxpBp",
+          "E4hbCS8jwd1fpVaZfB4fXUtsEyD89HeLfdL5EwciLVTu"
+        ],
+        "note": "USDC inflows into 4iWr1Pc2cjnPxTUwbfSUZRGX9ffMAZwqpWyorfca2faN not signed by the fee wallet KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ: not fees, excluded (signers of the listed ones)"
+      }
+    },
+    {
+      "id": 147,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.app_fees",
+      "dedupeKey": "pump:app_fee_excluded_inflow:2026-12-05",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-05",
+        "excluded_inflow_txs": 2,
+        "excluded_inflow_raw": 5000000001000,
+        "signers": [
+          "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+          "ALqG3dxYf6ovDD1w2C6njRMfTJ2kekxsPHwyNxoHBH3Q"
+        ],
+        "note": "USDC inflows into 4iWr1Pc2cjnPxTUwbfSUZRGX9ffMAZwqpWyorfca2faN not signed by the fee wallet KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ: not fees, excluded (signers of the listed ones)"
+      }
+    },
+    {
+      "id": 148,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.app_fees",
+      "dedupeKey": "pump:app_fee_excluded_inflow:2026-12-06",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-06",
+        "excluded_inflow_txs": 2,
+        "excluded_inflow_raw": 2000,
+        "signers": [
+          "12SXKHKtZw8TnsPyRGgSXDLwzFXJGPAWfGx4qWfx1DEv"
+        ],
+        "note": "USDC inflows into 4iWr1Pc2cjnPxTUwbfSUZRGX9ffMAZwqpWyorfca2faN not signed by the fee wallet KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ: not fees, excluded (signers of the listed ones)"
+      }
+    }
+  ],
+  "watch": []
+}

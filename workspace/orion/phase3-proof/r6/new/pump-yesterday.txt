@@ -1,0 +1,21 @@
+pump  day 2026-12-07  window 91d  price 0.002323228210103866  mcap $929.29M  fdv $1901.00M
+  income statement v2 (annualized, 91d; scope protocol_share_only, category launchpad):
+  window: 52 of 91 days (since 2026-10-17)
+    revenue          n/a  growth n/m (not meaningful: the prior window starts before 2026-10-17)  ex new (curve, pumpswap_sol, pumpswap_usdc, app, mayhem, terminal) n/m (not meaningful: the prior window starts before 2026-10-17)
+      curve                  n/a  measured
+      pumpswap_sol           n/a  measured
+      pumpswap_usdc          n/a  measured
+      app                    n/a  measured
+      mayhem                 n/a  measured
+      terminal               n/a  measured
+    cost of revenue  n/a (measured part $0.00M)
+      creators creators      n/a  not_measured (not measured: creator fees: per-creator vaults; the curve rate is creator-set 30-100 bps and PumpSwap's is tiered per pool)
+      lps lps                n/a  not_measured (not measured: PumpSwap LP fees stay in each pool's reserves; rates tiered per pool by market cap)
+    gross profit     n/a (cost of revenue not measured)
+    holders          n/a  payout n/a  growth n/m (not meaningful: the prior window starts before 2026-10-17)
+      burn buyback           n/a  measured
+    protocol         n/a (remainder)
+    unreconciled     n/a (n/a of revenue less measured costs)
+  holder flow: gross n/a  net n/a  burn n/a (yield n/a)  from below the line $0.00M  growth n/m (not meaningful: the prior window starts before 2026-10-17)
+  multiples: mcap/revenue n/a  mcap/gross profit n/a  mcap/holder flow n/a  take rate n/a  net holder yield n/a
+  flags: cost of revenue not measured: creators, lps; payout ratio on revenue: cost of revenue not measured

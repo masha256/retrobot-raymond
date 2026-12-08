@@ -1,0 +1,88 @@
+{
+ "day": "2026-12-04",
+ "n_ok": 1612,
+ "pre0": 853636370,
+ "post_end": 314940472,
+ "median_rate": 571648.3823529412,
+ "found": [
+  {
+   "sig": "8v13ohAsXAJhXNghKi6bFRhSZxLF4ce3uESEjqpnHTbhNFF9RHxoRcUKcM1uJNWUfxfNDJNxiozJh6PR92t7ELm",
+   "time": "2026-12-04T03:58:53Z",
+   "signers": [
+    "FDbeqodwmyZCPRQPdWszkJfTh2yMcYSSngBCtXF7ycQH"
+   ],
+   "usdc_delta": 123922991,
+   "ins": [
+    "ValidateNonce",
+    "Route",
+    "SellV2",
+    "TransferChecked"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol": {
+    "3K5jp3nqYf3EuAN5Z7oAUmHM2xdsimRQpG1vesNdmCVC": -182397928760,
+    "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY": 46118313,
+    "DQyrAcCrDXQ7NeoqGgDCZwBvWDcYmFCjSb9JtteuvPpz": 182351810447
+   },
+   "tok": {
+    "BCxqvNXdBTfGEx8EzKqgct8f2Q4YQqg2M54j16peuu1R|FDbeqodwmyZCPRQPdWszkJfTh2yMcYSSngBCtXF7ycQH|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 12268376141,
+    "3QJuNxeX3bgtJHhuXwtAEig2jd5wzXE2hmAvACjV2ghq|FDbeqodwmyZCPRQPdWszkJfTh2yMcYSSngBCtXF7ycQH|D45pNGjQP4FB4fqzsPC6fmq84m1uXU2Uo8sTrFs6pump": -876565083015437,
+    "FPszP8kv7zZiqLS2EnbedzgEuCrr1mDr4yfFoyJoGRX8|BokKJQo7Hf6jrT2eRzwL9Zw9j7uA5ZffkrsVEtNzerp|D45pNGjQP4FB4fqzsPC6fmq84m1uXU2Uo8sTrFs6pump": 876565083015437,
+    "3K5jp3nqYf3EuAN5Z7oAUmHM2xdsimRQpG1vesNdmCVC|BokKJQo7Hf6jrT2eRzwL9Zw9j7uA5ZffkrsVEtNzerp|So11111111111111111111111111111111111111112": -182397928760,
+    "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY|GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL|So11111111111111111111111111111111111111112": 46118313,
+    "DQyrAcCrDXQ7NeoqGgDCZwBvWDcYmFCjSb9JtteuvPpz|5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1|So11111111111111111111111111111111111111112": 182351810447,
+    "HLmqeL62xR1QoZ1HKKbXRrdN1p3phKpxRMb2VVopvBBz|5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -12392299132,
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 123922991
+   }
+  },
+  {
+   "sig": "2YwbznLLSnkp4a63ydVrfwybRT1NXsTQ7Kpjru5Z4hNzvGEYdnsqfEsJyuCoT6wH3XxXxApzFBpquFL4rjuBoAsT",
+   "time": "2026-12-04T19:16:27Z",
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "usdc_delta": 6263979685,
+   "ins": [
+    "Route",
+    "BuyExactQuoteInV2"
+   ],
+   "progs": [
+    "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+    "11111111111111111111111111111111"
+   ],
+   "sol": {
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5": -100000106000,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j": 99975074776,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": 24925224
+   },
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 6263979685,
+    "nML7msD1MiJHxFvhv4po1u6C4KpWr64ugKqc75DMuD2|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -6263979685,
+    "EjHirXt2bQd2DDNveagHHCWYzUwtY1iwNbBrV5j84e6j|Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v|So11111111111111111111111111111111111111112": 99975074776,
+    "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd|5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6|So11111111111111111111111111111111111111112": 24925224
+   }
+  },
+  {
+   "sig": "Exj8VbcPYx2uya4cGuqhkHNKovyhGoQPv3fsB1u3iHj6RAmpHp7sXycP3mjsNtHWLVCYQygfgqS1ZBr1cFwatX6",
+   "time": "2026-12-04T19:16:33Z",
+   "signers": [
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   "usdc_delta": -8033436634,
+   "ins": [],
+   "progs": [
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "11111111111111111111111111111111"
+   ],
+   "sol": {},
+   "tok": {
+    "HDyBe6nbKzQ4cndSYTxZJkVFycP26QdKfyPryfqLYvis|J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": -8033436634,
+    "Y112HnGYngcMG6NX6wLSUUzKKJeqzKaGRz8V6fSu198|EkEoyR589pibVpjHqidTPiLjL1k7CjnUqBouCPo6NrXJ|EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 8033436634
+   }
+  }
+ ],
+ "calls": 60
+}
