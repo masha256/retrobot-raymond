@@ -1,0 +1,116 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 880,
+  "outcome": "ok",
+  "startedAt": "2026-12-08T20:22:53.698Z",
+  "endedAt": "2026-12-08T20:23:58.408Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.terminal_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.terminal_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": -2988.7608801940555,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36845
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": -7873.488871606226,
+      "observedAt": "2026-12-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36846
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 10685.81963759219,
+      "observedAt": "2026-12-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36847
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 22937.25317660734,
+      "observedAt": "2026-12-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36848
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 24945.05699502056,
+      "observedAt": "2026-12-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36849
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 26353.343390852726,
+      "observedAt": "2026-12-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36850
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 32119.849359352964,
+      "observedAt": "2026-12-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36851
+    }
+  ],
+  "anomalies": [
+    {
+      "id": 142,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.terminal_fees",
+      "dedupeKey": "pump:terminal_negative:2026-12-01",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-01",
+        "total_lamports": -40800397820,
+        "fee_wallet_change_lamports": 5180904682,
+        "cashback_change_lamports": -45981302502,
+        "sweep_lamports": 0,
+        "note": "cashback paid out above the day's fees: written as measured"
+      }
+    },
+    {
+      "id": 143,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.terminal_fees",
+      "dedupeKey": "pump:terminal_negative:2026-12-02",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-02",
+        "total_lamports": -108998194675,
+        "fee_wallet_change_lamports": -213889325793,
+        "cashback_change_lamports": 104891131118,
+        "sweep_lamports": 0,
+        "note": "cashback paid out above the day's fees: written as measured"
+      }
+    }
+  ],
+  "watch": []
+}

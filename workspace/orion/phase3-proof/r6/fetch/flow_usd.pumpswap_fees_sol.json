@@ -1,0 +1,83 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 881,
+  "outcome": "ok",
+  "startedAt": "2026-12-08T20:23:59.155Z",
+  "endedAt": "2026-12-08T20:36:03.296Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.pumpswap_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.pumpswap_fees_sol"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 220282.49209187584,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36852
+    },
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 190638.97469176387,
+      "observedAt": "2026-12-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36853
+    },
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 216386.75440481692,
+      "observedAt": "2026-12-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36854
+    },
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 170838.2616991722,
+      "observedAt": "2026-12-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36855
+    },
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 149128.40376492887,
+      "observedAt": "2026-12-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36856
+    },
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 144213.0247056013,
+      "observedAt": "2026-12-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36857
+    },
+    {
+      "metricKey": "flow_usd.pumpswap_fees_sol",
+      "value": 162803.5221315285,
+      "observedAt": "2026-12-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36858
+    }
+  ],
+  "anomalies": [],
+  "watch": []
+}

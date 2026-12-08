@@ -1,0 +1,196 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 879,
+  "outcome": "ok",
+  "startedAt": "2026-12-08T20:08:31.621Z",
+  "endedAt": "2026-12-08T20:22:52.846Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.mayhem_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.mayhem_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 57296.01509237079,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36838
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 50853.82263322627,
+      "observedAt": "2026-12-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36839
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 49044.14021329887,
+      "observedAt": "2026-12-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36840
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 58201.62876736038,
+      "observedAt": "2026-12-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36841
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 42654.60535890677,
+      "observedAt": "2026-12-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36842
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 36896.05099858107,
+      "observedAt": "2026-12-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36843
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 51398.04048633946,
+      "observedAt": "2026-12-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36844
+    }
+  ],
+  "anomalies": [
+    {
+      "id": 135,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-01",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-01",
+        "noop_sweeps": 1,
+        "signatures": [
+          "QGfpb13nNyPeMoeyWC2exz5WNDuurYFZdZufBLTKfiMLvt3w6Gi8EZGTTpiSZCxRFYMyKUtYySJyzuYnkEgEat4"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    },
+    {
+      "id": 136,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-02",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-02",
+        "noop_sweeps": 1,
+        "signatures": [
+          "2nQqYndFKmrhYEcoXtxoRU2AyPwm6Avszy7fW859FX2Czpvd2b7G5XtYHfvqRzhY1QJ1zHkh7AtnutVZ2ePNi88y"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    },
+    {
+      "id": 137,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-03",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-03",
+        "noop_sweeps": 1,
+        "signatures": [
+          "4exVwnbaGJdtaYbbkExA5WHe84LfDoq7QWmRXGgjuwUoh1Gic3TNoA92B245zfBB54Teip6v95BpHQX9a2PsTqCL"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    },
+    {
+      "id": 138,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-04",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-04",
+        "noop_sweeps": 1,
+        "signatures": [
+          "4nEP98GZNz1VkeQw5wD24QzucoGutVVYPuFisPXnuRxSk51xNT56rhVFvnFW4visYbKpBrRjb2tmqrqGRGNtMNg7"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    },
+    {
+      "id": 139,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-05",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-05",
+        "noop_sweeps": 1,
+        "signatures": [
+          "4BxBev6Aw3Gq5AifpobNZsPU2BGVU5aCLbnFNyqSUPmh5LbEm4kk6Uzcirx6sLSJtxct329cLmvcMQRrig6Khtzt"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    },
+    {
+      "id": 140,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-06",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-06",
+        "noop_sweeps": 1,
+        "signatures": [
+          "fkieWgJn2mcYD1ZkKkVsjxUnsmS1ULNbrjQftafSLxC1QYhotYEVGBMAope8BQXZFYDc73xitLTcfKu8UyzN3p1"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    },
+    {
+      "id": 141,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-07",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-07",
+        "noop_sweeps": 1,
+        "signatures": [
+          "59QjRES3U4MUjWAGbvwHi32voE92qLGassEEUry39WDfzM5RD2gy1y6yNR9eqzV1VsawbCebVCnJ8yZEHHNR2PU3"
+        ],
+        "note": "SweepFees txs that moved no lamports out of the reserved set: ignored (their tx fee is not a fee)"
+      }
+    }
+  ],
+  "watch": []
+}
