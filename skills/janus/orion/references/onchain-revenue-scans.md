@@ -172,7 +172,12 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   on line-level `started`: HYPE and LIT each carry one young `started` line inside a full history, so such a guard
   nulls their published growth and PEG. A recycled-subsidy line that is shown but not holder flow is a below-line
   line with `in_holder_flow: false` (needs a `note`). Check every enum against `src/config/incomeStatement.ts`
-  before writing it into a spec.
+  before writing it into a spec. Holders lines take no `started`: a holder series shorter than the window (e.g.
+  after purging third-party-filled history) renders holder flow, payout ratio and the protocol remainder NULL until a
+  full window exists, not "short-labelled"; say that in the spec and put it to Mike as a priced option (accept the
+  blank, keep the old rows until the window fills, or add holder `started`). Revenue lines have no `note` field and
+  there is no statement-level note, so a coverage note can only ride in a line's `label` (JSON report only; the text
+  report prints line ids).
 - Adapters run once per metric with no RPC cache: memoize a multi-metric scan per run context (a WeakMap on the
   SourceContext). The series writer throws on an empty series, so return at least one day every run.
 - Run warnings are deduped per metric request, not per run: emit scan-level warnings (drift, coverage, dropped
@@ -248,5 +253,6 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   third-party rows from the copy with psql as the dev-only acceptance reference -> purge on the copy -> loop
   `data fetch <a> --metric <each new key> --backfill-days <n> --json` until every metric has every day -> new reports
   -> flatdiff all 13 with an empty allowlist (the 12 untouched must show nothing) -> acceptance script.
+- When the new lines' full history costs hundreds of thousands of RPC calls, backfill the copy over a short recent window only (e.g. the first of the month to yesterday, ~8 days): that proves the code and the per-day figures. The full history is exercised once by the env runner on stage, then on prod; a third full run on the copy spends shared quota and proves nothing more. Ledger it as a ruling.
 - `data fetch --json` exits 0 even when every source failed: read the JSON's `outcome` and stop on anything but
   `ok`, and count stored days per metric with psql after each run. A failed bound/coverage gate shows up only there.

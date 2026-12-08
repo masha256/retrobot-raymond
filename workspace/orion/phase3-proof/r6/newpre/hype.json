@@ -1,0 +1,586 @@
+{
+  "asset": "hype",
+  "day": "2026-12-06",
+  "windowDays": 91,
+  "price": 61.918044335175,
+  "marketCap": 14676779083.124495,
+  "fdv": 58730791262.347305,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-12-06",
+    "windowDays": 91,
+    "window": {
+      "windowDays": 91,
+      "daysMeasured": 69,
+      "since": "2026-09-29"
+    },
+    "category": "perp_dex",
+    "scope": "protocol_share_only",
+    "revenue": {
+      "annualized": 1056960768.8955181,
+      "growth": {
+        "current": 209636849.29015484,
+        "prior": 5832310.674128114,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-09-29"
+      },
+      "growthExNew": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-09-29"
+      },
+      "excludedFromExNew": [
+        "trading",
+        "burned_fees",
+        "reserve_yield"
+      ],
+      "provisional": true,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "trading",
+          "label": "trading fees (Assistance Fund HYPE inflow / 0.99)",
+          "method": "derived",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": 753341367.2746494,
+          "windowSum": 142412477.6491803,
+          "settlement": "daily",
+          "started": "2026-09-29",
+          "daysMeasured": 69,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": 142412477.6491803,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          }
+        },
+        {
+          "id": "burned_fees",
+          "label": "burned fees (priority fees, HIP-1 auctions)",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "daily_mean",
+          "annualized": 118941149.9439743,
+          "windowSum": 21181300.67495433,
+          "settlement": "daily",
+          "started": "2026-10-03",
+          "daysMeasured": 65,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": 21181300.67495433,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          }
+        },
+        {
+          "id": "reserve_yield",
+          "label": "reserve yield on user deposits",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "legacy",
+          "annualized": 184678251.67689428,
+          "windowSum": 46043070.96602022,
+          "settlement": "periodic",
+          "started": "2026-08-26",
+          "daysMeasured": 78,
+          "provisionalDays": 13,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": 46043070.96602022,
+            "prior": 5832310.674128114,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": null,
+      "measuredAnnualized": 7533413.6727464935,
+      "notMeasured": [
+        "builders",
+        "deployers",
+        "referrers"
+      ],
+      "lines": [
+        {
+          "id": "hlp",
+          "label": null,
+          "of": "trading",
+          "share": 0.01,
+          "method": "derived",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": 7533413.6727464935,
+          "growth": {
+            "current": 1424124.776491803,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          },
+          "note": "1 percent of trading fees to the HLP vault (Hyperliquid docs, Trading > Fees: 'fees are entirely directed to the community (HLP, the assistance fund, and deployers)'; the 99/1 split is the protocol's since 2025-08-30, as Phase 2 decision 7 took it)",
+          "to": "lps"
+        },
+        {
+          "id": "builders",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "builder fees: not read yet (Phase 3)",
+          "to": "builders"
+        },
+        {
+          "id": "deployers",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "HIP-3 deployer shares: not read yet (Phase 3)",
+          "to": "deployers"
+        },
+        {
+          "id": "referrers",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "referral rebates: not read yet (Phase 3)",
+          "to": "referrers"
+        }
+      ]
+    },
+    "grossProfit": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "cost of revenue not measured"
+      }
+    },
+    "holders": {
+      "annualized": 1049427355.2227714,
+      "growth": {
+        "current": 208212724.51366302,
+        "prior": 5832310.674128114,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-09-29"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "af_buyback",
+          "label": null,
+          "of": "trading",
+          "share": 0.99,
+          "method": "derived",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": 745807953.6019028,
+          "growth": {
+            "current": 140988352.87268847,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          },
+          "note": "burned by validator vote (Dec 2025); tokens sit in a keyless system address, not destroyed on chain",
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 745807953.6019028,
+          "net": 745807953.6019028,
+          "yield": 0.012698755415543758
+        },
+        {
+          "id": "burned_fees_paid",
+          "label": null,
+          "of": "burned_fees",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "daily_mean",
+          "annualized": 118941149.9439743,
+          "growth": {
+            "current": 21181300.67495433,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          },
+          "note": "burned at payment",
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 118941149.9439743,
+          "net": 118941149.9439743,
+          "yield": 0.002025192363111039
+        },
+        {
+          "id": "reserve_yield_paid",
+          "label": null,
+          "of": "reserve_yield",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "legacy",
+          "annualized": 184678251.67689428,
+          "growth": {
+            "current": 46043070.96602022,
+            "prior": 5832310.674128114,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          },
+          "note": "paid into the Assistance Fund",
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 184678251.67689428,
+          "net": 184678251.67689428,
+          "yield": 0.0031444877160252517
+        }
+      ],
+      "byBucket": {
+        "burn": {
+          "annualized": 1049427355.2227714
+        },
+        "hold": null,
+        "cash": null
+      }
+    },
+    "protocol": {
+      "annualized": 1.2887559913016937e-7,
+      "growth": {
+        "current": 2.537854015827179e-8,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-09-29"
+      },
+      "remainder": true,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "remainder",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "derived",
+          "sourceTypes": [],
+          "priceBasis": "mixed",
+          "annualized": 1.2887559913016937e-7,
+          "growth": {
+            "current": 2.537854015827179e-8,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          },
+          "note": "revenue less holders and the other uses, before the costs not measured"
+        }
+      ]
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": 0,
+      "pct": 0,
+      "basis": "revenue"
+    },
+    "belowLine": {
+      "toHolders": 0,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "holderFlow": {
+      "gross": 1049427355.2227714,
+      "net": 1049427355.2227714,
+      "netOfDilution": 436581597.3640766,
+      "growth": {
+        "current": 208212724.51366302,
+        "prior": 5832310.674128114,
+        "change": null,
+        "annualized": null,
+        "note": "not meaningful: the prior window starts before 2026-09-29"
+      },
+      "byBucket": {
+        "burn": {
+          "gross": 1049427355.2227714,
+          "net": 1049427355.2227714,
+          "yield": 0.01786843549468005,
+          "fromRevenue": 1049427355.2227714,
+          "fromBelowLine": 0
+        },
+        "hold": null,
+        "cash": null
+      },
+      "fromRevenue": 1049427355.2227714,
+      "fromBelowLine": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "af_buyback",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "derived",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "metric": "flow_usd.af_fee_inflow",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 745807953.6019028,
+          "net": 745807953.6019028,
+          "yield": 0.012698755415543758,
+          "growth": {
+            "current": 140988352.87268847,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          }
+        },
+        {
+          "id": "burned_fees_paid",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "daily_mean",
+          "metric": "flow_usd.hype_burned",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 118941149.9439743,
+          "net": 118941149.9439743,
+          "yield": 0.002025192363111039,
+          "growth": {
+            "current": 21181300.67495433,
+            "prior": 0,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          }
+        },
+        {
+          "id": "reserve_yield_paid",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "legacy",
+          "metric": "flow_usd.reserve_yield",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 184678251.67689428,
+          "net": 184678251.67689428,
+          "yield": 0.0031444877160252517,
+          "growth": {
+            "current": 46043070.96602022,
+            "prior": 5832310.674128114,
+            "change": null,
+            "annualized": null,
+            "note": "not meaningful: the prior window starts before 2026-09-29"
+          }
+        }
+      ]
+    },
+    "volume": null,
+    "dilution": {
+      "pct": 0.010434828897862887,
+      "tokensPerYear": 9897692.416466447,
+      "emissionsPerYear": 9897692.416466447,
+      "releases": [],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": null,
+      "payoutRatio": 0.99287257020843,
+      "payoutRatioBasis": "revenue"
+    },
+    "multiples": {
+      "mcapToRevenue": 13.885831447141737,
+      "mcapToGrossProfit": null,
+      "mcapToHolderFlow": {
+        "burn": 13.985512203471123,
+        "hold": null,
+        "cash": null,
+        "total": 13.985512203471123
+      }
+    },
+    "yields": {
+      "cash": 0,
+      "buyback": 0.01786843549468005,
+      "shareholder": 0.01786843549468005,
+      "dilution": 0.010434828897862887,
+      "netShareholder": 0.007433606596817162,
+      "multiple": 55.96460866972539,
+      "pegTrailing": null
+    },
+    "perToken": {
+      "revenue": 4.459080795476616,
+      "grossProfit": null,
+      "holderFlow": {
+        "total": 4.427299010171919,
+        "netOfDilution": 1.841839994211836,
+        "byBucket": {
+          "burn": 4.427299010171919,
+          "hold": null,
+          "cash": null
+        }
+      },
+      "dilution": 2.5854590159600828,
+      "circulatingSupply": 237035572.4363014,
+      "totalSupply": 948524648.8798251,
+      "supplyAsOf": "2026-12-07T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 1.114320824602452,
+        "grossProfit": null,
+        "holderFlow": {
+          "total": 1.1063785811598137,
+          "netOfDilution": 0.4602743828319743,
+          "byBucket": {
+            "burn": 1.1063785811598137,
+            "hold": null,
+            "cash": null
+          }
+        },
+        "dilution": 0.6461041983278394
+      }
+    },
+    "priceBasis": {
+      "price": 61.918044335175,
+      "metric": "price_usd",
+      "sourceType": "first_party_api",
+      "source": "first_party_api:price.token",
+      "day": "2026-12-06",
+      "asOf": "2026-12-07T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [
+      {
+        "id": "af_fee_two_path",
+        "type": "two_path",
+        "status": "ok",
+        "lhs": 4529360.789264544,
+        "rhs": 4529360.789264173,
+        "gapPct": 8.18363565948447e-12,
+        "tolerancePct": 10,
+        "evaluatedAt": "2026-12-07T00:47:14.560Z"
+      }
+    ],
+    "provenance": {
+      "methods": {
+        "measured": 0.2627309885222141,
+        "derived": 0.7372690114777858,
+        "disclosed": 0
+      },
+      "thirdParty": [],
+      "sources": [
+        "first_party_api:hype.fund_fee_inflow_daily",
+        "first_party_api:hype.reserve_yield_payments",
+        "first_party_api:hype.supply_burn_daily"
+      ],
+      "basis": "observations"
+    },
+    "flags": [
+      "cost of revenue not measured: builders, deployers, referrers",
+      "payout ratio on revenue: cost of revenue not measured"
+    ]
+  },
+  "notes": [
+    "revenue: reserve_yield has 13 unpaid day(s) at the last period's daily rate (provisional)"
+  ]
+}

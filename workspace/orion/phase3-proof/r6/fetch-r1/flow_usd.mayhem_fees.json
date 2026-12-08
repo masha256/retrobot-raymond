@@ -1,0 +1,24 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 878,
+  "outcome": "failed",
+  "startedAt": "2026-12-08T19:54:01.694Z",
+  "endedAt": "2026-12-08T20:01:44.970Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.mayhem_fees_daily",
+      "status": "failed",
+      "error": "flow_usd.mayhem_fees: adapter pump.mayhem_fees_daily: pump: 2 Mayhem SweepFees txs for 2026-12-01 (46GsThiGgMiekWHqBiW8NsPyavRzvCHoVfhjYx4APEsBVAMxR1Mkn5qJXKPQz5EQFDeWTA9VPdEsPvs152cBXCJs, QGfpb13nNyPeMoeyWC2exz5WNDuurYFZdZufBLTKfiMLvt3w6Gi8EZGTTpiSZCxRFYMyKUtYySJyzuYnkEgEat4) from 2026-12-02T00:00:00Z +60 s, slots 476359056..476359333; one a day is expected",
+      "metricsWritten": [],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [],
+  "anomalies": [],
+  "watch": []
+}

@@ -22,3 +22,9 @@ prod-rows-20261207.json (sql-ro rows, af_fee_buys/af_fee_inflow obs>=11-25).
   Fallback: af-fills-snapshot-20261207.json.
 - Follow-up (not fixed): routine vs 14-day reads differ ~0.1% on days 12-04/12-05 (5.637 vs 5.643M): likely fundFills paging
   (`from = last + 1` at a page boundary shared by same-ms fills).
+
+## Prod (2026-12-08, Mike: "Go for prod")
+- Soak cron ad0e2b855246: SOAK OK (stage obs 12-02..12-08 non-zero, parity diffs explained).
+- main ff 70d60cb..6066d48 over HTTPS; PR #3 merged. deploy.sh prod orion-2026.12.07.1 (from .worktrees/rel-orion-2026.12.07.1): exit 0, no migrations, soak gate OK.
+- Earliest API fill at backfill time: 2026-11-25T12:38:40Z.
+- job 1555868 backfill hype af_fee_buys,af_fee_inflow 14 days: done 19:22Z. Obs 11-28..12-06 restored (none 0); obs 11-28..12-05 = $23.40M.
