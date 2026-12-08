@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2234
+        "completed": 2235
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-08T09:15:00-08:00",
-      "last_run_at": "2026-12-08T07:16:09.172060-08:00",
+      "next_run_at": "2026-12-08T10:15:00-08:00",
+      "last_run_at": "2026-12-08T08:16:11.177381-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-08T08:15:57.854412-08:00",
-        "by": "uranus:592578:99895859d7744d6cbd7b74a8650eff4b"
+        "at": "2026-12-08T09:15:57.829589-08:00",
+        "by": "uranus:592578:981194b24bd64d0a960b43ee10862fab"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-08T08:15:00-08:00",
-        "dispatched_at": "2026-12-08T08:15:56.301062-08:00",
+        "scheduled_at": "2026-12-08T09:15:00-08:00",
+        "dispatched_at": "2026-12-08T09:15:56.285497-08:00",
         "lateness_seconds": 56.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "f5740f810d194a94b05c96ecd620d493"
+        "11e188197186402f93721f992ca47834"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -308,65 +308,6 @@
       "catch_up": false
     },
     {
-      "id": "58b4479662af",
-      "name": "RET-208 shadow day 3",
-      "prompt": "You are Raymond, reporting to Mike on Linear ticket RET-208. Pluto's AI judgement layer is moving in-process, with `pluto run` replacing Gordon's Hermes cron harness. RET-223 is the live proof: shadow days compare Pluto's reads with Gordon's on a scratch copy of the live install. The live DB is never written.\n\nThe pre-run script output above comes from `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh`. This is SHADOW DAY 3 (today, UTC date). The script picks the day number itself. If its header shows a number other than 3, treat the run as day 3 anyway, and rename the heading to day 3 in the doc.\n\nIf the output contains `ABORT:`, stop there: change nothing and reply with one short paragraph giving the reason.\n\nOtherwise:\n1. In /home/hermes/git/pluto/.worktrees/ret-208-judgement-in-pluto, append to docs/superpowers/proofs/2026-11-29-ret-208-shadow.md:\n   - a `## Shadow day 3` section with the side-by-side markdown exactly as the script printed it;\n   - a `### Day 3 notes` list in the same format as the Day 1 and Day 2 notes already in the doc: exit code and outcome, wall-clock time against 30 min, the slowest run, submit-turn health, the catalyst sign differences with a one-line reason each, and any runs that did not complete.\n2. Append a `## Verdict` section that applies the agreed criteria. Mike agreed them in the thread on 2026-11-29 and already accepted the day-1 side-by-side, so that criterion is met. The criteria are:\n   - (a) days 1–3 each have outcome `ok` and an empty failure list;\n   - (b) days 2 and 3 each ran in 30 minutes or less. Day 1's 2 h, caused by a stalled request before the deadline fix in 2e6c9f7, is excluded by agreement.\n\n   State plainly PASS or FAIL, and whether the layer is ready for RET-209.\n3. `git add docs/superpowers/proofs && git commit -m 'RET-223: shadow proof day 3 and verdict'`, then `git push origin ret-208-judgement-in-pluto`.\n4. If and only if the verdict is PASS:\n   - (i) Mark draft PR masha256/pluto#2 ready for review. Use `set -a; . ~/.hermes/profiles/raymond/.env; set +a` to get GH_PAT, then call the GitHub GraphQL API from python3 (urllib): first query `repository(owner:\"masha256\",name:\"pluto\"){pullRequest(number:2){id isDraft}}`, then run the mutation `markPullRequestReadyForReview(input:{pullRequestId:$id})`. Never print the token.\n   - (ii) Delete the scratch dir `rm -rf ~/.hermes/profiles/raymond/workspace/pluto/ret208-shadow`, because it holds an OAuth token. First copy its `day*/side.md` and `day*/runs.json` files into `~/.hermes/profiles/raymond/workspace/pluto/ret208-proof-archive/`, and include no .env.\n   On FAIL, do neither.\n5. Do not change code, do not merge anything, and do not touch ~/.hermes/profiles/gordon. Never print .env contents.\n\nYour final reply is posted to Mike in the RET-208 Linear thread. Keep it under 18 lines. Lead with the overall verdict, then give the day-3 compact table (regime; catalyst, technical, macro and inertia sign agreement; big catalysts), a one-line runtime for each of the 3 days, and what you did in step 4. On PASS, say the PR is ready for his merge, after which RET-209 (production on venus and retiring Gordon's cron) can proceed. Write in plain prose.",
-      "skills": [],
-      "skill": null,
-      "model": null,
-      "provider": null,
-      "base_url": null,
-      "script": "pluto-ret208-shadow-day.sh",
-      "no_agent": false,
-      "monitor_script": null,
-      "monitor_url": null,
-      "monitor_state": null,
-      "context_from": null,
-      "schedule": {
-        "kind": "once",
-        "run_at": "2026-12-01T08:15:00-08:00",
-        "display": "once at 2026-12-01 08:15"
-      },
-      "schedule_display": "once at 2026-12-01 08:15",
-      "repeat": {
-        "times": 1,
-        "completed": 1
-      },
-      "enabled": false,
-      "state": "completed",
-      "paused_at": null,
-      "paused_reason": null,
-      "created_at": "2026-11-29T15:46:02.482376-08:00",
-      "next_run_at": null,
-      "last_run_at": "2026-12-01T08:28:08.597861-08:00",
-      "last_status": "ok",
-      "last_error": null,
-      "last_delivery_error": null,
-      "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
-      "deliver": "origin",
-      "origin": {
-        "platform": "linear",
-        "chat_id": "ab09e970-23e3-4cc6-b6b0-fb88cc3f3d14:1",
-        "chat_name": null,
-        "thread_id": null,
-        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
-        "scope_id": null
-      },
-      "enabled_toolsets": [
-        "terminal",
-        "file"
-      ],
-      "workdir": null,
-      "timezone": "America/Los_Angeles",
-      "run_claim": null,
-      "fire_claim": null,
-      "canonical_completions": [
-        "6f1691b8816a4204b56ec7a04cddef27"
-      ]
-    },
-    {
       "id": "ad0e2b855246",
       "name": "orion-ret274-stage-soak",
       "prompt": "One-shot READ-ONLY soak check for Orion release orion-2026.12.07.1 (Linear RET-274: HYPE flow_usd.af_fee_buys / flow_usd.af_fee_inflow were written as 0 by nightly re-reads). Never write anything: no deploys, no run-now, no ack/approve/resolve, no data set, no merges, no git pushes. The old SQLite DB /home/hermes/git/orion/orion.db is retired: never read it.\n\nThe script output above is scripts/orion-stage-soak.py (stage-vs-prod parity). Also run these read-only checks yourself:\n1. `ssh -i ~/.ssh/orion-stage_ed25519 -o IdentitiesOnly=yes orion-stage@192.168.0.12 status` : confirm `current: releases/orion-2026.12.07.1` and that the last nightly (02:45Z on 2026-12-08) ran on orion-2026.12.07.1 and is done with no failed sources. If the nightly is not done yet, say so plainly; do not wait more than ~5 minutes.\n2. `ssh -i ~/.ssh/orion-stage_ed25519 -o IdentitiesOnly=yes orion-stage@192.168.0.12 data show hype flow_usd.af_fee_buys` and the same for flow_usd.af_fee_inflow. Expected on stage after the fix (USD, obs date = covered day + 1): obs 2026-12-02 ~2.56M, 12-03 ~1.40M, 12-04 ~7.74M, 12-05 ~5.64M, 12-06 ~4.40M, 12-07 ~1.96M, plus a new non-zero 12-08 row; inflow within ~10% of buys. Obs 11-28..12-01 may still be 0 on stage (outside the 7-day re-read; the restore backfill comes later on prod). Any 0 among obs 12-02..12-08 is a FAIL. Also confirm the new rows' source_detail no longer lists 90 days of 'no fee buys' and, if present, a note like 'reserve payment of ... not netted: its UTC day has no known buys' is acceptable.\n3. Same `data show hype flow_usd.af_fee_buys` against prod (`ssh -i ~/.ssh/orion-prod_ed25519 -o IdentitiesOnly=yes orion-prod@192.168.0.12 ...`) for contrast: prod (still on orion-2026.12.01.1) is expected to show the bug (zeros on older days).\n\nExpected parity diffs (not the release): HYPE's and PUMP's prod one closed day behind stage, CRV vote_incentives price-timing ~2%, small AERO drift. HYPE af_fee_buys/af_fee_inflow/trading/af_buyback differing (stage higher) is the INTENDED change of this release. Anything else is a stop.\n\nFinal reply (it is posted to the Linear ticket RET-274 for Mike): a verdict line `SOAK OK` or `SOAK STOP: <reason>`, a small table of stage vs prod af_fee_buys for obs 12-02..12-08, and the explained parity diffs. Then the prod ask: on Mike's go, (a) fast-forward GitHub main to the tag commit 6066d48 (PR https://github.com/masha256/orion/pull/3), (b) `deploy.sh prod orion-2026.12.07.1`, (c) `job run-now backfill hype --metrics flow_usd.af_fee_buys,flow_usd.af_fee_inflow --backfill-days 14` on prod to restore obs 11-25..12-07. Do NOT perform any of these. Do not @mention anyone.",
@@ -425,5 +366,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T08:15:57.855024-08:00"
+  "updated_at": "2026-12-08T09:15:57.830180-08:00"
 }
