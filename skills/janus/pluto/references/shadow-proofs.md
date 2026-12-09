@@ -35,6 +35,14 @@ Before relying on the copy, check venus `watchlist` and `config_versions` counts
 a difference means markets or config drifted and the comparison is not like-for-like.
 `MODE=prep` runs steps 2–4 plus the probe and exits: run it the night before.
 
+- Pluto's agent queries can't be recovered after the fact. venus transcripts can't be read
+  remotely, and the shadow script deletes its scratch transcripts at the start of the next day. If a
+  later analysis needs the real queries (a provider eval, a replay), copy the transcripts out
+  of scratch in the same run.
+- The watchlist symbols: `select m.symbol from watchlist w join markets m on m.market_id =
+  w.market_id where w.removed_at is null` (`markets` has no `id` column), with `sqlite3 -readonly` on
+  any copy.
+
 Cron follow-up agents cannot run `python3 -c`/heredocs, `execute_code`, or `rm <dir>/.env` (approval
 guard blocks them unattended). Analyse `runs.json`/transcripts with `jq` and the copy with
 `sqlite3 -readonly`, and have the pre-run script itself delete the scratch `.env` at the end of the run.

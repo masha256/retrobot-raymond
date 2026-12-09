@@ -1,0 +1,224 @@
+{
+ "status": 200,
+ "ms": 5065,
+ "body": {
+  "id": "msg_011Chryubyu1tp6bjPFkNZ9v",
+  "container": null,
+  "content": [
+   {
+    "citations": null,
+    "text": "I'll search for information about Chainlink S&P Global DataLink.",
+    "type": "text"
+   },
+   {
+    "id": "srvtoolu_01FEj2CucWaQVbdP8MgtjMfR",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "query": "Chainlink S&P Global DataLink"
+    },
+    "name": "web_search",
+    "type": "server_tool_use"
+   },
+   {
+    "caller": {
+     "type": "direct"
+    },
+    "content": [
+     {
+      "encrypted_content": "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",
+      "page_age": "26 days ago",
+      "title": "DataLink Provider Catalog",
+      "type": "web_search_result",
+      "url": "https://docs.chain.link/datalink/provider-catalog"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": "420 days ago",
+      "title": "S&P Global partners with Chainlink to integrate stablecoin rating on-chain",
+      "type": "web_search_result",
+      "url": "https://www.fxstreet.com/cryptocurrencies/news/sp-global-partners-with-chainlink-to-integrate-stablecoin-rating-on-chain-202510150024"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": "0 days ago",
+      "title": "Chainlink Brings S&P Stablecoin Risk Data To Canton Network",
+      "type": "web_search_result",
+      "url": "https://www.tronweekly.com/chainlink-brings-sp-stablecoin-risk-data-to/"
+     },
+     {
+      "encrypted_content": "EsYICioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDPoF4ZT+e9C9sWbRqhoMwcgefjdusbIef+5LIjBiqProxVShNBK2b52DcmLN+LSJqLXGy1Kqss3TpRnJIS/Y7BDMO5DXZoIfTkiKDCwqyQcCOsif6ckPXGUZP5AiFNlA4/znU0l4UCl1E6nxHoKBiVqzrvnBaLqCSWYWBtKyXUjIzPNMcj3LtrMF6hA+rLkxbqJ7IE5lEWkQKvrkiKPxfs16ZK/JEi+NKHkx/3Tb1BUQ3roQCV3ScexLmgSX/mbaCZzdS9J3mfOotOHVV1PXsJIWY0KfLQrWrUqUV1rT92w+HqcbhlKidOIzigkwQ/1tvrpDweF7LryDSIp9V26cmYqofaXnY/WEIj5JP4twbAjjnEDi8pXIVIbtbL6AtopbeITsHDzl9fMTTzet5Nm2yqN7IVE+9g3t0+IFKwLMgrvxRwgrBDjU5kRTBs/rK8T3J+lDH8vYfZ9613UhxNHhSekm8SB8W95gn7xyoYuuxhMqZHxLHqpaoSLZoreIu38MYRQRfkmNyWxPkkrDVZ/Vx7LYnsOh3Ba541gkkYluuJam7GahECi8G9fORdIeCp9KgYdQdgWYvBNwAJW+AhQ4HXIJtU797t83vsI0yscNj09FiPSOEnFH3WLRcf6sPN8q7jE/YuZvhTPjwfBxtMiSMaolAdsxjvK0ci2v+F2b3cMOH6aMJV+R43F64aO9YnWRGYlLoJuO9AHz9zl/tp/WdRb70RVrQm1RfbNL+6iUQIGBR6CMq+hNxeCIwXYJ0Wrqv5uLXZY5Tp0yHpcfjvg0XR8w+d19sxFvqVPOs0FDln8nyWa9swT5h5WNu5zqi6EMGc4rZLTEKSYQnkicMs4oWZhMKJ3z4cIhTBjDNhWsuOHd7UrlJnrhJQY7aiwmRTk2XgR7cJCy4r0AGv8hHd6XwgmLvShU7IhuX0noFRkrhBXK2tZn+iTUptFMVzvg7sP3FtAs6LkzjbsjZTFy6g7gVntR8IUCXq84bZbNE5I79/7cbREjz0lsgdl1to9YijiMWdRYQLeXoRXq1bYpkxe6k3x4nE33kVNR6kkYPHqcKrzb3HSXAPtIR3XxTcRdgiwa2UNNTzXKm+zzFy3qftsdEpmesV7pXOyIMm/Mporq8/+VCgceT+vAvcVj3YAdmfCNG3uL6HdSC9aTCCgu+LUhWGrm9A0JiSkc3kSYmtQg+xj+VDikYuSqQuKDmhtmMlBRFTg4oVyuzust6ZM/bxsXCQk7DaCP1d6+r6bWW98t/kOIWlDxb0jdhewnUPzqSQH6vFJGPjHMXWgO1/7RR2Z6hkmiOrQyyFRW35W6IONRUgek+N4y9Xg1YrPsNuyAqJww+jS5qzMpHqwQfzk8PSmmSqgArNCaVjSf5OYQTBEYL+OJ4nlcfBSaW6kYAw==",
+      "page_age": "0 days ago",
+      "title": "Canton (CC) S&P Stablecoin Risk Data \u00b7 CoinMarketCal",
+      "type": "web_search_result",
+      "url": "https://coinmarketcal.com/event/s-p-stablecoin-risk-data-17520634-1"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": "0 days ago",
+      "title": "S&P Global Ratings Stablecoin Peg-Risk Scores Go Live on Canton",
+      "type": "web_search_result",
+      "url": "https://securities.io/s-and-p-global-ratings-stablecoin-peg-risk-scores-go-live-on-canton"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": "0 days ago",
+      "title": "Chainlink Integrates S&P Stablecoin Data Into Canton Tokenized Network - Crypto Economy",
+      "type": "web_search_result",
+      "url": "https://crypto-economy.com/chainlink-integrates-sp-stablecoin-data-into-canton-tokenized-network/"
+     },
+     {
+      "encrypted_content": "EpcKCioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDDLpOK7x7/+nunQCURoMJsjwsob1JGLA0Wi/IjC//wEifYImuTxMV+ln3rDaninz3GOS3sBLY8ABjLYyznQxYXempARxvK0NNXRAxH4qmgmgTG8fWUIxqr7whgUyobhvqPdDVZKDWpI0XMLnnxl+/h6Nc6pNuSHAvLCgtNoEogbA4Cz1nzngH053RXbI392wABtpyBQSQ6xapUMpaQpNmh1Ld/L9BeRtu44EWu2S1VNzD3xR/kL86MW+nKFgQiwmlNe9+cnSiKobmkbxDJnanM7m1i0uOyHTaXVabWv+FhraqHR7ryqXGjj9HIQMqOArGBx3DgZhpRk1rMO5mdIXv8Y0rL4FEzj2biB5unFhl4hNZySQgoo0UZy/HMBHw66xQkITW5kC22mNr95YFELit9O+DSItzjSDVIl8OaIN4cF63WcYbZIEzOR5kI2Lu+pUeryAFVjXqkU2nPlrQtWQmvzKQH2o8xhpTwXfhInZi3AE/zUFzQhIPMHC0DeEzbznVAn9KyLKezBRrRnIYJaZP/o5GtMgZRrVH7lBDxHtmVnTlzYhDFN8rViPQJgJlr2fTvKj/sJZf6JeP7MVF8xVXA/RjEca8YIgeL2bTEz7c/Lh7THZzadpzrHWiUcqF4aE42Dli/fVHFvq/Y6Lx9FrdiGDiercKfIu8NjHgiwHsltat2SjK/d1JdsQDqS1O596OrPoSgvuvoWy5slw3l4h4ecz36LibScrlalBKE81OdKKVBSI4IZGkV5yQ28h+w7fPWSRyD2U0KKdZw9hy0bxZ85MYgzsmd0FbRLjnvJ29fbylRBLxck6K/YqIg7NN7QL9OONcDPHleI66QDKDscHeKaF7QVTZcO3wvL7wNN1d2ytx/3Of4XdnpbcTqSk7MJXoRQ8t4ufnYmpNvZNK3b345soLxTHrWGfl043Lgtbax2NCssexNVOBEG7hboBNjrbk1UZgOgv8QA4cFgeieTi8lHk6GdUGQcGkEGVnlTT/AHZA6P7Sgr84/rnLExqyLCKcSe+6EN0EP77CL9Nm7k+e1y3Fx+A+FOgL3y3Sqa5aTbahzjauMUvImVMjO18UJ0URz0kTu61vTIInR09NEOrYwJxlVs6FC1tdPPPOxJv4F2Sh2iTncVzwQkzFXgxTDVuNIHrBkBSYOBkX2E6VbjfZRigpmHoS9p3bBrxZg+JXdVZC+Ti/3qJJrTr306K6e42MwwkdvE6X0hCybrPC1gKigtNDHmRukeH3RwpaizY8yrRGJZDbMx5GYJSCMotio1KXVK4UQrM/hcZ1zRnElkbnI0uWboD8+4VkYMoS5EG5ruzHxBnklgFak+4jE/I8oRiCMGnc5PA6yIK96sMipmZ3nWwhrfZFuoz6/951O80k55k8PWUpo405uIIFGk0z02WtWMXssGM+1cLnajUtKDOAhXERojnbYAJCpyMp5nLiMvQOCF93dqh7cqrk4xOsjVhPNFi3nSInfj0hhFZmPfZv9eYcFhfj6Nl1BKXsVSXByiXungEwDTgWiO4kfWHEJBOyya1BruCWA4qIRO6fo5eZyLCie4z7wVDjowZ6Drw2e1+VqlaX4q11CRybz4vFuEiRZbyHK4wQkMa6Iqobr7IgwRwQNsih9sRoX9drV2pkVZO/ZeN05Kb39waBOpqNoIX+1XzUuIv+kP6rhgD",
+      "page_age": "0 days ago",
+      "title": "Chainlink Brings S&P Global Stablecoin Risk Ratings to Canton Network",
+      "type": "web_search_result",
+      "url": "https://coinedition.com/crypto-live-news/chainlink-brings-sp-global-stablecoin-risk-ratings-to/"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": "0 days ago",
+      "title": "Chainlink price: Stablecoin assessments go live on Canton",
+      "type": "web_search_result",
+      "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/chainlink-price-stablecoin-assessments-go-live-on-canton/70660845"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": "0 days ago",
+      "title": "Canton-Kurs: Chainlink bringt S&P-Stablecoin-Bewertungen auf das Netzwerk",
+      "type": "web_search_result",
+      "url": "https://ad-hoc-news.de/boerse/news/marktberichte/canton-kurs-chainlink-bringt-s-und-p-stablecoin-bewertungen-auf-das-netzwerk/70660877"
+     },
+     {
+      "encrypted_content": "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",
+      "page_age": null,
+      "title": "sp global ratings and chainlink collaboration brings sps stablecoin stability assessments on chain",
+      "type": "web_search_result",
+      "url": "https://finviz.com/news/191938/sp-global-ratings-and-chainlink-collaboration-brings-sps-stablecoin-stability-assessments-on-chain"
+     }
+    ],
+    "tool_use_id": "srvtoolu_01FEj2CucWaQVbdP8MgtjMfR",
+    "type": "web_search_tool_result"
+   },
+   {
+    "citations": null,
+    "text": "OK\n\n## Chainlink S&P Global DataLink Overview\n\n",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "# DataLink Provider Catalog\n## Data Providers\n### S&P Global\nS&P Global Ratings, the world's leading provider of credit ratings, benchmarks and analyt...",
+      "encrypted_index": "Eo8BCioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDLgUFOlPwEmVrm8k4hoMJqhfTtkvkpxAr5TsIjAVoHIu77WY5WjTooJpz29KCxw89fpTNUVdYdDrvktwXav5mmhwnqC3T+o0tQVsRQMqE+7pVLlapUvGezJtUfsuQbzUecsYBA==",
+      "title": "DataLink Provider Catalog",
+      "type": "web_search_result_location",
+      "url": "https://docs.chain.link/datalink/provider-catalog"
+     }
+    ],
+    "text": "S&P Global Ratings and Chainlink have partnered to deliver S&P Global Ratings' Stablecoin Stability Assessments (SSAs) on-chain via DataLink to make deep, independent stablecoin risk analysis directly accessible within DeFi protocols and smart contracts for the first time.",
+    "type": "text"
+   },
+   {
+    "citations": null,
+    "text": "\n\n### Key Features\n\n",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "The on-chain SSAs provide real-time access to S&P Global Ratings' comprehensive stablecoin stability assessments which evaluate stablecoins on a scale...",
+      "encrypted_index": "Eo8BCioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDIqJlh5qCL1ar5oZmRoMl8fOztDdK2s2LbMpIjBOQk3gXXlHMxtUONWR6JV7aensk0+TSCMbCXzoxdPoLheuFx7qvqyeyehS929OQo4qEzGOxFKsEbGz35b8lnnC3YPyui0YBA==",
+      "title": "DataLink Provider Catalog",
+      "type": "web_search_result_location",
+      "url": "https://docs.chain.link/datalink/provider-catalog"
+     }
+    ],
+    "text": "The on-chain SSAs provide real-time access to S&P Global Ratings' comprehensive stablecoin stability assessments which evaluate stablecoins on a scale from 1 (very strong) to 5 (weak) based on their ability to maintain stable value relative to fiat currencies.",
+    "type": "text"
+   },
+   {
+    "citations": null,
+    "text": "\n\n### DataLink Service\n\n",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "As a turnkey service, DataLink empowers data providers like S&P Global Ratings to publish data to blockchains and on-chain markets in a secure and rel...",
+      "encrypted_index": "EpABCioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDDW/xLUlXZ0Vazjx8hoMowBkT/N9B2Ut6ej5IjBrPOIzVs35akJhZzw3sTMxpxdJ323GClz/oXMP7PVIO7fB8fGH5lmavdSErS1LvLIqFJBlTTRoSz8EEN268yzyxEO2oHcBGAQ=",
+      "title": "sp global ratings and chainlink collaboration brings sps stablecoin stability assessments on chain",
+      "type": "web_search_result_location",
+      "url": "https://finviz.com/news/191938/sp-global-ratings-and-chainlink-collaboration-brings-sps-stablecoin-stability-assessments-on-chain"
+     }
+    ],
+    "text": "DataLink empowers data providers like S&P Global Ratings to publish data to blockchains and on-chain markets in a secure and reliable manner\u2014without the need to build or maintain new infrastructure.",
+    "type": "text"
+   },
+   {
+    "citations": null,
+    "text": "\n\n### Recent Expansion\n\n",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "Chainlink announced on December 9, 2026, that **S&P Global Ratings Stablecoin Stability Assessments are now live on the Canton Network through Chainli...",
+      "encrypted_index": "Eo8BCioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDMdOmWgOvF2LS6BH6BoMhDPsngu35FR9Bsr+IjAPyBWvUUGSEZMeD3nnci212uuCBEPi6n/WbIytk/eNpOJe97OXihzSNClgMm06CXwqE71Uom00xrRtcgr5efMLYWeEBMoYBA==",
+      "title": "Chainlink price: Stablecoin assessments go live on Canton",
+      "type": "web_search_result_location",
+      "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/chainlink-price-stablecoin-assessments-go-live-on-canton/70660845"
+     }
+    ],
+    "text": "On December 9, 2026, S&P Global Ratings Stablecoin Stability Assessments are now live on the Canton Network through Chainlink DataLink.",
+    "type": "text"
+   },
+   {
+    "citations": null,
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "Banks and other institutions can use the data to spot possible depegging risks and decide whether a stablecoin is suitable for a particular transactio...",
+      "encrypted_index": "Eo8BCioIFhgCIiQxZTQzZjc1MS03Y2I0LTRmMTAtODA4MC0xNjdmN2I0MmI2ZjMSDJL6pT8wyIZafNKYBhoMSTDD14CcBYeTLZI7IjAQKYDjf9CtZyGmVF9hCZY7t3zE4/CoijPQUzvq58lorhrLFrNW7kNgtkpJm4FpdOAqE2oGhTXMso9q7+X5E/bJkMoGQdgYBA==",
+      "title": "Chainlink Brings S&P Global Stablecoin Risk Ratings to Canton Network",
+      "type": "web_search_result_location",
+      "url": "https://coinedition.com/crypto-live-news/chainlink-brings-sp-global-stablecoin-risk-ratings-to/"
+     }
+    ],
+    "text": "Banks and other institutions can use the data to spot possible depegging risks and decide whether a stablecoin is suitable for a particular transaction.",
+    "type": "text"
+   },
+   {
+    "citations": null,
+    "text": "\n\nThis partnership aims to bring institutional-grade risk assessment tools to blockchain-based finance and help institutions evaluate stablecoin risks when settling tokenized assets on-chain.",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-4-5-20251001",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "not_available",
+   "input_tokens": 11274,
+   "output_tokens": 471,
+   "server_tool_use": {
+    "web_fetch_requests": 0,
+    "web_search_requests": 1
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

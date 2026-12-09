@@ -288,6 +288,9 @@ the next step that needs him. Paid verbs he has already been told about are incl
 
 Searching through a vendor (Parallel) instead of Anthropic's server tools, MCP vs coded adapters, and
 Parallel's API/pricing/error shapes: `references/vendor-web-tools.md`, with `scripts/web_tools_probe.py`. The
+same file has the measured request/response shapes, date fields and prices for Exa, Tavily, Brave and the
+Anthropic server search, for building or comparing search providers. The search-provider head-to-head
+harness (`search-eval`) lives in `workspace/search-eval/`, which holds its spec, plan and scoping probes. The
 approved design is `docs/superpowers/specs/2026-12-01-pluto-vendor-web-tools-design.md` (default provider
 `parallel`, Anthropic server tools as the config fallback); read it before touching `src/agent/web/`.
 

@@ -101,6 +101,22 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
   Repeat it in the PR body. Why: a default that needs a new key turns the next timer run into a
   preflight exit 2, which loses the day.
 
+## Other vendors: measured request/response shapes
+
+Each vendor was measured with one live call per arm (query "Chainlink S&P Global DataLink", 10 results). They are
+the basis for any harness or adapter. All five use plain HTTPS JSON, so the stdlib `urllib` is enough.
+
+| Vendor | Request | Hits / text | Date field | Price | Latency |
+|---|---|---|---|---|---|
+| Exa | `POST api.exa.ai/search`, `x-api-key`; `{query, numResults, type:"auto", contents:{text:{maxCharacters:N}}}` | `results[].text` | `publishedDate` ISO, often null for evergreen pages | the response carries `costDollars.total` (≈$0.007 for 10 hits with text); the list price starts at $4/1k | ~2.6 s |
+| Tavily | `POST api.tavily.com/search`, `Authorization: Bearer <key>`; `{query, max_results, search_depth, topic}` | `results[].content` (~12k/10 hits) | `published_date` (RFC-2822 with a time) with `topic:"news"`; usually absent with `topic:"general"` | basic 1 credit, advanced 2 credits; $0.008/credit pay-as-you-go; 1k free credits a month | ~4.7 s advanced |
+| Brave | `GET api.search.brave.com/res/v1/web/search?q=&count=&extra_snippets=true`, `x-subscription-token` | `web.results[].description` plus `extra_snippets` | `page_age` ISO | ≈$5/1k; up to $20 a month free | ~0.6 s |
+| Anthropic server `web_search` | Messages API with `web_search_20250305`, `max_uses 1`, on haiku | `web_search_tool_result.content[]` of `{url, title, page_age, encrypted_content}` | `page_age` is RELATIVE ("0 days ago"); convert it against the call time | $10/1k on a metered key; on the subscription it counts against quota, ≈11k input tokens per search | ~5 s |
+
+The Anthropic result text is encrypted. Only the model can read it, so you can't grade its snippets
+or count its characters. Compare it on the URL, title and page_age, and measure its evidence volume as
+`usage.input_tokens`. The model may also rewrite the query, so record `server_tool_use.input.query`.
+
 ## Probing
 
 `scripts/web_tools_probe.py` (Hermes venv python: it has `anthropic` and `parallel`):
