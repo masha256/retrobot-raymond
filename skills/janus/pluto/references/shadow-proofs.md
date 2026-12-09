@@ -35,6 +35,15 @@ Before relying on the copy, check venus `watchlist` and `config_versions` counts
 a difference means markets or config drifted and the comparison is not like-for-like.
 `MODE=prep` runs steps 2–4 plus the probe and exits: run it the night before.
 
+Cron follow-up agents cannot run `python3 -c`/heredocs, `execute_code`, or `rm <dir>/.env` (approval
+guard blocks them unattended). Analyse `runs.json`/transcripts with `jq` and the copy with
+`sqlite3 -readonly`, and have the pre-run script itself delete the scratch `.env` at the end of the run.
+
+Parallel-provider shadow (2026-12-09, RET-281) baseline vs venus Anthropic tools: 166 requests vs 50,
+~1.75 M cache-read + 1.45 M cache-write + ~0 uncached input vs 5.9 M uncached, 101 searches/36 fetches
+vs 190/25, same wall time (~645 s), catalyst sign 33/49. A `fetch budget spent` tool result is
+`is_error` but not a web failure.
+
 ## Against Gordon's harness (history only)
 
 Gordon's cron was removed at the cutover, and his install is frozen. The older multi-day driver

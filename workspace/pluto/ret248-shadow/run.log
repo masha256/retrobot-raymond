@@ -1,0 +1,21 @@
+risk_off, confidence 0.7: Still risk_off on day 34: equities bounced only 0.5%, ETF inflows stopped after one day, BTC closed at $47.3K, and a hawkish Fed hike, Nvidia's 10-Q and CPI all land in the next 36 hours.
+
+```
+Symbol   Inertia   Δ 1d   Δ 7d  Cat/Tech/Macro
+AAPL        3.21  +0.23  -1.66           1/1/0
+AMZN        2.00  +0.37  -0.23           1/1/0
+PLTR       -0.06  +0.60  +1.05           1/1/0
+GMX        -6.20  -2.65  -4.80         -4/-3/0
+STRC       -6.71  -0.37  -3.01          0/-4/0
+…
+CRV       -22.85  -0.27  -1.16         -1/-9/0
+ETH       -22.88  +0.01  -5.48         -1/-8/0
+VIRTUAL   -24.17  -0.08  -1.58         0/-10/0
+SNDK      -24.37  -0.14  -0.56         -2/-8/0
+NVDA      -26.41  -0.27  -4.08         -3/-7/0
+```
+
+```
+Symbol  Catalyst  Rationale
+GMX           -4  The window runs from the previous read (8 Dec, about 15:05 UTC) to today. One GMX-specific event falls inside it: GMX published an incident report on 8 Dec (X: https://x.com/GMX_IO/status/2130336259910533240; also covered by TokenPost https://www.tokenpost.com/news/technology/71325, Decentradge, TML and Gate/ChainCatcher at about 16:21 UTC). According to the report, on 5-6 Dec, 105 addresses exploited a timing gap between order execution and cancellation on GMX's Solana deployment, in the BTC/USD, ETH/USD and SOL/USD markets. Gross losses to the pools were $832,736. After $412,669 of fees the attackers paid, the net loss to LPs was $420,067. GMX says no private keys were compromised and no unauthorized transfers occurred. Its response: it paused the affected Solana markets and reopened them with market-order cancellation disabled. It sent 408,542 USDC (99% of the related treasury fees, which normally fund GT buybacks) to the affected pools. It froze the attackers' GT rewards and plans a GT airdrop to cover the rest. It delayed the 5 Dec GT-sale proceeds. The report also found a similar limit-order risk on the EVM deployments and added temporary execution safeguards there, which may delay some new limit orders. Contract upgrades and keeper latency work are promised. Why -4 and not the rubric's -6 ("confirmed exploit under 10% of TVL"): the loss is small, it sits on a satellite deployment, it was an arbitrage of order logic rather than a theft of funds, and it was largely made whole with fees on the same day. When unsure I take the lower level. It still counts as more than routine, because it is a confirmed loss of LP funds and the same class of risk was confirmed on the main EVM deployments. I did not find the deployment's TVL, so I cannot compute the loss as a share of TVL. Separately, I re-fetched the anonymous "high/critical" vulnerability thread (gov.gmx.io t/5297). It is unchanged: 2 posts and a referral to Immunefi. Nothing links it to this incident.
+```

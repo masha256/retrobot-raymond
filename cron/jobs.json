@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2257
+        "completed": 2258
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-09T08:15:00-08:00",
-      "last_run_at": "2026-12-09T06:16:13.229557-08:00",
+      "next_run_at": "2026-12-09T09:15:00-08:00",
+      "last_run_at": "2026-12-09T07:16:09.218804-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-09T07:15:57.918449-08:00",
-        "by": "uranus:592578:77f42edb37924dd6a3c0149cb59dec07"
+        "at": "2026-12-09T08:15:57.858404-08:00",
+        "by": "uranus:592578:8a8ca21f838e4f3ea124458a3f349425"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-09T07:15:00-08:00",
-        "dispatched_at": "2026-12-09T07:15:56.335954-08:00",
+        "scheduled_at": "2026-12-09T08:15:00-08:00",
+        "dispatched_at": "2026-12-09T08:15:56.303751-08:00",
         "lateness_seconds": 56.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "a59dc9e85c57485cae9571ce47b35923"
+        "d6be80cff87d4655a67275a966ef3e14"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -388,16 +388,16 @@
       "schedule_display": "once at 2026-12-09 07:40",
       "repeat": {
         "times": 1,
-        "completed": 0
+        "completed": 1
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "completed",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-08T20:40:55.199843-08:00",
-      "next_run_at": "2026-12-09T07:40:00-08:00",
-      "last_run_at": null,
-      "last_status": null,
+      "next_run_at": null,
+      "last_run_at": "2026-12-09T07:53:26.506316-08:00",
+      "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
@@ -414,8 +414,13 @@
       },
       "enabled_toolsets": null,
       "workdir": "/home/hermes/git/pluto/.worktrees/ret-248-vendor-web-tools",
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "run_claim": null,
+      "fire_claim": null,
+      "canonical_completions": [
+        "21aa7b9fc5f5401f828af0563b20deb4"
+      ]
     }
   ],
-  "updated_at": "2026-12-09T07:15:57.919084-08:00"
+  "updated_at": "2026-12-09T08:15:57.859044-08:00"
 }
