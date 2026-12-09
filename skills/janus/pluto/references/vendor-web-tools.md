@@ -27,6 +27,20 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
   assume "every request ends on a user turn".
 - Cap tool-result text (~20k chars) like `MAX_FETCH_CONTENT_TOKENS`. Fetching through a vendor
   (not local `fetch`) avoids SSRF on the host.
+- Cut vendor text surrogate-safe: after `s.slice(0, n)`, drop a trailing high surrogate
+  (0xD800–0xDBFF). Every cut site needs it (excerpt cap, page cap, error-body snippet). Why: a
+  plain slice splits emoji, `JSON.stringify` emits a lone `\ud83d`, and the API can reject the whole
+  request. Excerpts are cut on nearly every hit, so this fires daily. Anthropic did this cutting
+  for you with the server tools; moving to client tools makes it your job.
+- Put both the URL the model asked to fetch and the URL the vendor returned into the retrieved
+  set. Vendors canonicalise URLs, and the model cites the one it requested.
+- Client tools named `web_search` and `web_fetch` are accepted on the subscription token: there is
+  no clash with the server-tool names (one-request check: the model emitted `tool_use web_fetch`).
+- `agent_runs.web_searches/web_fetches` then count TOOL CALLS, not billed vendor requests (a
+  transport retry can bill twice). In a live proof, compare them with the vendor's usage dashboard.
+- A vendor outage turns every search into a tool error, and reads still complete without
+  research. Nothing alerts on that yet, so in a proof, count the `web_search failed:` tool results
+  in the transcripts.
 - The Pluto prompts say only "web search and fetch", so keep the tool names `web_search` and
   `web_fetch`; transcripts and docs stay comparable with the server-tool path.
 
@@ -75,7 +89,17 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
   once, then hand the model a tool error. A missing key fails preflight, never a silent fallback.
 - venus `.env` comes from `scripts/provision/files/env.template` once and is never overwritten, so
   a new key (`PARALLEL_API_KEY`) needs a template line, the blank-key invariant (`nonBlank`), and a
-  runbook step for Mike to add it by hand on the existing host.
+  runbook step for Mike to add it by hand on the existing host. Put that step in the runbook's
+  "Release and deploy" section, as a precondition of the FIRST release that needs the key, and not
+  only in the provisioning checklist, which nobody re-reads. The precondition is:
+  1. Mike adds the key.
+  2. Deploy.
+  3. Run the paid `probe` (ask first) and check `result.web.ok`.
+  4. If it fails before 07:00 PT, roll back, or set `agent.web.provider: "anthropic"` in the install
+     config.
+
+  Repeat it in the PR body. Why: a default that needs a new key turns the next timer run into a
+  preflight exit 2, which loses the day.
 
 ## Probing
 

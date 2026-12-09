@@ -74,19 +74,11 @@ fences. Reads are append-only and supersede per date. Every step is idempotent p
    `scripts/provision/test/test_host_files.py`, or the provision suite fails.
 9. Reports up to the cutover were written by Gordon's harness and reflect the code deployed then.
    From the cutover on, the format is `src/report/render.ts`, pinned by `tests/fixtures/report/`.
-10. Proofs against live data: copy the live install into scratch with SQLite `.backup` plus the
-   config, and never write to the live `pluto.sqlite`. To shadow a day that Gordon already ran,
-   delete that day's `regime_reads`, `asset_reads` and `inertia_snapshots` rows from the COPY and run
-   `pluto run --no-post` without `--force`. Do not use `--force` for this: the brief's `inertia`
-   block is the latest snapshot, which on an already-computed day carries the other agent's
-   same-day catalyst/technical/macro scores in its components, so the model sees them and the
-   side-by-side agreement is inflated. `scripts/shadow.py` does it:
-   - `prep <copy dir> <N> <day>` exports the other agent's rows to `gordon-N.json`, then strips them;
-   - `compare <copy dir> <N> <day>` prints the side-by-side markdown after `pluto run`.
-
-   Check `date -u` first: Pluto's day is the UTC date, not Pacific time. Run the probe
-   (`pluto agent probe --dir <copy> --json`) before the full run. Write the copy's `.env` with
-   `umask 077` and `printf` from the process env, and print only the key names.
+10. Proofs against live data (shadow days): follow `references/shadow-proofs.md`. Always-on core:
+   never write a live `pluto.sqlite` (scratch `.backup` copy plus config), run on the same UTC day as
+   the live run you compare with and after it, probe first, and never use `--force` to shadow an
+   already-computed day (the brief's inertia block leaks the other agent's same-day scores). The
+   live install is venus; its working recipe is `scripts/pluto-ret248-shadow.sh` in the profile.
 11. `npm run typecheck` covers only `src/` (`tsconfig.json` includes `src`). Since RET-208,
    `npm run typecheck:tests` (`tsconfig.test.json`: src + tests, `rootDir: "."`, noEmit) checks the
    tests too; run both. On an older branch without it, use a throwaway tsconfig and don't commit it.
@@ -252,12 +244,8 @@ Measured live behaviour (opus-5-5, 49 markets), the baseline to judge prod days 
 - Pluto has only web_search/web_fetch, no on-chain RPC. It misses governance or contract events that
   only show on-chain (it holds 0 until news reports them). That is the known capability gap; surface it
   rather than calling it a judgement error.
-- Multi-day shadow proofs are driven by `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]`
-  (scratch under `workspace/pluto/ret208-shadow`; it aborts before touching anything if Gordon's run for the
-  day is missing), scheduled as one-shot crons after Gordon's 07:00 run. It hardcodes `S` (scratch dir) and
-  `WT` (the worktree it builds and runs); for a new branch run a copy with both repointed, never the original,
-  or it shadows the old branch's code. Gordon's install is frozen at the cutover, so shadow a pre-cutover
-  day (or the venus copy) and say which in the proof.
+- Shadow-proof drivers (venus and the older Gordon ones) and the agreement baseline are in
+  `references/shadow-proofs.md`.
 
 ## Operating the venus install
 

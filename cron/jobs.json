@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2246
+        "completed": 2247
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-08T21:15:00-08:00",
-      "last_run_at": "2026-12-08T19:16:11.938172-08:00",
+      "next_run_at": "2026-12-08T22:15:00-08:00",
+      "last_run_at": "2026-12-08T20:16:11.161580-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-08T20:15:57.907253-08:00",
-        "by": "uranus:592578:17abd54dd0d345b9b66209c6037cae33"
+        "at": "2026-12-08T21:15:57.877592-08:00",
+        "by": "uranus:592578:64ad8efb403c47e2a1fbc74494c08ae8"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-08T20:15:00-08:00",
-        "dispatched_at": "2026-12-08T20:15:56.289522-08:00",
+        "scheduled_at": "2026-12-08T21:15:00-08:00",
+        "dispatched_at": "2026-12-08T21:15:56.316000-08:00",
         "lateness_seconds": 56.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "9557e87c16764aaab37bf9c4c5e9753d"
+        "d2fa7ed8f6064a11b870fe5f8acfe3d6"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -364,7 +364,58 @@
       "canonical_completions": [
         "eb6287a4363c4d0e90611bb0f9e9b273"
       ]
+    },
+    {
+      "id": "f7a0cf190273",
+      "name": "RET-281 Pluto Parallel shadow day 2026-12-09",
+      "prompt": "You are Raymond. This is the one-shot live proof for Linear RET-281 (task T7 of RET-248): one shadow day of Pluto's ret-248-vendor-web-tools branch, using the Parallel web provider. Mike gave the go. The pre-run script `~/.hermes/profiles/raymond/scripts/pluto-ret248-shadow.sh` has already run, and its stdout is above. It waited for venus's own 07:00 PT run to finish, built a uranus scratch copy at `~/.hermes/profiles/raymond/workspace/pluto/ret248-shadow/` with venus's read history, probed, ran `pluto run --no-post` from the branch, and printed the side-by-side against venus's reads for the same day. venus uses Anthropic's server tools on release pluto-2026.12.04.1.\n\nDo this:\n1. If the output contains `ABORT:`, nothing ran. Report the abort line and what it means, then stop. Change nothing else.\n2. Otherwise judge the proof against the pass criteria, and quote the numbers for each:\n   (a) `pluto run exit=0`, with no non-completed agent runs listed in the side-by-side;\n   (b) every asset run made at least one web search. Check this with `node dist/cli.js runs --date <day> --dir <scratch> --json` from the worktree, or with `<scratch>/runs.json`;\n   (c) `citation rejections` is small and there are 0 rejected agent runs. The RET-223 proof days had 0 rejected runs;\n   (d) technical and macro sign agreement, and inertia sign agreement, are 49/49 against venus;\n   (e) `web tool failures` is 0, or only isolated vendor errors;\n   (f) the line reads `config_hash match`.\n   Report catalyst sign agreement too, but it is not a pass criterion: Mike accepted 65-80% catalyst agreement between agents.\n3. Write `docs/superpowers/proofs/2026-12-09-ret-248-shadow.md` in the worktree `/home/hermes/git/pluto/.worktrees/ret-248-vendor-web-tools`. Include:\n   - the setup (venus as the comparison side, how the scratch copy was built, the branch HEAD);\n   - the probe result;\n   - a run-totals table setting branch requests, input, cache-read and cache-write tokens, output tokens, searches, fetches and wall time beside venus's totals from the `venus runs summary` line;\n   - the criteria verdicts;\n   - the full side-by-side markdown from `<scratch>/side.md`.\n   Note that searches and fetches are counted per tool call, so a transport retry can make Parallel bill more than the count; Mike can compare against Parallel's usage dashboard.\n4. Commit it with message `RET-281: shadow proof with the Parallel provider (2026-12-09)`, then `git push https://github.com/masha256/pluto.git ret-248-vendor-web-tools`. The stored credential helper supplies the token.\n5. Copy `side.md`, `runs.json`, `venus-*.json` and `probe.json` from the scratch dir into `~/.hermes/profiles/raymond/workspace/pluto/ret248-proof-archive-2026-12-09/`. Then delete `<scratch>/.env`, which holds a token copy. Keep the scratch DB and transcripts for diagnosis.\n6. Do NOT merge PR #5, do not take it out of draft, and do not deploy. Mike decides those.\n7. Final reply, the message that gets delivered: verdict PASS or FAIL in the first line, then the criteria with their numbers, the cost line (searches, fetches, tokens, and cache reads vs venus), up to 3 notable catalyst disagreements with one line each, the proof doc path and commit SHA, and the next step. On PASS, the next step is Mike's merge plus the venus precondition (add PARALLEL_API_KEY, deploy, probe). On FAIL, it is diagnosis, with the failure counts from the transcripts.\n\nNever print secrets.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "pluto-ret248-shadow.sh",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2026-12-09T07:40:00-08:00",
+        "display": "once at 2026-12-09 07:40"
+      },
+      "schedule_display": "once at 2026-12-09 07:40",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-08T20:40:55.199843-08:00",
+      "next_run_at": "2026-12-09T07:40:00-08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "linear",
+        "chat_id": "1b7ddd1b-476d-4de8-94d7-5f987f04b479:1",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/home/hermes/git/pluto/.worktrees/ret-248-vendor-web-tools",
+      "timezone": "America/Los_Angeles"
     }
   ],
-  "updated_at": "2026-12-08T20:15:57.907905-08:00"
+  "updated_at": "2026-12-08T21:15:57.878230-08:00"
 }

@@ -1,0 +1,49 @@
+# Shadow proofs against live data
+
+Use for any live proof of a Pluto branch: a shadow day that runs the branch on a scratch copy and
+compares its reads with the live install's reads for the same day.
+
+## Always
+
+- Never write to a live `pluto.sqlite`. Copy with SQLite `.backup` plus the config into scratch
+  under the profile workspace (not `$TMPDIR`, which is pruned).
+- Pluto's day is the UTC date (`date -u`), and `pluto run` can only run TODAY: a shadow must run on
+  the same UTC day as the live run it is compared with, after that run finishes.
+- Run the probe (`pluto agent probe --dir <copy> --json`) before the full run.
+- Write the copy's `.env` with `umask 077` and print only key names. Delete it after the run.
+- Never use `--force` to shadow a day another agent already computed: the brief's `inertia` block is
+  the latest snapshot, whose components carry the other agent's same-day scores, so the model sees
+  them and agreement is inflated. Strip that day's `regime_reads`, `asset_reads` and
+  `inertia_snapshots` from the COPY instead and run `pluto run --no-post` without `--force`.
+
+## Against venus (the live install)
+
+`~/.hermes/profiles/raymond/scripts/pluto-ret248-shadow.sh` is the working recipe. Copy it and
+repoint `S` (scratch) and `WT` (the worktree it builds) for a new branch. It:
+1. polls venus `status` until `last_run.day` is today with `ended_at` set (up to `WAIT_MIN`);
+2. `.backup`s Gordon's frozen uranus DB (the pre-cutover base) and its config;
+3. builds the branch and migrates the copy (`board --dir <copy>`) BEFORE importing: the frozen DB is
+   an older schema and venus rows carry newer columns, so the insert fails otherwise;
+4. imports venus's `regime_reads`, `asset_reads`, `inertia_snapshots` for each day since the
+   cutover through yesterday via `sql-ro` (one query per table per day; the verb caps at 1,000 rows),
+   then checks the copy's max read ids equal venus's;
+5. probes, runs `pluto run --no-post`, exports venus's same-day reads and `runs`, and prints the
+   side-by-side (`docs/superpowers/proofs/ret-208-compare.py`, relabelled), citation-rejection and
+   `web_search failed:` counts from transcripts, and whether `config_hash` matches venus.
+
+Before relying on the copy, check venus `watchlist` and `config_versions` counts equal the copy's;
+a difference means markets or config drifted and the comparison is not like-for-like.
+`MODE=prep` runs steps 2–4 plus the probe and exits: run it the night before.
+
+## Against Gordon's harness (history only)
+
+Gordon's cron was removed at the cutover, and his install is frozen. The older multi-day driver
+`~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]` and `scripts/shadow.py`
+(`prep` exports the other agent's rows to `gordon-N.json` and strips them; `compare` prints the
+side-by-side) only work on pre-cutover days.
+
+## Baseline to judge against
+
+Technical, macro and inertia sign agree on all 49 markets between agents. Catalyst sign agrees on
+65–80%, mostly Pluto scoring ±1/2 where the other holds 0; Mike accepted that, so it is reported,
+not a pass criterion. The earlier in-process proof days had 0 rejected agent runs.
