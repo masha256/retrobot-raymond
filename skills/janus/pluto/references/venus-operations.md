@@ -55,9 +55,34 @@ Every step below has been verified end to end. The always-on rules are in SKILL.
      so this surfaces a migration failure tonight instead of at 07:00.
    - Check that `timer.stamp` is false, then run `timer enable`, then confirm `next_elapse` is tomorrow at
      07:00 PT.
-   - Give Mike the `pluto-host.sh … --enable-backups` command. Tell him to expect 3 more SELF-CHECK passes.
+   - Give Mike the `pluto-host.sh … --enable-backups` command. Expect a net gain of 2 SELF-CHECK passes, not 3.
+     The 3 backup checks are added, but once the timer is enabled `pluto-run.timer is disabled` turns into a
+     `note:` line (`check_run_timer` in `lib.sh`).
    - **Fallback** at any failure before the cron is removed: run `timer disable`, then
      `hermes --profile gordon cron resume <job id>`.
+
+9. **After cutover, in this order.**
+   1. Check each day with `runs --day <UTC day>`. It must show `outcome: ok` and `posted: 1`; a normal run takes
+      about 11–12 min.
+   2. Backups: `pluto-backup` is a root system service, so `pluto-remote` can't see it. Ask Mike to confirm the
+      `pluto/YYYY/MM/DD.tar.age` objects exist in the bucket.
+   3. Run the restore drill, as in the runbook.
+   4. Only after the restore drill passes, archive the cron's `cron list` entry and its `jobs.json` object to
+      `workspace/pluto/RET-209-removed-cron.json`. Then run `cron remove`, and check the job is gone from both.
+      Why this order: the paused cron is the only fallback until a backup has been proven restorable.
+   5. Delete `agent/PROMPT.md` in its own PR. Update the docs test, the README, EXAMPLE and REVIEW, and the
+      runbook's Fallback section, which is venus-only after the cron is removed.
+10. **Spaces lifecycle rule for `pluto/`.** The DigitalOcean console has no lifecycle UI, so use the S3 API
+    (`aws s3api … --endpoint-url https://sfo3.digitaloceanspaces.com`).
+    - The keys are `repo1-s3-key` and `repo1-s3-key-secret` in venus's root-only `/etc/pgbackrest/pgbackrest.conf`.
+      Have Mike run the commands on venus, loading the keys with `eval "$(sudo awk …)"`, so the secret never
+      leaves the box.
+    - `put-bucket-lifecycle-configuration` REPLACES the whole rule set. So `get` first, and merge the existing
+      rules (Orion's `dumps/` retention) with
+      `{"ID":"pluto-90d","Filter":{"Prefix":"pluto/"},"Status":"Enabled","Expiration":{"Days":90}}`.
+      Uploading only the new rule wipes Orion's retention.
+    - Pluto never needs its own bucket or extra permissions. If Mike creates a new bucket, it goes unused unless
+      the design changes.
 
    Pushing a `load` onto the prod install can be held behind a Linear approval. If a command returns
    "approval is pending", end the turn and say which step is held and what follows. Re-run the identical

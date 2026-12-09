@@ -1,0 +1,72 @@
+{
+  "archived_at": "2026-12-09",
+  "reason": "RET-209 cutover: venus runs 2026-12-05..08 all ok",
+  "cron_list_entry": "\n\n  6444460eebe6 [paused]\n    Name:      pluto daily agent prompt\n    Schedule:  0 7 * * *\n    Repeat:    \u221e\n    Next run:  2026-12-05T07:00:00-08:00\n    Deliver:   slack:C0CBLJ707L5\n    Workdir:   /home/hermes/pluto\n    Last run:  2026-12-04T07:16:52.249153-08:00  ok\n    Dispatch:  on time (scheduled 2026-12-04T07:00:00-08:00)\n    Execution: completed  2ee5804607234975a310c1768e0f60cc\n    \u26a0 Last failure at 2026-11-26T07:19:52.710421-08:00: Restart-safe cron worker exited with status 1 after adopting this execution, without writing a durable terminal state; \u2026 \u2014 recovered since\n\n  c6f50943e6db [active]\n    Name:      gordon-profile-backup\n    Schedule:  45 * * * *\n    Repeat:    \u221e\n    Next run:  2026-12-08T17:45:00-08:00\n    Deliver:   local\n    Workdir:   /home/hermes/.hermes/profiles/gordon\n    Last run:  2026-12-08T16:46:08.899108-08:00  ok\n    Dispatch:  on time (scheduled 2026-12-08T16:45",
+  "jobs_json_object": {
+    "id": "6444460eebe6",
+    "name": "pluto daily agent prompt",
+    "prompt": "run prompt in /home/hermes/pluto/agent/PROMPT.md\n\nuse /tmp for the regime and symbol files, overwrite any existing files if needed",
+    "skills": [],
+    "skill": null,
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "provider_snapshot": null,
+    "model_snapshot": null,
+    "base_url": null,
+    "script": null,
+    "no_agent": false,
+    "monitor_script": null,
+    "monitor_url": null,
+    "monitor_state": null,
+    "context_from": null,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 7 * * *",
+      "display": "0 7 * * *"
+    },
+    "schedule_display": "0 7 * * *",
+    "repeat": {
+      "times": null,
+      "completed": 83
+    },
+    "enabled": false,
+    "state": "paused",
+    "paused_at": "2026-12-04T13:37:41.040620-08:00",
+    "paused_reason": null,
+    "created_at": "2026-09-14T19:10:51.957321-07:00",
+    "next_run_at": "2026-12-05T07:00:00-08:00",
+    "last_run_at": "2026-12-04T07:16:52.249153-08:00",
+    "last_status": "ok",
+    "last_error": null,
+    "last_delivery_error": null,
+    "last_delivery_unverified": null,
+    "failure_streak": 0,
+    "deliver": "slack:C0CBLJ707L5",
+    "origin": {
+      "platform": "telegram",
+      "chat_id": "1620897892",
+      "chat_name": "Mike M",
+      "thread_id": null,
+      "user_id": "1620897892",
+      "scope_id": null
+    },
+    "enabled_toolsets": null,
+    "workdir": "/home/hermes/pluto",
+    "attach_to_session": true,
+    "fire_claim": null,
+    "last_dispatch": {
+      "scheduled_at": "2026-12-04T07:00:00-08:00",
+      "dispatched_at": "2026-12-04T07:00:56.352547-08:00",
+      "lateness_seconds": 56.4,
+      "kind": "on_time"
+    },
+    "reasoning_effort": "high",
+    "last_failure": {
+      "at": "2026-11-26T07:19:52.710421-08:00",
+      "detail": "Restart-safe cron worker exited with status 1 after adopting this execution, without writing a durable terminal state; whether side effects ran is unknown."
+    },
+    "canonical_completions": [
+      "2ee5804607234975a310c1768e0f60cc"
+    ]
+  }
+}

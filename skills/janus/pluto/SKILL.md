@@ -26,21 +26,16 @@ places orders (trading was removed). Linear project: "Pluto" in team RET.
 | What | Where |
 |---|---|
 | Dev clone (worktrees under `.worktrees/`) | `~/git/pluto`, origin `https://github.com/masha256/pluto` (HTTPS) |
-| Deployed checkout the harness runs | `/home/hermes/pluto` (has `dist/`) |
-| Live install (sqlite, config, reports) | `~/.hermes/profiles/gordon/workspace/pluto` (backed up by Gordon's profile backup) until the venus cutover; then venus `pluto-prod`: `~/install`, releases under `~/releases/<tag>`, `~/current` symlink (see "Operating the venus install") |
-| Daily judgement harness | Gordon's Hermes cron "pluto daily agent prompt", 07:00 PT, opus high effort, prompt = "run agent/PROMPT.md", delivers to Slack `C0CBLJ707L5` |
-| Run transcripts | `~/.hermes/profiles/gordon/cron/output/<job id>/` |
-| Agent contract | `agent/PROMPT.md`, `agent/EXAMPLE.md`, `agent/schemas/*.json` (regenerate with `pluto schema`) |
+| Live install (prod) | venus, user `pluto-prod`, `~/install` (sqlite, config, reports, `.env`). Releases are under `~/releases/<tag>` with a `~/current` symlink. `pluto-run.timer` runs `pluto run` at 07:00 PT and posts to Slack `C0CBLJ707L5`. Reach it with `ssh … pluto-prod@192.168.0.12 <verb>` (see "Operating the venus install"). |
+| Retired (since the cutover) | Gordon's cron "pluto daily agent prompt" has been removed; its definition is archived in `workspace/pluto/RET-209-removed-cron.json`. `/home/hermes/pluto` and `~/.hermes/profiles/gordon/workspace/pluto` are frozen at the cutover day. Read them only as history, and never edit Gordon's cron, skills or workspace without Mike's explicit direction. |
+| Agent contract | `agent/prompts/*.md`, `agent/EXAMPLE.md`, `agent/schemas/*.json` (regenerate with `pluto schema`). The legacy `agent/PROMPT.md` is deleted by the cutover PR. |
 
-The harness and live install belong to Gordon's profile: read them freely, never edit Gordon's
-cron, skills or workspace without Mike's explicit direction.
+## Daily cycle (`pluto run` on venus)
 
-## Daily cycle (what the harness does)
-
-`pluto data fetch` → `pluto brief` → regime read (`pluto read regime --file`) → one asset read per
-`missing_reads` symbol (`pluto read asset SYM --file`) → `pluto compute` → `pluto board` → report
-file `reports/YYYY-MM-DD.md` + a Slack message (fixed-width tables in code fences). Reads are
-append-only and supersede per date; every step is idempotent per day. ~49 markets, ~17 min/run.
+The steps are: data fetch, brief, the regime run, one asset run per `missing_reads` symbol (concurrency 3),
+compute, board, the report file `reports/YYYY-MM-DD.md`, and a Slack webhook post with fixed-width tables in code
+fences. Reads are append-only and supersede per date. Every step is idempotent per day. A day covers about
+49 markets and takes 11–12 min.
 
 ## Development workflow
 
@@ -55,13 +50,12 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    plus `linear-superpowers-operations` for the Hermes runtime notes.
 4. Specs/plans go in `docs/superpowers/specs|plans/`; read the newest spec first, it supersedes
    older ones (the 2026-09 trading specs are historical after the inertia-only refactor).
-5. `tests/agent/docs.test.ts` checks that `agent/PROMPT.md`, `agent/prompts/*.md`,
-   `agent/EXAMPLE.md` and `README.md` name only real CLI commands (`pluto <cmd> <sub>`) and real
-   schema files. When renaming or adding a command, update all of them in the same change.
-6. Never delete or break `agent/PROMPT.md` or the `pluto read/brief/compute/board` CLI contract while
-   Gordon's cron still runs. The cron reads them from `/home/hermes/pluto`, which tracks main, so a
-   merge breaks the live harness on its next checkout update. Removing them belongs to the cutover
-   that retires the cron.
+5. `tests/agent/docs.test.ts` checks that `agent/prompts/*.md`, `agent/EXAMPLE.md` and
+   `README.md` name only real CLI commands (`pluto <cmd> <sub>`) and real schema files. When
+   renaming or adding a command, update all of them in the same change.
+6. Production runs whatever release is deployed on venus, not main. A merge changes nothing live
+   until it is tagged and deployed, so check `status`'s release tag before you attribute a prod
+   behaviour to a commit.
 7. Leave the `pluto board` and `pluto brief` JSON shapes alone for report-only needs. The board's
    `schema_version` must be bumped on ANY shape change, additive or not, and downstream readers
    (Janus, coinrevs) depend on it. Read extra report fields from the DB tables instead.
@@ -73,8 +67,8 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    agent defaults (model, effort, concurrency, per-run budgets) live in `DEFAULT_AGENT_CONFIG`.
    `DEFAULT_CONFIG.agent` is `{}`, so `pluto init` writes an empty block and later default changes
    still reach existing installs. Read the agent settings through `effectiveAgentConfig`.
-9. A Gordon cron output reflects the code deployed at that run's time. Check when
-   `/home/hermes/pluto` was last updated before treating a day's report as the reference format.
+9. Reports up to the cutover were written by Gordon's harness and reflect the code deployed then.
+   From the cutover on, the format is `src/report/render.ts`, pinned by `tests/fixtures/report/`.
 10. Proofs against live data: copy the live install into scratch with SQLite `.backup` plus the
    config, and never write to the live `pluto.sqlite`. To shadow a day that Gordon already ran,
    delete that day's `regime_reads`, `asset_reads` and `inertia_snapshots` rows from the COPY and run
@@ -101,8 +95,8 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
    `--force`; that is harmless when Pluto re-reads its own day, not when shadowing another agent's
    (see 10).
 12. The in-process system prompts are `agent/prompts/regime.md` and `agent/prompts/asset.md`. The
-   regime labels, the score semantics and the catalyst rubric are copied byte for byte from
-   `agent/PROMPT.md`, and a test pins the rubric. Edit the rubric in both places together. Wording
+   These are the only copies of the regime labels, the score semantics and the catalyst rubric, and
+      `tests/agent/prompts.test.ts` pins the rubric text. Edit the rubric there and in that test together.
    that tells the harness to use the CLI, files or schema paths is reworded in the prompts, because
    the run supplies the symbol and date and submits through a tool.
 13. Agent-layer tests drive a scripted `ModelClient` (`tests/agent/scripted.ts`: `textMsg`,
@@ -160,10 +154,8 @@ append-only and supersede per date; every step is idempotent per day. ~49 market
 The design is `docs/superpowers/specs/2026-11-29-pluto-on-venus-design.md`, with its plan beside it,
 split into Phase A (independent of the judgement-layer work) and Phase B (cutover). Read both before
 any deploy work. The work runs on branch `ret-209-pluto-on-venus`. A copy of its SDD ledger is in
-`workspace/pluto/ret-209-sdd/`; when resuming, trust that ledger and `git log`. The in-process layer and
-the venus Phase A scripts are both on main. The deployed checkout `/home/hermes/pluto` (the `pluto` on PATH
-that Gordon's cron runs) is NOT auto-updated and stays on the pre-merge main until the cutover; don't pull
-or rebuild it casually, because the new build migrates the live DB on first open. Decisions Mike made:
+`workspace/pluto/ret-209-sdd/`. When resuming, check it against `git log` and a live `status`, because it can
+lag behind work done in other sessions. Decisions Mike made:
 
 - **Host:** user `pluto-prod` on venus, with one prod install and no staging.
 - **Releases:** an annotated tag `pluto-YYYY.MM.DD.N` on main, built on uranus by `build.sh`, then
@@ -183,9 +175,10 @@ or rebuild it casually, because the new build migrates the live DB on first open
   and the npm registry's `@anthropic-ai/claude-code/latest`, else the pinned constant. venus has no
   `claude` CLI, and the API rejects a version below the model's floor. See
   `references/claude-subscription-oauth.md`.
-- **Cutover:** load the DB the evening after Gordon's morning run, and let the next 07:00 timer fire
-  be the first venus run. Keep Gordon's cron paused, not removed, for 2 verified days. That pause is
-  the fallback (`timer disable`, then `cron resume`), and it costs only the venus days' reads.
+- **Cutover (done):** the DB was loaded the evening after Gordon's morning run, and the next 07:00
+  timer fire was the first venus run. Gordon's cron is now removed. The fallback for a failed day is
+  venus-only: `runs`/`logs`, then `rollback` if a deploy caused it, then `run-now` (paid, ask first),
+  then a restore from backup. See the runbook's Fallback section.
 - **systemd behaviour,** checked on uranus with throwaway user units:
   - With `SuccessExitStatus=1`, an exit of 1 gives `ExecStopPost` the values `SERVICE_RESULT=success` and `EXIT_STATUS=1`.
     After that, `show -p ExecMainStatus` reads 0, so judge a day's outcome with `runs`, not the unit status.
