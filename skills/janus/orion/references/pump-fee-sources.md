@@ -20,6 +20,9 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   accepts it anywhere in the 60 s scan window with advisory `pump:mayhem_late_sweep` (each sweep takes everything since
   the previous one, so totals are conserved). Before blaming a skipped slot, `getBlocks(slot-30, slot)` + `getBlockTime`.
   Never page Gygj9's signature list to find sweeps: it signs ~1000 txs/min (a 10-min scan covered ~5 min of chain).
+  Early history differs: for day 2026-10-18 the 10-19 00:00Z window held only the USDC sweep, no SOL sweep (10-21 on is
+  normal); see `workspace/orion/phase3-proof/r6/investigate/mayhem-early/findings.md` before assuming the daily model
+  holds for 10-17..10-20. Slots run ~403k/day (~4.67/s): anchor bisections on a known day-first slot, not 2.5/s.
 - Exact-shape asserts proven on a 7-day window (exact second, one sweep/day, account sets) meet older chain behaviour
   only in the full stage backfill: expect a STOP per quirk, each needing RPC diagnosis -> ruling -> fix -> new tag ->
   redeploy -> rerun (the runner resumes from stored steps). Budget hours for it before the Sunday refresh.
