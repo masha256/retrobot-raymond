@@ -109,3 +109,19 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
 - `list <mcp url>` does raw MCP JSON-RPC (`initialize` → reuse the `mcp-session-id` header →
   `tools/list`), accepting JSON or SSE bodies. Exa/Tavily hosted MCPs refuse without a key.
 It parses the profile `.env` itself (lines may be `export`-prefixed) and never prints secrets.
+
+## Evidence volume: match what the server tools gave the model
+
+A client-tool agent sees far less raw text than the same agent on Anthropic's server tools, and it
+searches less, which shows up as missed catalysts. Size the provider to close that gap:
+- Anthropic's server `web_search` injects page content and gives EACH query its own result set.
+  Measured on venus: about 4 searches and about 119k input tokens per asset run.
+- Parallel `/v1/search` returns ONE result set of `max_results` for all of a call's `search_queries`
+  together, so a 3-query call still yields 8 hits. To keep per-query breadth, call Parallel once
+  per query.
+- Parallel trims excerpts to a total budget per call: about 27–30k chars in `fast` and 17–20k in
+  `advanced`, whether `max_results` is 8 or 20. A larger `max_results` adds hits but not text.
+- A per-hit excerpt cap of 2000 chars is binding, because 8 hits then carry about 15k chars, half
+  of what Parallel sent. Let Parallel's total budget govern, or raise the cap well above 2000.
+- With little evidence per call the model stops after one search on quiet assets. Count searches
+  per run (median and minimum) in every proof, not just the total.

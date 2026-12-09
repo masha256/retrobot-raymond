@@ -44,6 +44,31 @@ Parallel-provider shadow (2026-12-09, RET-281) baseline vs venus Anthropic tools
 vs 190/25, same wall time (~645 s), catalyst sign 33/49. A `fetch budget spent` tool result is
 `is_error` but not a web failure.
 
+## Diagnosing catalyst disagreements
+
+When Mike asks why catalysts differ ("does provider X just have better information?"), answer
+with evidence, case by case:
+1. List the sign disagreements. For the largest gaps, read both `catalyst_rationale`s (the venus
+   side comes from the `venus-<day>.json` export; venus transcripts can't be read remotely, there
+   is no verb for them).
+2. Classify each gap. Grep the branch transcript's `tool_result` text for the key term of the item
+   venus scored. If the term is present, the branch saw the item and the gap is a weighting choice.
+   If it is absent, the item was not retrieved. Also check whether venus's rationale mentions the
+   branch's top item: venus misses items too.
+3. Check the venus side's own history. Query the copy's earlier `asset_reads` for the item; if
+   venus also missed it on earlier days, the gap is search variance, not a better index.
+4. Separate the index from the query. Replay the branch's first `web_search` input (its objective
+   and queries) directly against the vendor, with fast/advanced and 8/20 results, then run one
+   targeted query for the missed item. Targeted query hits but the replay misses: the cause is
+   query breadth and evidence volume, not the vendor. This costs a few cents.
+5. Compare searches per run, queries per run and result chars per run with venus's
+   `web_searches` and `input_tokens` per run (see `vendor-web-tools.md`, "Evidence volume").
+6. Report the result as a table of the largest gaps, one column saying whose miss it was, then
+   code-level fixes (result volume, searches per query), not prompt tuning. The noise floor
+   between two Anthropic runs of the same day has not been measured. Offer to measure it by
+   running the branch with `agent.web.provider: anthropic` beside the shadow on the same day,
+   before attributing the whole gap to the provider.
+
 ## Against Gordon's harness (history only)
 
 Gordon's cron was removed at the cutover, and his install is frozen. The older multi-day driver

@@ -240,7 +240,9 @@ Measured live behaviour (opus-5-5, 49 markets), the baseline to judge prod days 
 - The SDK's own timeout does not bound a stalled stream. Keep the per-request deadline on any new model call.
 - Against Gordon's harness: technical, macro and inertia sign agree on every market. Catalyst sign
   agrees on 65–80% of markets, and almost every gap is Pluto scoring ±1/2 on a small item Gordon holds at 0.
-  Mike accepted that, so don't tune the prompt to close it.
+  Mike accepted that, so don't tune the prompt to close it. He does care about BIG misses (a gap of
+  3 or more, or a major story one side never found). In a proof report, list those up front with
+  whose miss each was, and diagnose them with the procedure in `references/shadow-proofs.md`.
 - Pluto has only web_search/web_fetch, no on-chain RPC. It misses governance or contract events that
   only show on-chain (it holds 0 until news reports them). That is the known capability gap; surface it
   rather than calling it a judgement error.

@@ -28,5 +28,10 @@
       "max_retries": 5
     }
   },
-  "overrides": {}
+  "overrides": {},
+  "agent": {
+    "web": {
+      "provider": "parallel"
+    }
+  }
 }

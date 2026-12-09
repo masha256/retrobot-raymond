@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2263
+        "completed": 2264
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-09T14:15:00-08:00",
-      "last_run_at": "2026-12-09T12:16:11.179548-08:00",
+      "next_run_at": "2026-12-09T15:15:00-08:00",
+      "last_run_at": "2026-12-09T13:16:07.247474-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-09T13:15:57.942843-08:00",
-        "by": "uranus:592578:36ac6dbc0bbe4c1c8e21a14e1c34e6b5"
+        "at": "2026-12-09T14:15:57.870695-08:00",
+        "by": "uranus:592578:4c7b4d5099d54bd5beaa5a3d9a17beb5"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-09T13:15:00-08:00",
-        "dispatched_at": "2026-12-09T13:15:56.314660-08:00",
+        "scheduled_at": "2026-12-09T14:15:00-08:00",
+        "dispatched_at": "2026-12-09T14:15:56.304088-08:00",
         "lateness_seconds": 56.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "eed9a3d34f54491594520b6da9dca720"
+        "42a2200b23b54eeba09ef018a366d807"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -420,7 +420,58 @@
       "canonical_completions": [
         "21aa7b9fc5f5401f828af0563b20deb4"
       ]
+    },
+    {
+      "id": "1bd7a3441361",
+      "name": "RET-283 Pluto shadow day 2 + noise floor 2026-12-10",
+      "prompt": "You are Raymond. This is the one-shot live proof for Linear RET-283 (Task 9 of RET-248): shadow day 2 of Pluto branch ret-248-vendor-web-tools. The branch is at commit 8013931, which gives each query its own Parallel search and raises the excerpt cap to 8000 characters. Mike gave the go.\n\nThe pre-run script `~/.hermes/profiles/raymond/scripts/pluto-ret248-shadow2.sh` has already run; its stdout is above. It did this:\n- waited for venus's 07:00 PT run;\n- ran a `parallel` copy in `~/.hermes/profiles/raymond/workspace/pluto/ret248-shadow/`, then an `anthropic` copy in `.../ret248-shadow-anthropic/`. Both were built from the same history and both ran `pluto run --no-post`;\n- printed a side-by-side of each copy against venus;\n- printed catalyst agreement for three pairs (parallel vs venus, anthropic vs venus as the noise floor, parallel vs anthropic), the run totals, and the peak context per request.\n\nWhat Mike wants to know: shadow day 1 had catalyst sign agreement of 33/49 between Parallel and venus. He asked whether Anthropic's search simply has better information. The diagnosis was that the branch fed the model about a quarter of venus's evidence, and this fix is meant to close that gap.\n\nDo this:\n1. If the output contains `ABORT:` before any run finished, report it and stop.\n2. Judge each pass criterion and quote the numbers:\n   (a) the parallel copy exited 0 with all 50 agent runs completed;\n   (b) every asset run in the parallel copy searched at least once (check `ret248-shadow/runs.json`);\n   (c) 0 citation rejections or rejected runs;\n   (d) technical, macro and inertia sign agreement of 49/49 against venus;\n   (e) 0 web tool failures, or only isolated vendor errors;\n   (f) config_hash matches;\n   (g) NEW: parallel-vs-venus catalyst sign agreement is within 4 markets of anthropic-vs-venus.\n   Also report the anthropic copy's own outcome, and day 1's parallel figure (33/49) next to today's.\n3. Evidence volume: give per-copy medians of web_searches per asset run and input+cache tokens per asset run, using `runs.json` in each dir and venus's agent_runs in `ret248-shadow/venus-<day>.json`. Give the peak context per request; flag it if any request went above 150k tokens. Give the Parallel searches billed. Count them from the transcripts: each web_search tool_use counts once per entry in its `queries` array.\n4. Pick the 3 largest parallel-vs-venus catalyst disagreements. For each, say whether the anthropic copy sided with venus or with parallel, and why, in one line taken from the rationales in each copy's `pluto.sqlite` and the venus export.\n5. Write `docs/superpowers/proofs/2026-12-10-ret-248-shadow-2.md` in the worktree `/home/hermes/git/pluto/.worktrees/ret-248-vendor-web-tools`. Put in it the setup, the criteria, the three-way agreement table, the evidence volume table, the disagreements, and both side-by-sides (`side.md` in each copy dir).\n6. Commit with message `RET-283: shadow proof 2 with noise floor (2026-12-10)` and run `git push https://github.com/masha256/pluto.git ret-248-vendor-web-tools`.\n7. Copy `side.md`, `runs.json`, `venus-*.json` and `probe.json` from each copy into `~/.hermes/profiles/raymond/workspace/pluto/ret248-proof-archive-2026-12-10/{parallel,anthropic}/`. The scripts already delete each copy's `.env`; confirm both are gone with `ls`.\n8. Do NOT merge PR #5, take it out of draft, or deploy.\n9. Final reply, which is what gets delivered:\n   - First line: PASS or FAIL.\n   - Then the three-way catalyst agreement, the criteria, the evidence volume against venus, cost, the 3 disagreements, the proof path and SHA.\n   - Then a one-paragraph plain answer to Mike's question: is Parallel now on par with Anthropic search for this job?\n   - Then the next step. On PASS it is Mike's merge, plus the venus precondition: add PARALLEL_API_KEY, deploy, probe.\n\nNever print secrets.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "pluto-ret248-shadow2.sh",
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2026-12-10T07:40:00-08:00",
+        "display": "once at 2026-12-10 07:40"
+      },
+      "schedule_display": "once at 2026-12-10 07:40",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-09T13:57:41.063874-08:00",
+      "next_run_at": "2026-12-10T07:40:00-08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "linear",
+        "chat_id": "1b7ddd1b-476d-4de8-94d7-5f987f04b479:1",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/home/hermes/git/pluto/.worktrees/ret-248-vendor-web-tools",
+      "timezone": "America/Los_Angeles"
     }
   ],
-  "updated_at": "2026-12-09T13:15:57.943554-08:00"
+  "updated_at": "2026-12-09T14:15:57.871350-08:00"
 }

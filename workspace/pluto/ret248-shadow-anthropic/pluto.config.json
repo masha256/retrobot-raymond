@@ -1,0 +1,37 @@
+{
+  "defaults": {
+    "weights": {
+      "catalyst": 1.5,
+      "technical": 0.25,
+      "macro": 0.5,
+      "funding": 0.1
+    },
+    "funding_scale": 0.005,
+    "decay": 0.9,
+    "tolerance": 0.001,
+    "oi_sensitivity": 0,
+    "oi_lookback_days": 30,
+    "mass_min": 0.5,
+    "mass_max": 2,
+    "indicators": {
+      "ma_lengths": [
+        20,
+        50,
+        200
+      ],
+      "rsi_length": 14,
+      "high_low_lookback": 90
+    },
+    "data": {
+      "backfill_days": 365,
+      "requests_per_minute": 55,
+      "max_retries": 5
+    }
+  },
+  "overrides": {},
+  "agent": {
+    "web": {
+      "provider": "anthropic"
+    }
+  }
+}
