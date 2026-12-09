@@ -85,4 +85,6 @@ Gate day (D) for a re-sourced asset: the old release must have complete data on 
 
 Anomaly verbs over orion-remote take a positional note: `ack <id> '<note>'` / `resolve <id> '<note>'` (not `--note`; the local CLI takes `--note`).
 
+Re-scoping the soak cron to a new tag: write the edited prompt to a scratch file (read the current one from `~/.hermes/profiles/raymond/cron/jobs.json`, replace only its "Known queue" paragraph: what the release changes on purpose vs what must still match prod, expected advisories, the verdict line), then `hermes --profile raymond cron edit <id> --prompt "$(cat file)" --catch-up off` and `cron resume <id>`. A job paused for weeks shows a stale overdue next-run and may post "soak pending" at once; say so to Mike.
+
 The stage soak script lives at `~/.hermes/profiles/raymond/scripts/orion-stage-soak.py` (not in the repo). It runs ~10 min, so run it in the background. Its parity compares each env's LATEST report day; when prod and stage differ by a day (prod DefiLlama lag), confirm same-day parity with `report yield <a> --day <d>` on both before calling a diff a finding.

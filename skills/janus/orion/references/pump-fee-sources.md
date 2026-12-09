@@ -16,6 +16,21 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   65J3zU... (no lamports, ~1.2% of the SOL leg). Orion counts both (SOL x P + USDC at par); a day needs exactly one
   SOL-moving sweep, and agent SOL gain must equal reserved drop - tx fee (fail otherwise). A classifier that treats
   "no lamports moved" as a no-op silently drops the USDC sweep: classify by every balance kind of the reserved set.
+  The SOL sweep is usually at 00:00:00Z but can be seconds late (10-28: 00:00:04Z, no skipped slot): the adapter
+  accepts it anywhere in the 60 s scan window with advisory `pump:mayhem_late_sweep` (each sweep takes everything since
+  the previous one, so totals are conserved). Before blaming a skipped slot, `getBlocks(slot-30, slot)` + `getBlockTime`.
+  Never page Gygj9's signature list to find sweeps: it signs ~1000 txs/min (a 10-min scan covered ~5 min of chain).
+- Exact-shape asserts proven on a 7-day window (exact second, one sweep/day, account sets) meet older chain behaviour
+  only in the full stage backfill: expect a STOP per quirk, each needing RPC diagnosis -> ruling -> fix -> new tag ->
+  redeploy -> rerun (the runner resumes from stored steps). Budget hours for it before the Sunday refresh.
+- Ad-hoc RPC probes from uranus: a python script reading `ORION_SOL_RPC_URL` from `/home/hermes/git/orion/.env`
+  (never print it); save captured txs (`getTransaction`, `maxSupportedTransactionVersion`) straight into
+  `tests/fixtures/pump/tx/` for the no-network implementer.
+- Run cache vs retries: `withRunCache` (ctx.http in `fetchAsset`) memoises every POST promise, rejected ones included,
+  keyed by URL+body, and JSON-RPC bodies reuse `id: 1` -> a retry/backoff/re-query through ctx.http returns the cached
+  failure and never reaches the RPC, and every tx reply is held for the whole fetch. Solana/high-volume adapters read via
+  the uncached `ctx.rawHttp`. Test retry paths through `fetchAsset`/the real ctx factory: tests on a bare uncached
+  reader passed while the daemon path was broken (only the final whole-branch review caught it).
 - Terminal: J5XGH... balance + DoAsx... cashback + sweeps (to GKFwoa... / 78hoB...) MISSES J5's 4th outflow kind:
   hourly J5-signed SOL->USDC swaps (term9YPb Route + PumpSwap BuyExactQuoteInV2, pool Gf7sXM...) into J5's USDC ATA
   HDyBe6..., forwarded ~6 s later to 899bwz.. (owner E6HyA4, partner-style round payouts) / Y112Hn.. (owner EkEoyR, ~200

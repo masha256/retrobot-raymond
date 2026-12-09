@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2249
+        "completed": 2250
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-09T00:15:00-08:00",
-      "last_run_at": "2026-12-08T22:16:09.170282-08:00",
+      "next_run_at": "2026-12-09T01:15:00-08:00",
+      "last_run_at": "2026-12-08T23:16:11.252508-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-08T23:15:57.925562-08:00",
-        "by": "uranus:592578:7b8a58d7e12e45c8bdb0ff547165f425"
+        "at": "2026-12-09T00:15:57.847237-08:00",
+        "by": "uranus:592578:8506316ce7ca4203b50cd59daca05c68"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-08T23:15:00-08:00",
-        "dispatched_at": "2026-12-08T23:15:56.320075-08:00",
+        "scheduled_at": "2026-12-09T00:15:00-08:00",
+        "dispatched_at": "2026-12-09T00:15:56.292747-08:00",
         "lateness_seconds": 56.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "4e11fbd5606e4a11969474a9d99ef9a5"
+        "cbd817cfe5624fe095a8da17849b7b28"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -239,7 +239,7 @@
     {
       "id": "e2fb64f34263",
       "name": "orion-stage-soak",
-      "prompt": "Daily staging soak check for Orion (READ-ONLY; never write to staging, prod, the live repo/DB, or any database; no deploys, no run-now, no ack/approve). The old SQLite tree /home/hermes/git/orion/orion.db is retired: never read it.\n\nThe release under soak is whatever STAGING runs now: read it from the script output's staging `status` (`current: releases/<tag>`) and compare with prod's (`ssh -i ~/.ssh/orion-prod_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes orion-prod@192.168.0.12 status`). Mike's rule (2026-11-11): this job runs ONLY while staging runs a tag newer than prod. If staging and prod run the same tag (prod has deployed it), do not report health: run `hermes --profile raymond cron pause e2fb64f34263` and reply with one line: 'Soak check paused: prod and staging both on <tag>; it resumes with the next staging deploy.' Whoever deploys a new tag to staging resumes this job (`hermes --profile raymond cron resume e2fb64f34263`); whoever deploys that tag to prod pauses it. The gate for a tag: one clean SCHEDULED staging nightly_report (02:45 UTC) on that tag (status line `soak: ... (release <tag>) done, no failed sources`) before `deploy.sh prod <tag>`. Known queue (2026-12-09): orion-2026.12.09.1 = Phase 3 R6, PUMP revenue first-party (no migration; stage deployed 2026-12-09 04:13Z, then the deploy.md \"Phase 3 R6 release\" block on stage: SOL prices backfill, the six PUMP revenue lines backfilled from 2026-10-17 by r6-backfill.sh, then the llama_revenue + burn-history purges). It changes ONLY PUMP on purpose: PUMP's revenue by line (curve, pumpswap_sol, pumpswap_usdc, app, mayhem, terminal instead of DefiLlama), its revenue total/coverage/growth, holder flow (blank until 2027-01-15 on stage once the burn purge ran; prod still shows DefiLlama-backed values until its own block), window labels and provenance: report PUMP's parity diffs as expected-by-R6, never as a failure. The 12 other assets must match prod exactly as before (any diff there is a finding). Expected PUMP advisories on backfilled days: pump:terminal_topup, pump:terminal_negative, pump:terminal_forward_without_swap, pumpswap:unmatched_claims, pump:app_fee_excluded_inflow, pump:mayhem_noop_sweep (rare). The R6 soak verdict = the scheduled 02:45 UTC nightly on the tag done with no failed source that is not also failed in prod's last nightly, each of PUMP's six revenue lines and the burn pair written for yesterday, plus no `ORION ALERT` line without a stated cause. Also report the nightly's PUMP job duration if the status/jobs show it. If staging shows no scheduled nightly on the tag yet, say the soak is pending (next nightly slot) instead of FAIL.\n\nThe script output above (scripts/orion-stage-soak.py) has: staging status/jobs/logs, the orion-data-staging snapshot repo, `report_shape` per asset and `parity` stage vs prod (compares only price-independent fields; v1/v2 mixes go through the Phase 2 parity map). Expected, not failures: CRV `vote_incentives` (a level read at fetch time), PUMP's newest closed day, a day mismatch where stage and prod reported different closed days.\n\nReport, short, bullets:\n1. GATE line first: PASS or FAIL for <tag on staging>, naming the scheduled nightly_report job (id, slot, release, status) and failed sources if any.\n2. Problem jobs, failed sources, anomalies raised, and alertFlags (check-breach ALERTs: asset, check id, day, gap; a breach is a real finding).\n3. Parity: N/13 match; list each diff with rel gap; say which are expected.\n4. Snapshot repo: latest commit time, file count, assets_json_active.\n5. Log lines of interest, deduped, only if they show errors.\nIf the gate passes, end with: \"Ready for prod: deploy.sh prod <tag> (needs Mike's go).\" Never deploy yourself.",
+      "prompt": "Daily staging soak check for Orion (READ-ONLY; never write to staging, prod, the live repo/DB, or any database; no deploys, no run-now, no ack/approve). The old SQLite tree /home/hermes/git/orion/orion.db is retired: never read it.\n\nThe release under soak is whatever STAGING runs now: read it from the script output's staging `status` (`current: releases/<tag>`) and compare with prod's (`ssh -i ~/.ssh/orion-prod_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes orion-prod@192.168.0.12 status`). Mike's rule (2026-11-11): this job runs ONLY while staging runs a tag newer than prod. If staging and prod run the same tag (prod has deployed it), do not report health: run `hermes --profile raymond cron pause e2fb64f34263` and reply with one line: 'Soak check paused: prod and staging both on <tag>; it resumes with the next staging deploy.' Whoever deploys a new tag to staging resumes this job (`hermes --profile raymond cron resume e2fb64f34263`); whoever deploys that tag to prod pauses it. The gate for a tag: one clean SCHEDULED staging nightly_report (02:45 UTC) on that tag (status line `soak: ... (release <tag>) done, no failed sources`) before `deploy.sh prod <tag>`. Known queue (2026-12-09): orion-2026.12.09.2 = Phase 3 R6 (+R35; .1 was deployed 04:13Z, .2 at 07:38Z), PUMP revenue first-party (no migration; stage deployed 2026-12-09 04:13Z, then the deploy.md \"Phase 3 R6 release\" block on stage: SOL prices backfill, the six PUMP revenue lines backfilled from 2026-10-17 by r6-backfill.sh, then the llama_revenue + burn-history purges). It changes ONLY PUMP on purpose: PUMP's revenue by line (curve, pumpswap_sol, pumpswap_usdc, app, mayhem, terminal instead of DefiLlama), its revenue total/coverage/growth, holder flow (blank until 2027-01-15 on stage once the burn purge ran; prod still shows DefiLlama-backed values until its own block), window labels and provenance: report PUMP's parity diffs as expected-by-R6, never as a failure. The 12 other assets must match prod exactly as before (any diff there is a finding). Expected PUMP advisories on backfilled days: pump:terminal_topup, pump:terminal_negative, pump:terminal_forward_without_swap, pumpswap:unmatched_claims, pump:app_fee_excluded_inflow, pump:mayhem_noop_sweep (rare). The R6 soak verdict = the scheduled 02:45 UTC nightly on the tag done with no failed source that is not also failed in prod's last nightly, each of PUMP's six revenue lines and the burn pair written for yesterday, plus no `ORION ALERT` line without a stated cause. Also report the nightly's PUMP job duration if the status/jobs show it. If staging shows no scheduled nightly on the tag yet, say the soak is pending (next nightly slot) instead of FAIL.\n\nThe script output above (scripts/orion-stage-soak.py) has: staging status/jobs/logs, the orion-data-staging snapshot repo, `report_shape` per asset and `parity` stage vs prod (compares only price-independent fields; v1/v2 mixes go through the Phase 2 parity map). Expected, not failures: CRV `vote_incentives` (a level read at fetch time), PUMP's newest closed day, a day mismatch where stage and prod reported different closed days.\n\nReport, short, bullets:\n1. GATE line first: PASS or FAIL for <tag on staging>, naming the scheduled nightly_report job (id, slot, release, status) and failed sources if any.\n2. Problem jobs, failed sources, anomalies raised, and alertFlags (check-breach ALERTs: asset, check id, day, gap; a breach is a real finding).\n3. Parity: N/13 match; list each diff with rel gap; say which are expected.\n4. Snapshot repo: latest commit time, file count, assets_json_active.\n5. Log lines of interest, deduped, only if they show errors.\nIf the gate passes, end with: \"Ready for prod: deploy.sh prod <tag> (needs Mike's go).\" Never deploy yourself.",
       "skills": [
         "orion"
       ],
@@ -417,5 +417,5 @@
       "timezone": "America/Los_Angeles"
     }
   ],
-  "updated_at": "2026-12-08T23:15:57.926149-08:00"
+  "updated_at": "2026-12-09T00:15:57.847884-08:00"
 }
