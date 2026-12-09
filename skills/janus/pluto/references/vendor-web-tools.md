@@ -9,7 +9,12 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
   `tool_use`, the app runs the vendor call and sends a `tool_result`. Pluto's `runLoop` already
   does this for the submit tool, so the change is a dispatch in `runTool`, not a new loop.
 - Every client tool call is a round trip. A run needs about searches + fetches + 1 requests
-  instead of ~1, so raise the `requests` budget (asset 8 → ~12, regime 12 → ~18).
+  instead of ~1, so raise the `requests` budget (the approved design: asset 8 → 14, regime 12 → 20;
+  search/fetch budgets unchanged).
+- Enforce the search/fetch budget in the dispatcher: a call past the budget returns an `isError`
+  result ("budget spent; submit your read now") and the run continues. Ending the run on it throws
+  away the research already done. Invalid web-tool input is a fixable tool error that counts against
+  neither the web budget nor the submit-rejection limit.
 - `usage.server_tool_use` stays 0: count searches/fetches in the adapter, or budgets never trip.
 - `citations.ts` only reads server-tool result blocks in assistant turns. Feed the retrieved-URL
   set from the adapter, or every high-catalyst rationale is rejected as uncited.
@@ -26,8 +31,10 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
   `web_search(objective, search_queries[])` and `web_fetch(urls[], …)`; other vendors pick their own
   names and args. Pluto's prompts, budgets, citation check and caps depend on fixed names and
   outputs, so a per-vendor mapping is needed either way.
-- Recommended shape: a small `WebProvider` interface (`search(query) → [{url,title,excerpt}]`,
-  `extract(url) → {url,title,content}`) with one coded adapter per vendor and a config switch;
+- Recommended shape: a small `WebProvider` interface (`search({objective, queries, maxResults}) →
+  [{url,title,published,excerpt}]`, `fetch(url) → {url,title,published,content}`) in
+  `src/agent/web/`, one coded adapter per vendor over plain `fetch` (no new npm dependency, because
+  the deployed checkout never runs `npm install`), and a config switch `agent.web.provider`;
   an MCP-backed adapter can implement the same interface later. Hermes's own
   `plugins/web/<vendor>/provider.py` is the precedent (Parallel's is ~90 lines).
 - Anthropic's hosted MCP connector (`mcp_servers` + `mcp_toolset`, beta header
@@ -47,6 +54,16 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
 - Modes: `turbo`/`fast` $1 per 1k (~0.2/0.7 s; `fast` is their agent default), `basic`/`advanced`
   $5 per 1k (`advanced` is the API default, ~3 s). Extract $1 per 1k URLs. Pluto's volume
   (~250 searches + ~75 extracts a day) is ~$0.33/day in fast mode.
+- Response shapes: search `results[]` of `{url, title, publish_date (YYYY-MM-DD|null), excerpts[]}`
+  (markdown); extract `results[]` of `{url, title, publish_date, excerpts[], full_content,
+  acquired_at}` plus top-level `errors[]`/`warnings[]`. Record real responses into the scoping dir
+  before writing a spec, and build test stubs from them.
+- Error semantics: an unfetchable URL is HTTP 200 with `results: []` and an `errors[]` entry
+  `{url, error_type, http_status_code, content}`, so check `errors[]`, not only the status. A bad key
+  is HTTP 401 `{"code":16,"message":"Invalid API key …"}`. Treat 401/402/403 as a credential
+  rejection (an error with a recognisable `name` that `describeApiError` maps to
+  `credentialRejected: true`, so the asset pool cancels like an Anthropic 401); retry 429/5xx/timeout
+  once, then hand the model a tool error. A missing key fails preflight, never a silent fallback.
 - venus `.env` comes from `scripts/provision/files/env.template` once and is never overwritten, so
   a new key (`PARALLEL_API_KEY`) needs a template line, the blank-key invariant (`nonBlank`), and a
   runbook step for Mike to add it by hand on the existing host.

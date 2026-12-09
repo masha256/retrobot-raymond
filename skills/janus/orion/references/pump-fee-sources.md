@@ -19,6 +19,8 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   HDyBe6 also takes direct 1% USDC-quote Terminal fees (~$1-3k/day, DL omits). Cheap read: HDyBe6 sig list ∩ the two
   destination lists. DoAsx = payout float funded by J5 top-ups (in-trade legs ≤0.2 SOL/day). Every J5 op tags DfXygSm4
   (1000 lamports) but DfXyg has ~1.5M sigs/day: useless. Details: workspace/orion/phase3-proof/r6/investigate/findings.md.
+  Orion's measure (Mike's pick): SOL part x P_SOL + ΔHDyBe6 + forwards to the two USDC ATAs (counts direct USDC fees,
+  ~+8% vs DL), ~15-50 extra calls/day; the USDC payouts are treated as revenue, not cost.
 - Mayhem also has a 2nd daily SweepFees (USDC, 8 recipient ATAs -> Gygj9 ATA 65J3zU...): ~$0.3-1k/day, ~1.2% of SOL leg.
 - J5 balance drill (sig list + 96-pt grid + bisection) found every J5 op for ~400 sig pages + 180-380 getTransaction/day;
   a single sequential getTransaction loop runs ~2.7/s (latency-bound): shard by index across processes sharing one

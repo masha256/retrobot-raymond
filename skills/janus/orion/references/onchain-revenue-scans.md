@@ -38,10 +38,26 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
     the signer in [B(d+1), B(d+1)+60 s); a busy signer (an AI trading agent, ~1k tx/min) makes that ~1k
     `getTransaction`/day, fetched 4 in flight, not the ~5 calls of reading one tx. Missing, duplicate or off-time
     sweeps fail the day, never write zero (say in the error that a skipped slot at 00:00:00 can cause "late").
+    Fetch every tx of the window during scoping, not just the first: the same signer may send a second sweep of
+    another mint (pump Mayhem's daily USDC SweepFees, ~1% of the SOL leg) that a lamport-only view calls a no-op.
+    Classify a sweep as value-moving on lamports AND token balances (one test per classifier branch), count each
+    mint's sweep, and check the destination's inflow = swept drop − its tx fee.
     Measure the amount as the drop of the swept accounts (+ their WSOL ATAs, WSOL counted once), not the
     destination's inflow: the two differ by the signer's tx fee, and the destination may be a trading wallet.
   - Balances + sweeps: a wallet swept at irregular times (some days not at all) = Δbalance at the two boundaries +
-    Δ of any wallet it tops up (cashback) + Σ sweeps out (~20 calls). Any flow from the sweep destinations
+    Δ of any wallet it tops up (cashback) + Σ sweeps out (~20 calls). Before fixing the formula, enumerate EVERY
+    outflow kind of the wallet on 2-3 days with a balance drill (all its signatures, postBalance at a 96-point grid,
+    bisect any segment off the median per-tx inflow down to the single tx, keep every |Δ| > 0.1 SOL tx; check gross
+    inflow ≈ median x n): an outflow kind the formula doesn't add back reads as lost fees, and a negative day or a
+    steady gap vs DefiLlama is that signature (pump Terminal swapped SOL to USDC hourly and forwarded it). Also read
+    the third party's adapter source (DefiLlama `fees/<protocol>/index.ts` on GitHub) for its exact definition before
+    calling a gap theirs or ours.
+  - Swap→forward leg: value it as Δ(the fee wallet's token ATA) + Σ forwards to the known destinations, found
+    cheaply by intersecting the ATA's signature list with each destination's (getTransaction only on the hits); a
+    guard residual (ΔATA − swap proceeds + forwards ≥ 0 and ≤ a cap) catches unlisted outflows larger than the
+    direct fees only. A swap before B(d+1) whose forward lands after it must join day d's guard set: also list
+    [B(d+1), B(d+1)+120 s] (needs that window finalized, so runs before ~00:03Z can't read yesterday). A guard throw
+    aborts the whole run and no day is written, so a guard that misfires on genuine data stalls the line. Any flow from the sweep destinations
     (treasury, buyback) back INTO the measured wallets is a top-up/refund, not a fee, whoever signs it: subtract
     it, warn, list it in the row slice, and don't fail (top-ups recur and failing stalls the line). Top-ups from
     wallets you don't scan stay invisible; state that limit in the row detail.
@@ -215,7 +231,10 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   WSOL ATA vs its USDC ATA), never one shared account: count both accounts' signatures per day first; the USDC ATA
   carried ~2x the WSOL ATA's txs, i.e. USDC-only claims a WSOL-ATA scan never sees. Check each scan account's first
   signature for its `valid_from`. A high-frequency claim/sweep line (hundreds/day) fails a day with no event of its
-  mint rather than writing 0.
+  mint rather than writing 0. Exception: a line whose second-token part is a derived leg of the same fee (a swap's
+  USDC proceeds) and whose source type `data reprice` skips (`contract_state`) can stay one metric with amount =
+  value / P_base (a base-token equivalent, so `flow_usd_chain_v`'s amount x mean price keeps the leg); say so in
+  the YAML comment and keep the real base amount in the row detail.
 - Re-cost the nightly from the built adapters, not the spec: per-line estimates grow once exactness checks land
   (pump went 5.5k -> ~13.7k calls, ~30 min at 8/s). Put the measured total in the gate report and stage soak.
 - For RPC-bound day reads, plan days as pool.ts does: (closed days in the window that `ctx.storedFlowDays(metric)`
@@ -247,6 +266,9 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
   the block and require the dry run to match it.
 
 ## Prod-copy proof (controller)
+- Before building the sides, `git fetch` GitHub main and `git merge-tree` it against the branch: if main moved
+  (another session's release is now on prod), merge main into the branch (merge commit; the branch is pushed, no
+  rebase), have the conflict resolution reviewed, and take the old side from the CURRENT prod tag.
 - Old side = a detached worktree at the prod tag, new side = a detached worktree at the commit under test, both built,
   `node_modules` symlinked after `cmp -s` of the lock files. One background script (refusing the prod nightly window
   and the RPC quiet windows): `prod_copy.py` -> old/new `report yield` x13 at D (today-2) and D-91 -> export the old
@@ -256,3 +278,14 @@ Depth for a release that replaces a third-party revenue series with Orion's own 
 - When the new lines' full history costs hundreds of thousands of RPC calls, backfill the copy over a short recent window only (e.g. the first of the month to yesterday, ~8 days): that proves the code and the per-day figures. The full history is exercised once by the env runner on stage, then on prod; a third full run on the copy spends shared quota and proves nothing more. Ledger it as a ruling.
 - `data fetch --json` exits 0 even when every source failed: read the JSON's `outcome` and stop on anything but
   `ok`, and count stored days per metric with psql after each run. A failed bound/coverage gate shows up only there.
+- The copy's home (`$P/new/assets/`, `prices.yaml`) is a config SNAPSHOT taken at copy time: after a new commit,
+  rebuild the new worktree AND copy its changed YAML into the copy home (`cmp -s` every file), or config validation
+  refuses the new params.
+- Re-measuring a line on the same copy after a fix (no second prod copy): `data resolve <id> --note ..` its open
+  anomalies, then `data purge <a> --metric <m> --source-type <its type> --until <last observed_at day>` (a configured
+  metric's live type needs `--until`; balance reads are `contract_state`, tx scans `log_scan` — query the type), check
+  the dry run's count, then `--yes`, then `data fetch --backfill-days N`. Run the purge dry run once by hand and read
+  its JSON error before scripting the rerun: each refusal costs a full background round trip otherwise.
+- Expect the live proof to surface method defects the fixtures can't (a second daily sweep, a missed outflow kind):
+  read the acceptance table's per-day gaps and every open anomaly on the copy, not just PASS, and investigate any
+  negative day or steady per-line gap vs the third party before calling the proof done.

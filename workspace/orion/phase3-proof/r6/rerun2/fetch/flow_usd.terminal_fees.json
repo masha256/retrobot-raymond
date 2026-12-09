@@ -1,0 +1,83 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 886,
+  "outcome": "ok",
+  "startedAt": "2026-12-09T02:10:58.947Z",
+  "endedAt": "2026-12-09T02:14:02.838Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.terminal_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.terminal_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 44028.35831639377,
+      "observedAt": "2026-12-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36881
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 44157.78005659219,
+      "observedAt": "2026-12-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36882
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 37227.01219560734,
+      "observedAt": "2026-12-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36883
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 34310.56749002056,
+      "observedAt": "2026-12-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36884
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 33381.61455785273,
+      "observedAt": "2026-12-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36885
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 42861.31744035296,
+      "observedAt": "2026-12-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36886
+    },
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 39608.04062320838,
+      "observedAt": "2026-12-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36887
+    }
+  ],
+  "anomalies": [],
+  "watch": []
+}

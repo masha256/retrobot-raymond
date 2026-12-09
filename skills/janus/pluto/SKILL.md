@@ -278,7 +278,9 @@ When Mike answers "go" to a message that lists a sequence of steps, the go cover
 the next step that needs him. Paid verbs he has already been told about are included.
 
 Searching through a vendor (Parallel) instead of Anthropic's server tools, MCP vs coded adapters, and
-Parallel's API/pricing: `references/vendor-web-tools.md`, with `scripts/web_tools_probe.py`.
+Parallel's API/pricing/error shapes: `references/vendor-web-tools.md`, with `scripts/web_tools_probe.py`. The
+approved design is `docs/superpowers/specs/2026-12-01-pluto-vendor-web-tools-design.md` (default provider
+`parallel`, Anthropic server tools as the config fallback); read it before touching `src/agent/web/`.
 
 The subscription-OAuth request recipe and its pitfalls are in `references/claude-subscription-oauth.md`.
 It covers the identity block, the disguised 429, the per-model version floor, what server tools
