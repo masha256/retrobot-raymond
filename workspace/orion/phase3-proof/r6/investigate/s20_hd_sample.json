@@ -1,0 +1,265 @@
+[
+ {
+  "sig": "3NTSxWfkWZ8iMPNgLE6kEv5rFUKCQNCSg1QHRG2mBwXaPrCxKXRTazmPG4iYPRxZyVpGnJsvs6ww8JLFattPhdFB",
+  "time": "2026-12-05T12:37:58Z",
+  "hd_usdc": 0.041715,
+  "signers": [
+   "DYnknnqAij78jPFxCqzeJzRZ7sNAs1EbBDMMmPqaoScs"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "SellV2",
+   "BuyExactQuoteInV3",
+   "TransferChecked"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -4.171469,
+    "DYnknnqAij78jPFxCqzeJzRZ7sNAs1EbBDMMmPqaoScs"
+   ],
+   [
+    0.041715,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    4.129754,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ]
+  ]
+ },
+ {
+  "sig": "53gLAhJiaA183CP9PDFVa8ff5XDbYgPEVJvSZB94YyrRJc3v6qYEazoHw7S5TMReTtrYXBMwAqxigEXKTxBQEXnd",
+  "time": "2026-12-05T16:03:27Z",
+  "hd_usdc": 0.006711,
+  "signers": [
+   "DYnknnqAij78jPFxCqzeJzRZ7sNAs1EbBDMMmPqaoScs"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "SellV3",
+   "TransferChecked",
+   "BuyExactQuoteInV2"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -0.671105,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ],
+   [
+    0.006711,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    0.664394,
+    "DYnknnqAij78jPFxCqzeJzRZ7sNAs1EbBDMMmPqaoScs"
+   ]
+  ]
+ },
+ {
+  "sig": "5MMU4Crs9DQQ1SgxJug4ttEEy2Se7epxjnrYmm9Y6jFpEATJiAxWRpRqybqPNP9WAYaV6BYxirJo4pcQzvZHyHFa",
+  "time": "2026-12-05T09:25:43Z",
+  "hd_usdc": 1.009621,
+  "signers": [
+   "CXGhh2A2aXuGHj8f7wwqVJ8grKqLRpXDFUVdoPuA7kp1"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "GetAccountDataSize",
+   "InitializeImmutableOwner",
+   "InitializeAccount3",
+   "SellV2"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -100.962011,
+    "CXGhh2A2aXuGHj8f7wwqVJ8grKqLRpXDFUVdoPuA7kp1"
+   ],
+   [
+    1.009621,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    99.95239,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ]
+  ]
+ },
+ {
+  "sig": "2tmWvTLoCkgNGr3ZgDgNUMdnQfABWZw3oa58Qjr5hzKNVyGjue8QHVMP3X1k1K23Yqroe43ByFZg81RpLFCerBSR",
+  "time": "2026-12-05T21:54:50Z",
+  "hd_usdc": 0.100963,
+  "signers": [
+   "7TXDs7sYpAsZa9Cgpq4T38YbrYd71T1XzkcMQd7XGbn7"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "SellV2",
+   "Swap"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -10.096204,
+    "7TXDs7sYpAsZa9Cgpq4T38YbrYd71T1XzkcMQd7XGbn7"
+   ],
+   [
+    0.100963,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    9.995241,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ]
+  ]
+ },
+ {
+  "sig": "2WnC5CJK4RdsPjZC23KU5XPpXgbD5PLix8Mr42Va3ezLmZY84wWohbGS6CKVFHGpGa76gzdoC3Wr3oFrET7kQtDN",
+  "time": "2026-12-05T20:52:13Z",
+  "hd_usdc": 0.050482,
+  "signers": [
+   "7TXDs7sYpAsZa9Cgpq4T38YbrYd71T1XzkcMQd7XGbn7"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "SellV2",
+   "Swap"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -5.048103,
+    "7TXDs7sYpAsZa9Cgpq4T38YbrYd71T1XzkcMQd7XGbn7"
+   ],
+   [
+    0.050482,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    4.997621,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ]
+  ]
+ },
+ {
+  "sig": "am2zDojRvfoa61s5ofeAbbYUG4j7UaUUbR16d4PQnpCrwHs7E7zmQqs1xJHoTHS9Zj8JnhpRLsz3DvoRy4NTzN3",
+  "time": "2026-12-05T02:27:08Z",
+  "hd_usdc": 1.396708,
+  "signers": [
+   "6YTDK6YpUt3FYVtrFmS153HwyMWzQdKv5QtMoPguR3DE"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "SellV2",
+   "TransferChecked",
+   "BuyExactQuoteInV2"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -139.670861,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ],
+   [
+    1.396708,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    138.274153,
+    "6YTDK6YpUt3FYVtrFmS153HwyMWzQdKv5QtMoPguR3DE"
+   ]
+  ]
+ },
+ {
+  "sig": "2J8b4a7cgBJra7zEeFK9GXByyZoyhu4oj6tEh1Kk6Mxe1v18655aWnoBEkcbZjzjmNpg8U7NCeL4Aq6Si71BgSu2",
+  "time": "2026-12-05T19:42:25Z",
+  "hd_usdc": 0.151444,
+  "signers": [
+   "FeNxKnpdsWm9wzJzL12MAP4NngG9Fo2njmmxRJD4vbfZ"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "SellV2",
+   "Swap2"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -15.144305,
+    "FeNxKnpdsWm9wzJzL12MAP4NngG9Fo2njmmxRJD4vbfZ"
+   ],
+   [
+    0.151444,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    14.992861,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ]
+  ]
+ },
+ {
+  "sig": "REv3wzc9fEDKiWaARfC9RrDi9YLPuTLwCo9ZAves7S5sBguxyRedkz2SBVU86JU9mtUvUYzbQEz61ecQhYW9Zeq",
+  "time": "2026-12-05T10:45:23Z",
+  "hd_usdc": 0.00863,
+  "signers": [
+   "4WFpNt9vxZCqcf8F3mbKVDjnFPvW8S13StQRHKF7FTH2"
+  ],
+  "ins": [
+   "ValidateNonce",
+   "Route",
+   "GetAccountDataSize",
+   "InitializeImmutableOwner",
+   "InitializeAccount3",
+   "SellV2"
+  ],
+  "progs": [
+   "term9YPb9mzAsABaqN71A4xdbxHmpBNZavpBiQKZzN3",
+   "11111111111111111111111111111111"
+  ],
+  "usdc_moves": [
+   [
+    -0.862933,
+    "4WFpNt9vxZCqcf8F3mbKVDjnFPvW8S13StQRHKF7FTH2"
+   ],
+   [
+    0.00863,
+    "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5"
+   ],
+   [
+    0.854303,
+    "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v"
+   ]
+  ]
+ }
+]

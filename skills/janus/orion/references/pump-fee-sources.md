@@ -11,7 +11,18 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
 - PumpSwap: claimer C1oVom... calls undocumented `ClaimProtocolFees` every ~5 min; scan its WSOL ATA AKJRX...,
   sum events (WSOL+USDC), x2. Depth only from 2026-11-25 (recipient rotation).
 - Mayhem: one `SweepFees` tx at exactly 00:00:00Z into Gygj9... = previous day's fees (agent's trading wallet).
-- Terminal: J5XGH... balance + DoAsx... cashback + sweeps (to GKFwoa... / 78hoB...). ~27% under DefiLlama (open).
+- Terminal: J5XGH... balance + DoAsx... cashback + sweeps (to GKFwoa... / 78hoB...) MISSES J5's 4th outflow kind:
+  hourly J5-signed SOL->USDC swaps (term9YPb Route + PumpSwap BuyExactQuoteInV2, pool Gf7sXM...) into J5's USDC ATA
+  HDyBe6..., forwarded ~6 s later to 899bwz.. (owner E6HyA4, partner-style round payouts) / Y112Hn.. (owner EkEoyR, ~200
+  small USDC payouts/day). That caused the negative 12-01/02 days and the -20..27% gap; adding the swapped SOL matches
+  DefiLlama within +-3% on 5/7 days (7d +3.5%). DL = SOL only: Σ+Δ(J5,DoAsx) − all DoAsx outflows (net of cashback).
+  HDyBe6 also takes direct 1% USDC-quote Terminal fees (~$1-3k/day, DL omits). Cheap read: HDyBe6 sig list ∩ the two
+  destination lists. DoAsx = payout float funded by J5 top-ups (in-trade legs ≤0.2 SOL/day). Every J5 op tags DfXygSm4
+  (1000 lamports) but DfXyg has ~1.5M sigs/day: useless. Details: workspace/orion/phase3-proof/r6/investigate/findings.md.
+- Mayhem also has a 2nd daily SweepFees (USDC, 8 recipient ATAs -> Gygj9 ATA 65J3zU...): ~$0.3-1k/day, ~1.2% of SOL leg.
+- J5 balance drill (sig list + 96-pt grid + bisection) found every J5 op for ~400 sig pages + 180-380 getTransaction/day;
+  a single sequential getTransaction loop runs ~2.7/s (latency-bound): shard by index across processes sharing one
+  flock throttle to reach the 8 req/s cap. Never `pkill -f <script>` from the terminal tool: it matches its own shell.
 - App fee (web+mobile 0.45%): KfHbT5...-signed USDC inflows to 4iWr1P...; ~4.2k getTransaction/day; since 10-19.
 - No single convergence wallet; sampling random blocks FAILED exact checks (Mayhem 4.5x high, app fee 2.5x low) —
   don't propose sampled estimators for lumpy fee streams.
