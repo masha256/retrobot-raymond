@@ -1,0 +1,38 @@
+runner exited 12:25:12
+window ok (now 12:24 UTC (04:24 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+STOP: flow_usd.curve_fees --backfill-days 28: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, past the RPC quiet window 05:00-06:30 PT from 2026-12-09 13:00 UTC: rerun this script after 2026-12-09 14:30 UTC (the steps done are stored: the rerun queues them again from 7 days and they page signatures only)
+exit 1
+deploy exit 0
+== deploy report (stage)
+before: orion-2026.12.09.2
+after:  orion-2026.12.09.3
+migrations applied: none
+env stage, release orion-2026.12.09.3
+daemon venus-1623602-4dda66a5 (pid 1623602 on venus, release orion-2026.12.09.3): running, idle, beat 2026-12-09T12:25:31.035Z
+full runner start 12:25:37
+runner exit 1
+queued job 1786602 (flow_usd.mayhem_fees --backfill-days 35 of 7..53, slot 2026-12-09T12:38:23.195Z); waiting (jobs every 60s, at most 240 polls)
+job 1786602 done (written: flow_usd.mayhem_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-11-04 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 34 days from 2026-11-04 to 2026-12-07
+window ok (now 12:41 UTC (04:41 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 42: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:43 UTC)
+no pump backfill job queued or running
+queued job 1786729 (flow_usd.mayhem_fees --backfill-days 42 of 7..53, slot 2026-12-09T12:41:32.185Z); waiting (jobs every 60s, at most 240 polls)
+job 1786729 done (written: flow_usd.mayhem_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-10-28 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 41 days from 2026-10-28 to 2026-12-07
+window ok (now 12:44 UTC (04:44 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 49: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:46 UTC)
+no pump backfill job queued or running
+queued job 1786838 (flow_usd.mayhem_fees --backfill-days 49 of 7..53, slot 2026-12-09T12:44:41.297Z); waiting (jobs every 60s, at most 240 polls)
+job 1786838 done (written: flow_usd.mayhem_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-10-21 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 48 days from 2026-10-21 to 2026-12-07
+STOP: now 12:47 UTC (04:47 PST) is 15 min or less before the RPC quiet window 05:00-06:30 PT, 13:00 UTC (05:00 PST) to 14:30 UTC (06:30 PST): start (or rerun: it resumes) after 14:30 UTC (06:30 PST)

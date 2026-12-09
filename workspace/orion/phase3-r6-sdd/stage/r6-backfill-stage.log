@@ -1,124 +1,72 @@
-start 2026-12-09T08:41:51Z
-== 0 timing (stage) 08:41:51
-window ok (now 08:41 UTC (00:41 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-== 1 prices (sql-ro sol_hours, pump_hole) 08:41:51
+== 0 timing (stage) 12:25:37
+window ok (now 12:25 UTC (04:25 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+== 1 prices (sql-ro sol_hours, pump_hole) 12:25:37
 sol prices ok (24 chain hours on every day 2026-10-16..2026-12-08: no prices job needed)
 pump hole ok (2026-11-30T06:00:00Z already priced: no prices job needed)
 prices ok (SOL 24 chain hours on every day 2026-10-17..2026-12-08, 2026-10-16 24; PUMP 2026-11-30T06:00:00Z priced)
-== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 08:41:57
-plan ok (flow_usd.terminal_fees: missing 2026-10-17..2026-12-08 (53); --backfill-days 7 14 21 28 35 42 49 53 (2026-10-17..2026-12-08, one job per ~7-day step, ruling R24; stored days are skipped)
-window ok (now 08:41 UTC (00:41 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 7: 7 day(s) x ~200 calls at 8/s = ~0.0 h, ends ~2026-12-09 08:44 UTC)
+== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 12:25:43
+plan ok (flow_usd.mayhem_fees: missing 2026-10-17..2026-10-20 (4); --backfill-days 7 14 21 28 35 42 49 53 (2026-10-17..2026-12-08, one job per ~7-day step, ruling R24; stored days are skipped)
+window ok (now 12:25 UTC (04:25 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 7: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:28 UTC)
 no pump backfill job queued or running
-queued job 1778068 (flow_usd.terminal_fees --backfill-days 7 of 7..53, slot 2026-12-09T08:42:01.574Z); waiting (jobs every 60s, at most 240 polls)
-job 1778068 done (written: flow_usd.terminal_fees 7)
+queued job 1786148 (flow_usd.mayhem_fees --backfill-days 7 of 7..53, slot 2026-12-09T12:25:47.177Z); waiting (jobs every 60s, at most 240 polls)
+job 1786148 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-window ok (now 08:45 UTC (00:45 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 14: 8 day(s) x ~200 calls at 8/s = ~0.1 h, ends ~2026-12-09 08:48 UTC)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-12-02 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07
+window ok (now 12:28 UTC (04:28 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 14: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:31 UTC)
 no pump backfill job queued or running
-queued job 1778195 (flow_usd.terminal_fees --backfill-days 14 of 7..53, slot 2026-12-09T08:45:10.669Z); waiting (jobs every 60s, at most 240 polls)
-job 1778195 done (written: flow_usd.terminal_fees 7)
+queued job 1786257 (flow_usd.mayhem_fees --backfill-days 14 of 7..53, slot 2026-12-09T12:28:56.155Z); waiting (jobs every 60s, at most 240 polls)
+job 1786257 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07
-window ok (now 08:48 UTC (00:48 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 21: 8 day(s) x ~200 calls at 8/s = ~0.1 h, ends ~2026-12-09 08:51 UTC)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-11-25 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 13 days from 2026-11-25 to 2026-12-07
+window ok (now 12:32 UTC (04:32 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 21: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:34 UTC)
 no pump backfill job queued or running
-queued job 1778304 (flow_usd.terminal_fees --backfill-days 21 of 7..53, slot 2026-12-09T08:48:19.720Z); waiting (jobs every 60s, at most 240 polls)
-job 1778304 done (written: flow_usd.terminal_fees 7)
+queued job 1786384 (flow_usd.mayhem_fees --backfill-days 21 of 7..53, slot 2026-12-09T12:32:05.118Z); waiting (jobs every 60s, at most 240 polls)
+job 1786384 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 13 days from 2026-11-25 to 2026-12-07
-window ok (now 08:52 UTC (00:52 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 28: 8 day(s) x ~200 calls at 8/s = ~0.1 h, ends ~2026-12-09 08:55 UTC)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-11-18 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 20 days from 2026-11-18 to 2026-12-07
+window ok (now 12:35 UTC (04:35 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 28: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:37 UTC)
 no pump backfill job queued or running
-queued job 1778449 (flow_usd.terminal_fees --backfill-days 28 of 7..53, slot 2026-12-09T08:52:30.439Z); waiting (jobs every 60s, at most 240 polls)
-job 1778449 done (written: flow_usd.terminal_fees 7)
+queued job 1786493 (flow_usd.mayhem_fees --backfill-days 28 of 7..53, slot 2026-12-09T12:35:14.173Z); waiting (jobs every 60s, at most 240 polls)
+job 1786493 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 20 days from 2026-11-18 to 2026-12-07
-window ok (now 08:56 UTC (00:56 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 35: 8 day(s) x ~200 calls at 8/s = ~0.1 h, ends ~2026-12-09 08:59 UTC)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-11-11 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 27 days from 2026-11-11 to 2026-12-07
+window ok (now 12:38 UTC (04:38 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 35: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:40 UTC)
 no pump backfill job queued or running
-queued job 1778612 (flow_usd.terminal_fees --backfill-days 35 of 7..53, slot 2026-12-09T08:56:41.201Z); waiting (jobs every 60s, at most 240 polls)
-job 1778612 done (written: flow_usd.terminal_fees 7)
+queued job 1786602 (flow_usd.mayhem_fees --backfill-days 35 of 7..53, slot 2026-12-09T12:38:23.195Z); waiting (jobs every 60s, at most 240 polls)
+job 1786602 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 27 days from 2026-11-11 to 2026-12-07
-window ok (now 08:59 UTC (00:59 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 42: 8 day(s) x ~200 calls at 8/s = ~0.1 h, ends ~2026-12-09 09:03 UTC)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-11-04 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 34 days from 2026-11-04 to 2026-12-07
+window ok (now 12:41 UTC (04:41 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 42: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:43 UTC)
 no pump backfill job queued or running
-queued job 1778721 (flow_usd.terminal_fees --backfill-days 42 of 7..53, slot 2026-12-09T08:59:50.213Z); waiting (jobs every 60s, at most 240 polls)
-job 1778721 done (written: flow_usd.terminal_fees 7)
+queued job 1786729 (flow_usd.mayhem_fees --backfill-days 42 of 7..53, slot 2026-12-09T12:41:32.185Z); waiting (jobs every 60s, at most 240 polls)
+job 1786729 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 34 days from 2026-11-04 to 2026-12-07
-window ok (now 09:01 UTC (01:01 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 49: 8 day(s) x ~200 calls at 8/s = ~0.1 h, ends ~2026-12-09 09:05 UTC)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-10-28 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 41 days from 2026-10-28 to 2026-12-07
+window ok (now 12:44 UTC (04:44 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 49: 1 day(s) x ~1100 calls at 8/s = ~0.0 h, ends ~2026-12-09 12:46 UTC)
 no pump backfill job queued or running
-queued job 1778794 (flow_usd.terminal_fees --backfill-days 49 of 7..53, slot 2026-12-09T09:01:57.619Z); waiting (jobs every 60s, at most 240 polls)
-job 1778794 done (written: flow_usd.terminal_fees 7)
+queued job 1786838 (flow_usd.mayhem_fees --backfill-days 49 of 7..53, slot 2026-12-09T12:44:41.297Z); waiting (jobs every 60s, at most 240 polls)
+job 1786838 done (written: flow_usd.mayhem_fees 0)
   PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 41 days from 2026-10-28 to 2026-12-07
-window ok (now 09:04 UTC (01:04 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.terminal_fees --backfill-days 53: 5 day(s) x ~200 calls at 8/s = ~0.0 h, ends ~2026-12-09 09:06 UTC)
-no pump backfill job queued or running
-queued job 1778867 (flow_usd.terminal_fees --backfill-days 53 of 7..53, slot 2026-12-09T09:04:04.990Z); waiting (jobs every 60s, at most 240 polls)
-job 1778867 done (written: flow_usd.terminal_fees 4)
-  PUMP fetch ok
-    ok       adapter:pump.terminal_fees_daily  wrote flow_usd.terminal_fees
-      note: flow_usd.terminal_fees: not in the series, skipped: 48 days from 2026-10-21 to 2026-12-07
-plan ok (flow_usd.pumpswap_fees_sol: missing 2026-11-26..2026-12-08 (13); --backfill-days 7 13 (2026-11-26..2026-12-08, one job per ~7-day step, ruling R24; stored days are skipped)
-window ok (now 09:06 UTC (01:06 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.pumpswap_fees_sol --backfill-days 7: 7 day(s) x ~1000 calls at 8/s = ~0.2 h, ends ~2026-12-09 09:20 UTC)
-no pump backfill job queued or running
-queued job 1778958 (flow_usd.pumpswap_fees_sol --backfill-days 7 of 7..13, slot 2026-12-09T09:06:12.445Z); waiting (jobs every 60s, at most 240 polls)
-job 1778958 done (written: flow_usd.pumpswap_fees_sol 7)
-  PUMP fetch ok
-    ok       adapter:pump.pumpswap_fees_daily  wrote flow_usd.pumpswap_fees_sol
-window ok (now 09:18 UTC (01:18 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.pumpswap_fees_sol --backfill-days 13: 7 day(s) x ~1000 calls at 8/s = ~0.2 h, ends ~2026-12-09 09:33 UTC)
-no pump backfill job queued or running
-queued job 1779391 (flow_usd.pumpswap_fees_sol --backfill-days 13 of 7..13, slot 2026-12-09T09:18:35.878Z); waiting (jobs every 60s, at most 240 polls)
-job 1779391 done (written: flow_usd.pumpswap_fees_sol 6)
-  PUMP fetch ok
-    ok       adapter:pump.pumpswap_fees_daily  wrote flow_usd.pumpswap_fees_sol
-      note: flow_usd.pumpswap_fees_sol: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07
-plan ok (flow_usd.pumpswap_fees_usdc: missing 2026-11-26..2026-12-08 (13); --backfill-days 7 13 (2026-11-26..2026-12-08, one job per ~7-day step, ruling R24; stored days are skipped)
-window ok (now 09:31 UTC (01:31 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.pumpswap_fees_usdc --backfill-days 7: 7 day(s) x ~1200 calls at 8/s = ~0.3 h, ends ~2026-12-09 09:49 UTC)
-no pump backfill job queued or running
-queued job 1779878 (flow_usd.pumpswap_fees_usdc --backfill-days 7 of 7..13, slot 2026-12-09T09:32:01.385Z); waiting (jobs every 60s, at most 240 polls)
-job 1779878 done (written: flow_usd.pumpswap_fees_usdc 7)
-  PUMP fetch ok
-    ok       adapter:pump.pumpswap_fees_daily  wrote flow_usd.pumpswap_fees_usdc
-window ok (now 09:52 UTC (01:52 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.pumpswap_fees_usdc --backfill-days 13: 7 day(s) x ~1200 calls at 8/s = ~0.3 h, ends ~2026-12-09 10:10 UTC)
-no pump backfill job queued or running
-queued job 1780635 (flow_usd.pumpswap_fees_usdc --backfill-days 13 of 7..13, slot 2026-12-09T09:52:38.453Z); waiting (jobs every 60s, at most 240 polls)
-job 1780635 done (written: flow_usd.pumpswap_fees_usdc 6)
-  PUMP fetch ok
-    ok       adapter:pump.pumpswap_fees_daily  wrote flow_usd.pumpswap_fees_usdc
-      note: flow_usd.pumpswap_fees_usdc: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07
-plan ok (flow_usd.curve_fees: missing 2026-10-17..2026-12-08 (53); --backfill-days 7 14 21 28 35 42 49 53 (2026-10-17..2026-12-08, one job per ~7-day step, ruling R24; stored days are skipped)
-window ok (now 10:12 UTC (02:12 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.curve_fees --backfill-days 7: 7 day(s) x ~3000 calls at 8/s = ~0.7 h, ends ~2026-12-09 10:55 UTC)
-no pump backfill job queued or running
-queued job 1781338 (flow_usd.curve_fees --backfill-days 7 of 7..53, slot 2026-12-09T10:12:13.951Z); waiting (jobs every 60s, at most 240 polls)
-job 1781338 done (written: flow_usd.curve_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
-window ok (now 10:51 UTC (02:51 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.curve_fees --backfill-days 14: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-09 11:41 UTC)
-no pump backfill job queued or running
-queued job 1782743 (flow_usd.curve_fees --backfill-days 14 of 7..53, slot 2026-12-09T10:51:20.949Z); waiting (jobs every 60s, at most 240 polls)
-job 1782743 done (written: flow_usd.curve_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
-      note: flow_usd.curve_fees: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07
-window ok (now 11:36 UTC (03:36 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
-fit ok (flow_usd.curve_fees --backfill-days 21: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-09 12:26 UTC)
-no pump backfill job queued or running
-queued job 1784364 (flow_usd.curve_fees --backfill-days 21 of 7..53, slot 2026-12-09T11:36:37.828Z); waiting (jobs every 60s, at most 240 polls)
+    ok       adapter:pump.mayhem_fees_daily
+      note: flow_usd.mayhem_fees: no new or revised day in 2026-10-21 to 2026-12-08
+      note: flow_usd.mayhem_fees: not in the series, skipped: 48 days from 2026-10-21 to 2026-12-07
+STOP: now 12:47 UTC (04:47 PST) is 15 min or less before the RPC quiet window 05:00-06:30 PT, 13:00 UTC (05:00 PST) to 14:30 UTC (06:30 PST): start (or rerun: it resumes) after 14:30 UTC (06:30 PST)
