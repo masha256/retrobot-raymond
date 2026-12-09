@@ -34,3 +34,29 @@ window ok (now 06:06 UTC (22:06 PST); next closed: RPC quiet window 05:00-06:30 
 fit ok (flow_usd.mayhem_fees --backfill-days 21: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-09 06:25 UTC)
 no pump backfill job queued or running
 queued job 1772475 (flow_usd.mayhem_fees --backfill-days 21 of 7..53, slot 2026-12-09T06:06:44.791Z); waiting (jobs every 60s, at most 240 polls)
+job 1772475 done (written: flow_usd.mayhem_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily  wrote flow_usd.mayhem_fees
+      note: flow_usd.mayhem_fees: not in the series, skipped: 13 days from 2026-11-25 to 2026-12-07
+window ok (now 06:21 UTC (22:21 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 28: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-09 06:39 UTC)
+no pump backfill job queued or running
+queued job 1772998 (flow_usd.mayhem_fees --backfill-days 28 of 7..53, slot 2026-12-09T06:21:12.101Z); waiting (jobs every 60s, at most 240 polls)
+job 1772998 done (written: flow_usd.mayhem_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily  wrote flow_usd.mayhem_fees
+      note: flow_usd.mayhem_fees: not in the series, skipped: 20 days from 2026-11-18 to 2026-12-07
+window ok (now 06:40 UTC (22:40 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 35: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-09 06:59 UTC)
+no pump backfill job queued or running
+queued job 1773702 (flow_usd.mayhem_fees --backfill-days 35 of 7..53, slot 2026-12-09T06:40:47.560Z); waiting (jobs every 60s, at most 240 polls)
+job 1773702 done (written: flow_usd.mayhem_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily  wrote flow_usd.mayhem_fees
+      note: flow_usd.mayhem_fees: not in the series, skipped: 27 days from 2026-11-11 to 2026-12-07
+window ok (now 06:57 UTC (22:57 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 42: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-09 07:15 UTC)
+no pump backfill job queued or running
+queued job 1774297 (flow_usd.mayhem_fees --backfill-days 42 of 7..53, slot 2026-12-09T06:57:18.172Z); waiting (jobs every 60s, at most 240 polls)
+STOP: backfill job 1774297 (flow_usd.mayhem_fees --backfill-days 42 of 7..53) failed: fetch_failed: adapter:pump.mayhem_fees_daily: flow_usd.mayhem_fees: adapter pump.mayhem_fees_daily: pump: the Mayhem SweepFees for 2026-10-28 (4k9aVRSxhNz7DgM5pkGCankZfgRmi9yEFHmmCN3tyFD9M2WsbB7d7TThaQ3sARJhMmeVpCRYxBazBP2ub7DQVKp4) is at 2026-10-29T00:00:04Z, not 2026-10-29T00:00:00Z (a skipped slo (this step stored none of its days; the completed steps are stored: fix the cause, then rerun this script, which queues the line again from 7 days)
+exit 1
