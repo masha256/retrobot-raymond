@@ -1,0 +1,405 @@
+{
+  "asset": "sky",
+  "day": "2026-12-08",
+  "windowDays": 91,
+  "price": 0.04405028579025941,
+  "marketCap": 1022906643.8983667,
+  "fdv": 1032744048.343843,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-12-08",
+    "windowDays": 91,
+    "category": "cdp_stablecoin",
+    "scope": "protocol_share_only",
+    "revenue": {
+      "annualized": 91322609.55935484,
+      "growth": {
+        "current": 22768102.657263808,
+        "prior": 5455850.19581337,
+        "change": 3.1731539247054954,
+        "annualized": 307.088796093809
+      },
+      "growthExNew": null,
+      "excludedFromExNew": [],
+      "provisional": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "surplus_usds",
+          "label": "surplus paid to stakers in USDS (Splitter)",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 31608255.168195948,
+          "windowSum": 7880414.302207757,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 7880414.302207757,
+            "prior": 1306684.9954169996,
+            "change": 5.030844717622932,
+            "annualized": 1348.2367740698326
+          }
+        },
+        {
+          "id": "surplus_buyback",
+          "label": "surplus spent buying SKY (flapper), paid on to stakers",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 59714354.391158886,
+          "windowSum": 14887688.355056051,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 14887688.355056051,
+            "prior": 4149165.20039637,
+            "change": 2.5881165574303546,
+            "annualized": 167.0984093633504
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": null,
+      "measuredAnnualized": 0,
+      "notMeasured": [
+        "savers"
+      ],
+      "lines": [
+        {
+          "id": "savers",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "savings rate paid to sUSDS holders: not read yet (Phase 3)",
+          "to": "savers"
+        }
+      ]
+    },
+    "grossProfit": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "cost of revenue not measured"
+      }
+    },
+    "holders": {
+      "annualized": 91322609.55935484,
+      "growth": {
+        "current": 22768102.657263808,
+        "prior": 5455850.19581337,
+        "change": 3.1731539247054954,
+        "annualized": 307.088796093809
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "stakers",
+          "label": null,
+          "of": "surplus_usds",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 31608255.168195948,
+          "growth": {
+            "current": 7880414.302207757,
+            "prior": 1306684.9954169996,
+            "change": 5.030844717622932,
+            "annualized": 1348.2367740698326
+          },
+          "note": "USDS to staked SKY",
+          "bucket": "cash",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 31608255.168195948,
+          "net": 31608255.168195948,
+          "yield": 0.04104353037011855
+        },
+        {
+          "id": "buyback",
+          "label": null,
+          "of": "surplus_buyback",
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 59714354.391158886,
+          "growth": {
+            "current": 14887688.355056051,
+            "prior": 4149165.20039637,
+            "change": 2.5881165574303546,
+            "annualized": 167.0984093633504
+          },
+          "note": "SKY bought, paid on to staked SKY",
+          "bucket": "cash",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "valuedPer": null,
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 59714354.391158886,
+          "net": 59714354.391158886,
+          "yield": 0.07753948786301945
+        }
+      ],
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "annualized": 91322609.55935484
+        }
+      }
+    },
+    "protocol": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": 0,
+      "pct": 0,
+      "basis": "revenue"
+    },
+    "belowLine": {
+      "toHolders": 0,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "holderFlow": {
+      "gross": 91322609.55935484,
+      "net": 91322609.55935484,
+      "netOfDilution": 76772902.24438687,
+      "growth": {
+        "current": 22768102.657263808,
+        "prior": 5455850.19581337,
+        "change": 3.1731539247054954,
+        "annualized": 307.088796093809
+      },
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "gross": 91322609.55935484,
+          "net": 91322609.55935484,
+          "yield": 0.118583018233138,
+          "fromRevenue": 91322609.55935484,
+          "fromBelowLine": 0
+        }
+      },
+      "fromRevenue": 91322609.55935484,
+      "fromBelowLine": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "stakers",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.stakers",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "gross": 31608255.168195948,
+          "net": 31608255.168195948,
+          "yield": 0.04104353037011855,
+          "growth": {
+            "current": 7880414.302207757,
+            "prior": 1306684.9954169996,
+            "change": 5.030844717622932,
+            "annualized": 1348.2367740698326
+          }
+        },
+        {
+          "id": "buyback",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "cash",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.buyback",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "gross": 59714354.391158886,
+          "net": 59714354.391158886,
+          "yield": 0.07753948786301945,
+          "growth": {
+            "current": 14887688.355056051,
+            "prior": 4149165.20039637,
+            "change": 2.5881165574303546,
+            "annualized": 167.0984093633504
+          }
+        }
+      ]
+    },
+    "volume": null,
+    "dilution": {
+      "pct": 0.014088396189065988,
+      "tokensPerYear": 330297682.613112,
+      "emissionsPerYear": 0,
+      "releases": [
+        {
+          "id": "treasury_net",
+          "tokensPerYear": 330297682.613112,
+          "yield": 0.014088396189065988
+        }
+      ],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": null,
+      "payoutRatio": 1,
+      "payoutRatioBasis": "revenue"
+    },
+    "multiples": {
+      "mcapToRevenue": 11.201022932152762,
+      "mcapToGrossProfit": null,
+      "mcapToHolderFlow": {
+        "burn": null,
+        "hold": null,
+        "cash": 11.201022932152762,
+        "total": 11.201022932152762
+      }
+    },
+    "yields": {
+      "cash": 0.118583018233138,
+      "buyback": 0,
+      "shareholder": 0.118583018233138,
+      "dilution": 0.014088396189065988,
+      "netShareholder": 0.104494622044072,
+      "multiple": 8.432910672200704,
+      "pegTrailing": 0.00027460821688931404,
+      "dilutionLines": [
+        {
+          "id": "treasury_net",
+          "tokensPerYear": 330297682.613112,
+          "yield": 0.014088396189065988
+        }
+      ]
+    },
+    "perToken": {
+      "revenue": 0.0039327020449009325,
+      "grossProfit": null,
+      "holderFlow": {
+        "total": 0.0039327020449009325,
+        "netOfDilution": 0.0033061358091529833,
+        "byBucket": {
+          "burn": null,
+          "hold": null,
+          "cash": 0.0039327020449009325
+        }
+      },
+      "dilution": 0.000626566235747949,
+      "circulatingSupply": 23221339556.542816,
+      "totalSupply": 23444661704.605965,
+      "supplyAsOf": "2026-12-09T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 0.0038952410877147996,
+        "grossProfit": null,
+        "holderFlow": {
+          "total": 0.0038952410877147996,
+          "netOfDilution": 0.0032746432092600414,
+          "byBucket": {
+            "burn": null,
+            "hold": null,
+            "cash": 0.0038952410877147996
+          }
+        },
+        "dilution": 0.0006205978784547583
+      }
+    },
+    "priceBasis": {
+      "price": 0.04405028579025941,
+      "metric": "price_usd",
+      "sourceType": "contract_state",
+      "source": "contract_state:price.token",
+      "day": "2026-12-08",
+      "asOf": "2026-12-09T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [],
+    "provenance": {
+      "methods": {
+        "measured": 1,
+        "derived": 0,
+        "disclosed": 0
+      },
+      "thirdParty": [],
+      "sources": [
+        "log_scan:eip155:1"
+      ],
+      "basis": "observations"
+    },
+    "flags": [
+      "cost of revenue not measured: savers",
+      "payout ratio on revenue: cost of revenue not measured"
+    ]
+  },
+  "notes": [
+    "yields are per token of each flow's recipients (staked or locked supply), i.e. to a holder in every flow's base"
+  ]
+}

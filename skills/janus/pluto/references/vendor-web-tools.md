@@ -19,7 +19,12 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
 - `citations.ts` only reads server-tool result blocks in assistant turns. Feed the retrieved-URL
   set from the adapter, or every high-catalyst rationale is rejected as uncited.
 - Put an `ephemeral` `cache_control` on the last block of the last message each turn; later round
-  trips then read the prefix from cache (measured: 5.2k cache_read vs 0.6k uncached input).
+  trips then read the prefix from cache (measured: 5.2k cache_read vs 0.6k uncached input). Copy
+  the request, never mark the caller's `messages` (transcripts are written from them). Walk back
+  past `thinking`, `redacted_thinking` and empty `text` blocks to the nearest markable block, and
+  send no marker if there is none. Why: on `pause_turn` the loop resends with the ASSISTANT turn
+  last, and those block types reject `cache_control` with a 400 that kills a paid run. Don't
+  assume "every request ends on a user turn".
 - Cap tool-result text (~20k chars) like `MAX_FETCH_CONTENT_TOKENS`. Fetching through a vendor
   (not local `fetch`) avoids SSRF on the host.
 - The Pluto prompts say only "web search and fetch", so keep the tool names `web_search` and
@@ -58,6 +63,10 @@ Brave) instead of Anthropic's server-side `web_search`/`web_fetch`, or when Mike
   (markdown); extract `results[]` of `{url, title, publish_date, excerpts[], full_content,
   acquired_at}` plus top-level `errors[]`/`warnings[]`. Record real responses into the scoping dir
   before writing a spec, and build test stubs from them.
+- Map defensively: `title`/`publish_date` can be null, `excerpts` empty, `full_content` null or
+  empty (fall back to joined excerpts). Match an extract's `errors[]` entry to the requested URL
+  before falling back to `results[0]`, and drop search hits with an empty `url` (they are useless
+  to the model and pollute the retrieved-URL set).
 - Error semantics: an unfetchable URL is HTTP 200 with `results: []` and an `errors[]` entry
   `{url, error_type, http_status_code, content}`, so check `errors[]`, not only the status. A bad key
   is HTTP 401 `{"code":16,"message":"Invalid API key …"}`. Treat 401/402/403 as a credential

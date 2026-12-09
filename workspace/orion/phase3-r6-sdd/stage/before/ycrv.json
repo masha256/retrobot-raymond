@@ -1,0 +1,441 @@
+{
+  "asset": "ycrv",
+  "day": "2026-12-08",
+  "windowDays": 91,
+  "price": 0.06757827856985013,
+  "marketCap": 4693532.470272313,
+  "fdv": 4863135.892407851,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-12-08",
+    "windowDays": 91,
+    "category": "liquid_locker",
+    "scope": "complete",
+    "revenue": {
+      "annualized": 687058.25234088,
+      "growth": {
+        "current": 171293.9752411509,
+        "prior": 147300.96229080705,
+        "change": 0.1628842919775091,
+        "annualized": 0.8317499912090136
+      },
+      "growthExNew": null,
+      "excludedFromExNew": [],
+      "provisional": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "fees_rev",
+          "label": "veCRV fees Yearn's voter sends the splitter (crvUSD)",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 687058.25234088,
+          "windowSum": 171293.9752411509,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 91,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 171293.9752411509,
+            "prior": 147300.96229080705,
+            "change": 0.1628842919775091,
+            "annualized": 0.8317499912090136
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": 0,
+      "measuredAnnualized": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "grossProfit": {
+      "annualized": 687058.25234088,
+      "growth": {
+        "current": 171293.9752411509,
+        "prior": 147300.96229080705,
+        "change": 0.1628842919775091,
+        "annualized": 0.8317499912090136
+      }
+    },
+    "holders": {
+      "annualized": 498652.5634905926,
+      "growth": {
+        "current": 124321.59802094227,
+        "prior": 111905.94740885809,
+        "change": 0.11094719181208945,
+        "annualized": 0.5250208714871352
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "ybs_payout",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "derived",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 498652.5634905926,
+          "growth": {
+            "current": 124321.59802094227,
+            "prior": 111905.94740885809,
+            "change": 0.11094719181208945,
+            "annualized": 0.5250208714871352
+          },
+          "apportion": {
+            "by": "flow_usd.yearn_gross_fees",
+            "total": "flow_usd.yearn_gross",
+            "mix": 0.2932776464165741,
+            "bySum": 171293.9752411509,
+            "totalSum": 584067.6142014706,
+            "formula": "apportion_by_mix@1"
+          },
+          "bucket": "cash",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "valuedPer": "recipients",
+          "captureRule": "programmatic",
+          "paidMetric": null,
+          "gross": 498652.5634905926,
+          "net": 498652.5634905926,
+          "yield": 0.11735373756687643
+        }
+      ],
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "annualized": 498652.5634905926
+        }
+      }
+    },
+    "protocol": {
+      "annualized": 188515.83141447374,
+      "growth": {
+        "current": 46999.83742114277,
+        "prior": 44723.21500354887,
+        "change": 0.05090471285244713,
+        "annualized": 0.22036661526015933
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "treasury",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "derived",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 188515.83141447374,
+          "growth": {
+            "current": 46999.83742114277,
+            "prior": 44723.21500354887,
+            "change": 0.05090471285244713,
+            "annualized": 0.22036661526015933
+          },
+          "apportion": {
+            "by": "flow_usd.yearn_gross_fees",
+            "total": "flow_usd.yearn_gross",
+            "mix": 0.2932776464165741,
+            "bySum": 171293.9752411509,
+            "totalSum": 584067.6142014706,
+            "formula": "apportion_by_mix@1"
+          }
+        }
+      ]
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": -110.14256418633158,
+      "pct": -0.00016031037224436827,
+      "basis": "grossProfit"
+    },
+    "belowLine": {
+      "toHolders": 1201622.1406452355,
+      "toProtocol": 454273.80399709876,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "incentives_to_holders",
+          "label": null,
+          "to": "holders",
+          "method": "derived",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 1201622.1406452355,
+          "growth": {
+            "current": 299582.50629785325,
+            "prior": 269664.03849421313,
+            "change": 0.11094719181208945,
+            "annualized": 0.5250208714871352
+          },
+          "bucket": "cash",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "captureRule": "programmatic",
+          "note": "auctioned third-party vote incentives (Yearn FeeBurner)",
+          "apportion": {
+            "by": "flow_usd.yearn_gross_incentives",
+            "total": "flow_usd.yearn_gross",
+            "mix": 0.7067223535834258,
+            "bySum": 412773.6389603197,
+            "totalSum": 584067.6142014706,
+            "formula": "apportion_by_mix@1"
+          }
+        },
+        {
+          "id": "incentives_to_protocol",
+          "label": null,
+          "to": "protocol",
+          "method": "derived",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 454273.80399709876,
+          "growth": {
+            "current": 113257.30455818078,
+            "prior": 107771.24050644804,
+            "change": 0.05090471285244691,
+            "annualized": 0.22036661526015844
+          },
+          "bucket": null,
+          "haircut": null,
+          "recipientBase": null,
+          "captureRule": null,
+          "note": "auctioned third-party vote incentives (Yearn FeeBurner)",
+          "apportion": {
+            "by": "flow_usd.yearn_gross_incentives",
+            "total": "flow_usd.yearn_gross",
+            "mix": 0.7067223535834258,
+            "bySum": 412773.6389603197,
+            "totalSum": 584067.6142014706,
+            "formula": "apportion_by_mix@1"
+          }
+        }
+      ]
+    },
+    "holderFlow": {
+      "gross": 1700274.7041358282,
+      "net": 1700274.7041358282,
+      "netOfDilution": 1700274.7041358282,
+      "growth": {
+        "current": 423904.10431879555,
+        "prior": 381569.98590307124,
+        "change": 0.11094719181208945,
+        "annualized": 0.5250208714871352
+      },
+      "byBucket": {
+        "burn": null,
+        "hold": null,
+        "cash": {
+          "gross": 1700274.7041358282,
+          "net": 1700274.7041358282,
+          "yield": 0.4001455242183244,
+          "fromRevenue": 498652.5634905926,
+          "fromBelowLine": 1201622.1406452355
+        }
+      },
+      "fromRevenue": 498652.5634905926,
+      "fromBelowLine": 1201622.1406452355,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "ybs_payout",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "cash",
+          "method": "derived",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.fees",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "gross": 498652.5634905926,
+          "net": 498652.5634905926,
+          "yield": 0.11735373756687643,
+          "growth": {
+            "current": 124321.59802094227,
+            "prior": 111905.94740885809,
+            "change": 0.11094719181208945,
+            "annualized": 0.5250208714871352
+          }
+        },
+        {
+          "id": "incentives_to_holders",
+          "section": "below_line",
+          "fromBelowLine": true,
+          "bucket": "cash",
+          "method": "derived",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.fees",
+          "haircut": 0,
+          "recipientBase": "staked",
+          "gross": 1201622.1406452355,
+          "net": 1201622.1406452355,
+          "yield": 0.28279178665144794,
+          "growth": {
+            "current": 299582.50629785325,
+            "prior": 269664.03849421313,
+            "change": 0.11094719181208945,
+            "annualized": 0.5250208714871352
+          }
+        }
+      ]
+    },
+    "volume": {
+      "metrics": [
+        "flow_usd.yearn_gross"
+      ],
+      "annualized": 2342688.782236668,
+      "growth": {
+        "current": 584067.6142014706,
+        "prior": 534006.9345158231,
+        "change": 0.09374537379563597,
+        "annualized": 0.4324931941263539
+      }
+    },
+    "dilution": {
+      "pct": 0,
+      "tokensPerYear": 0,
+      "emissionsPerYear": 0,
+      "releases": [],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": 1,
+      "payoutRatio": 0.7257791632538153,
+      "payoutRatioBasis": "grossProfit"
+    },
+    "multiples": {
+      "mcapToRevenue": 6.831345747294283,
+      "mcapToGrossProfit": 6.831345747294283,
+      "mcapToHolderFlow": {
+        "burn": null,
+        "hold": null,
+        "cash": 2.7604553892706534,
+        "total": 2.7604553892706534
+      }
+    },
+    "yields": {
+      "cash": 0.4001455242183244,
+      "buyback": 0,
+      "shareholder": 0.4001455242183244,
+      "dilution": 0,
+      "netShareholder": 0.4001455242183244,
+      "multiple": 2.4990908044104163,
+      "pegTrailing": 0.047599837266120056
+    },
+    "perToken": {
+      "revenue": 0.009892381540872252,
+      "grossProfit": 0.009892381540872252,
+      "holderFlow": {
+        "total": 0.024480844295659908,
+        "netOfDilution": 0.024480844295659908,
+        "byBucket": {
+          "burn": null,
+          "hold": null,
+          "cash": 0.024480844295659908
+        }
+      },
+      "dilution": 0,
+      "circulatingSupply": 69453270.63075443,
+      "totalSupply": 71963003.42840527,
+      "supplyAsOf": "2026-12-09T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 0.00954738156564605,
+        "grossProfit": 0.00954738156564605,
+        "holderFlow": {
+          "total": 0.023627067008499744,
+          "netOfDilution": 0.023627067008499744,
+          "byBucket": {
+            "burn": null,
+            "hold": null,
+            "cash": 0.023627067008499744
+          }
+        },
+        "dilution": 0
+      }
+    },
+    "priceBasis": {
+      "price": 0.06757827856985013,
+      "metric": "price_usd",
+      "sourceType": "contract_state",
+      "source": "contract_state:price.token",
+      "day": "2026-12-08",
+      "asOf": "2026-12-09T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [
+      {
+        "id": "gross_by_sender",
+        "type": "sum",
+        "status": "ok",
+        "lhs": 0,
+        "rhs": 0,
+        "gapPct": 0,
+        "tolerancePct": 0.000001,
+        "evaluatedAt": "2026-12-09T02:48:45.037Z"
+      },
+      {
+        "id": "splitter",
+        "type": "sum",
+        "status": "ok",
+        "lhs": 0,
+        "rhs": 0,
+        "gapPct": 0,
+        "tolerancePct": 2,
+        "evaluatedAt": "2026-12-09T02:48:45.037Z"
+      }
+    ],
+    "provenance": {
+      "methods": {
+        "measured": 1,
+        "derived": 0,
+        "disclosed": 0
+      },
+      "thirdParty": [],
+      "sources": [
+        "log_scan:eip155:1"
+      ],
+      "basis": "observations"
+    },
+    "flags": []
+  },
+  "notes": [
+    "yields are per token of each flow's recipients (staked or locked supply), i.e. to a holder in every flow's base"
+  ]
+}

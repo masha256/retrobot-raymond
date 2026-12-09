@@ -26,7 +26,6 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   (1000 lamports) but DfXyg has ~1.5M sigs/day: useless. Details: workspace/orion/phase3-proof/r6/investigate/findings.md.
   Orion's measure (Mike's pick): SOL part x P_SOL + ΔHDyBe6 + forwards to the two USDC ATAs (counts direct USDC fees,
   ~+8% vs DL), ~15-50 extra calls/day; the USDC payouts are treated as revenue, not cost.
-- Mayhem also has a 2nd daily SweepFees (USDC, 8 recipient ATAs -> Gygj9 ATA 65J3zU...): ~$0.3-1k/day, ~1.2% of SOL leg.
 - Terminal's USDC-leg guard: direct residual = ΔHDyBe6 - swap USDC in + forwards out must be >= 0 and <= a cap. A swap
   just before midnight forwarded just after lands in day d's residual: look 120 s past B(d+1) for forwards and add their
   swaps to day d's GUARD set only. Consequence: a run before ~00:03Z can't measure yesterday (needs that window final).

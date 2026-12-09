@@ -68,7 +68,8 @@ fences. Reads are append-only and supersede per date. Every step is idempotent p
    `DEFAULT_CONFIG.agent` is `{}`, so `pluto init` writes an empty block and later default changes
    still reach existing installs. Read the agent settings through `effectiveAgentConfig`. The
    `agent` block of `pluto.config.defaults.json` IS pinned to `DEFAULT_AGENT_CONFIG` by
-   `tests/config/agent.test.ts`, so change both together. Likewise a new `.env` key must be added to
+   `tests/config/agent.test.ts`, so change both together. `README.md`'s agent section also lists the
+   budgets by value and no test pins it, so update it in the same change or in that plan's docs task. Likewise a new `.env` key must be added to
    `scripts/provision/files/env.template` AND the exact key list in
    `scripts/provision/test/test_host_files.py`, or the provision suite fails.
 9. Reports up to the cutover were written by Gordon's harness and reflect the code deployed then.
@@ -98,11 +99,11 @@ fences. Reads are append-only and supersede per date. Every step is idempotent p
    previews a context the real run never sends. The inertia snapshot is still today's under
    `--force`; that is harmless when Pluto re-reads its own day, not when shadowing another agent's
    (see 10).
-12. The in-process system prompts are `agent/prompts/regime.md` and `agent/prompts/asset.md`. The
-   These are the only copies of the regime labels, the score semantics and the catalyst rubric, and
-      `tests/agent/prompts.test.ts` pins the rubric text. Edit the rubric there and in that test together.
-   that tells the harness to use the CLI, files or schema paths is reworded in the prompts, because
-   the run supplies the symbol and date and submits through a tool.
+12. The in-process system prompts are `agent/prompts/regime.md` and `agent/prompts/asset.md`. They are
+   the only copies of the regime labels, the score semantics and the catalyst rubric, and
+   `tests/agent/prompts.test.ts` pins the rubric text, so edit the rubric there and in that test together.
+   They never tell the model to use the CLI, files or schema paths: the run supplies the symbol and
+   date and the model submits through a tool.
 13. Agent-layer tests drive a scripted `ModelClient` (`tests/agent/scripted.ts`: `textMsg`,
    `toolUseMsg`, `searchMsg`, `fetchMsg`, `usage`). Extend those builders rather than hand-rolling
    message shapes; the builders match the SDK types. In a fake-timer test of the real client,
@@ -137,8 +138,12 @@ fences. Reads are append-only and supersede per date. Every step is idempotent p
    - `python3 -m unittest discover -s scripts/provision/test -p 'test_*.py'`, for `pluto-remote` and
      the host files;
    - `SHELLCHECK=<bin> bash scripts/provision/test/run.sh`, for the provisioning dry runs.
-   shellcheck comes from `pip install shellcheck-py` in a `$TMPDIR` venv. A run without it counts as
-   a FAIL, not a valid baseline. `build.sh` runs vitest, typecheck and the Python tests; run the
+   shellcheck comes from `pip install shellcheck-py` in a `$TMPDIR` venv, or the static release
+   tarball (`github.com/koalaman/shellcheck/releases`, `shellcheck-vX.Y.Z.linux.x86_64.tar.xz`) copied
+   to `~/.local/bin`, which survives scratch pruning. A run without it counts as a FAIL, not a valid
+   baseline. A newer shellcheck can flag info-level findings (e.g. SC2317 in trap handlers) in files
+   the branch never touches: confirm with `git diff --name-only <base>..HEAD` and ledger it as
+   pre-existing in the SDD global constraints so reviewers don't chase it. `build.sh` runs vitest, typecheck and the Python tests; run the
    shell harnesses yourself. Python 3.12 and later's `unittest discover` exits 5 when it finds no
    tests. So an existing `scripts/provision/test/` holding no `test_*.py` fails the build. That is
    intended, because it means tests were lost. A harness fixture repo needs a trivial `test_ok.py`.

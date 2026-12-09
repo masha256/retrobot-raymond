@@ -1,0 +1,346 @@
+{
+  "asset": "vvv",
+  "day": "2026-12-08",
+  "windowDays": 91,
+  "price": 22.52701095842137,
+  "marketCap": 1118959281.7083693,
+  "fdv": 1832111133.4758909,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-12-08",
+    "windowDays": 91,
+    "category": "ai_platform",
+    "scope": "complete",
+    "revenue": {
+      "annualized": 200000000,
+      "growth": {
+        "current": 200000000,
+        "prior": 150000000,
+        "change": 0.33333333333333326,
+        "annualized": 11.949693351083798,
+        "note": "between the two latest disclosures"
+      },
+      "growthExNew": null,
+      "excludedFromExNew": [],
+      "provisional": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "business",
+          "label": "disclosed business revenue (annual run rate)",
+          "method": "disclosed",
+          "sourceTypes": [
+            "disclosure"
+          ],
+          "priceBasis": null,
+          "annualized": 200000000,
+          "windowSum": null,
+          "settlement": null,
+          "started": null,
+          "daysMeasured": null,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": 200000000,
+            "prior": 150000000,
+            "change": 0.33333333333333326,
+            "annualized": 11.949693351083798,
+            "note": "between the two latest disclosures"
+          },
+          "disclosedGrowth": {
+            "annualized": 11.949693351083798,
+            "gapDays": 41,
+            "latestAgeDays": 15,
+            "flags": [
+              "the two latest disclosures are 41 days apart (< 90): a noisy rate"
+            ]
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": null,
+      "measuredAnnualized": 0,
+      "notMeasured": [
+        "compute"
+      ],
+      "lines": [
+        {
+          "id": "compute",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "not_measured",
+          "sourceTypes": [],
+          "priceBasis": null,
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "not measured"
+          },
+          "notMeasured": "compute costs: not disclosed by Venice",
+          "to": "other"
+        }
+      ]
+    },
+    "grossProfit": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "cost of revenue not measured"
+      }
+    },
+    "holders": {
+      "annualized": 13472735.705053214,
+      "growth": {
+        "current": 3358956.025095459,
+        "prior": 1717562.1636072113,
+        "change": 0.9556532486958169,
+        "annualized": 13.735620371500394
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "burn",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "annualized": 13472735.705053214,
+          "growth": {
+            "current": 3358956.025095459,
+            "prior": 1717562.1636072113,
+            "change": 0.9556532486958169,
+            "annualized": 13.735620371500394
+          },
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "discretionary",
+          "paidMetric": null,
+          "gross": 13472735.705053214,
+          "net": 13472735.705053214,
+          "yield": 0.007353667285178639
+        }
+      ],
+      "byBucket": {
+        "burn": {
+          "annualized": 13472735.705053214
+        },
+        "hold": null,
+        "cash": null
+      }
+    },
+    "protocol": {
+      "annualized": 186527264.2949468,
+      "growth": {
+        "current": null,
+        "prior": null,
+        "change": null,
+        "annualized": null,
+        "note": "a disclosed level less daily flows"
+      },
+      "remainder": true,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "remainder",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "derived",
+          "sourceTypes": [],
+          "priceBasis": "hourly",
+          "annualized": 186527264.2949468,
+          "growth": {
+            "current": null,
+            "prior": null,
+            "change": null,
+            "annualized": null,
+            "note": "a disclosed level less daily flows"
+          },
+          "note": "revenue less holders and the other uses, before the costs not measured"
+        }
+      ]
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": 0,
+      "pct": 0,
+      "basis": "revenue"
+    },
+    "belowLine": {
+      "toHolders": 0,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "holderFlow": {
+      "gross": 13472735.705053214,
+      "net": 13472735.705053214,
+      "netOfDilution": -31581286.21178953,
+      "growth": {
+        "current": 3358956.025095459,
+        "prior": 1717562.1636072113,
+        "change": 0.9556532486958169,
+        "annualized": 13.735620371500394
+      },
+      "byBucket": {
+        "burn": {
+          "gross": 13472735.705053214,
+          "net": 13472735.705053214,
+          "yield": 0.007353667285178639,
+          "fromRevenue": 13472735.705053214,
+          "fromBelowLine": 0
+        },
+        "hold": null,
+        "cash": null
+      },
+      "fromRevenue": 13472735.705053214,
+      "fromBelowLine": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "burn",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "measured",
+          "sourceTypes": [
+            "log_scan"
+          ],
+          "priceBasis": "hourly",
+          "metric": "flow_usd.burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 13472735.705053214,
+          "net": 13472735.705053214,
+          "yield": 0.007353667285178639,
+          "growth": {
+            "current": 3358956.025095459,
+            "prior": 1717562.1636072113,
+            "change": 0.9556532486958169,
+            "annualized": 13.735620371500394
+          }
+        }
+      ]
+    },
+    "volume": null,
+    "dilution": {
+      "pct": 0.02459131495553221,
+      "tokensPerYear": 2000000,
+      "emissionsPerYear": 2000000,
+      "releases": [],
+      "supply": null
+    },
+    "ratios": {
+      "takeRate": null,
+      "payoutRatio": 0.06736367852526606,
+      "payoutRatioBasis": "revenue"
+    },
+    "multiples": {
+      "mcapToRevenue": 5.594796408541846,
+      "mcapToGrossProfit": null,
+      "mcapToHolderFlow": {
+        "burn": 83.05360590490034,
+        "hold": null,
+        "cash": null,
+        "total": 83.05360590490034
+      }
+    },
+    "yields": {
+      "cash": 0,
+      "buyback": 0.007353667285178639,
+      "shareholder": 0.007353667285178639,
+      "dilution": 0.02459131495553221,
+      "netShareholder": -0.01723764767035357,
+      "multiple": 135.9865712194385,
+      "pegTrailing": 0.09900286084026663
+    },
+    "perToken": {
+      "revenue": 4.026421930926439,
+      "grossProfit": null,
+      "holderFlow": {
+        "total": 0.2712345925620097,
+        "netOfDilution": -0.6357979170500707,
+        "byBucket": {
+          "burn": 0.2712345925620097,
+          "hold": null,
+          "cash": null
+        }
+      },
+      "dilution": 0.9070325096120804,
+      "circulatingSupply": 49671893.16743613,
+      "totalSupply": 81329526.44527324,
+      "supplyAsOf": "2026-12-09T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": 2.459131495553221,
+        "grossProfit": null,
+        "holderFlow": {
+          "total": 0.16565614351780394,
+          "netOfDilution": -0.3883126779674615,
+          "byBucket": {
+            "burn": 0.16565614351780394,
+            "hold": null,
+            "cash": null
+          }
+        },
+        "dilution": 0.5539688214852655
+      }
+    },
+    "priceBasis": {
+      "price": 22.52701095842137,
+      "metric": "price_usd",
+      "sourceType": "contract_state",
+      "source": "contract_state:price.token",
+      "day": "2026-12-08",
+      "asOf": "2026-12-09T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [],
+    "provenance": {
+      "methods": {
+        "measured": 0,
+        "derived": 0,
+        "disclosed": 1
+      },
+      "thirdParty": [],
+      "sources": [
+        "disclosure:manual",
+        "log_scan:eip155:8453"
+      ],
+      "basis": "observations"
+    },
+    "flags": [
+      "cost of revenue not measured: compute",
+      "payout ratio on revenue: cost of revenue not measured",
+      "disclosed revenue: the two latest disclosures are 41 days apart (< 90): a noisy rate"
+    ]
+  },
+  "notes": []
+}

@@ -32,6 +32,16 @@
 - **The soak check:** if the `orion-stage-soak` cron is paused or delivers to a stale thread, run `scripts/orion-stage-soak.py` yourself after the first stage nightly on the new tag. The script is in the profile, `~/.hermes/profiles/raymond/scripts/orion-stage-soak.py`, not in the repo. It can run for more than 10 minutes, so run it in the background. Run it as soon as the nightly is done; don't wait for Mike to ask.
 - **Root-installed parts:** a new orion-remote needs Mike to re-run `orion-host.sh` from a fixed `git archive` snapshot of the tag. The release soaks without it; only the new verb's stage test waits.
 
+## Re-measuring a metric on a prod copy, and `data purge --until`
+- **The copy's config is a snapshot.** `prod_copy.py` copies `assets/*.yaml` into `$P/new/assets/` at copy time. After a later code fix adds params, copy the new `assets/<a>.yaml` in before re-fetching, or the config check refuses the new params (`invalid_asset_config`).
+- **Purging a still-configured metric on a copy takes three preconditions, in this order:**
+  1. Resolve its open anomalies first (`data resolve <id> --note ...` locally), or the purge refuses with `purge_open_anomaly`.
+  2. Pass `--source-type <its type>`. Check the type in `observations.source_type`; e.g. PUMP Terminal is `contract_state` and Mayhem is `log_scan`.
+  3. Pass `--until <day>`. Check the dry run's count before `--yes`.
+- **`--until` has no lower bound.** It deletes every row of that metric and source up to the day. On stage or prod that is the line's whole history, so there it is used only for a planned purge.
+- **To redo one stored day on an env**, use `reject <obs_id>`, then a backfill over that day. This path is untested; try it on stage first.
+- **Count a `--backfill-days n` window from the run date.** A run on day X with n=7 covers X-7..X-1, so it misses the first day of a window that ended earlier.
+
 ## The orion-host.sh handoff (give the whole block up front)
 - **Take the run command from `platform-provisioning.md`, "Canonical venus RE-RUN".** Never take it from `docs/ops/deploy.md` or the provisioning README, which still show the old per-IP `--ssh-from` flags and the deploy-key flags.
 - **Leave the deploy-key flags off a re-run.** With them on, Mike has to produce key files for a re-run that doesn't need them. Pass them only to change a key; see `platform-provisioning.md`, "Deploy keys".

@@ -1,0 +1,99 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 890,
+  "outcome": "ok",
+  "startedAt": "2026-12-09T03:11:47.585Z",
+  "endedAt": "2026-12-09T03:30:52.145Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.mayhem_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.mayhem_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": []
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 45903.79023736449,
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36897
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 57784.84716137079,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36898
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 51415.98642522627,
+      "observedAt": "2026-12-03T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36899
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 49835.838855298876,
+      "observedAt": "2026-12-04T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36900
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 59228.72035836038,
+      "observedAt": "2026-12-05T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36901
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 42949.33236790677,
+      "observedAt": "2026-12-06T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36902
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 37311.60004458107,
+      "observedAt": "2026-12-07T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36903
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 52129.849024339455,
+      "observedAt": "2026-12-08T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36904
+    },
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 58538.66705598618,
+      "observedAt": "2026-12-09T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36905
+    }
+  ],
+  "anomalies": [],
+  "watch": []
+}

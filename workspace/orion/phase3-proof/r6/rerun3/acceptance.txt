@@ -1,0 +1,36 @@
+DEV-ONLY R6 acceptance 2026-12-01..2026-12-07: PUMP's six lines vs the scoping figures and DefiLlama's children (DEV-REF); every gap is reported, never failed
+day              curve     ps_sol    ps_usdc     mayhem   terminal        app       orion   defillama  coverage        burn      halves    burn/h  note
+2026-12-01     651,610    220,282      4,597     57,785     36,296    144,579   1,115,149   1,223,159     91.2%     506,535     436,750   +15.98%
+2026-12-02     543,383    190,639      3,559     51,416     44,028    146,545     979,570   1,061,827     92.3%     439,712     364,854   +20.52%
+2026-12-03     501,846    216,387     14,418     49,836     44,158    179,165   1,005,810   1,182,800     85.0%     464,600     371,669   +25.00%
+2026-12-04     468,148    170,838     19,423     59,229     37,227    206,327     961,193     953,145    100.8%     405,128     340,674   +18.92%
+2026-12-05     384,834    149,128     23,217     42,949     34,311    169,613     804,052     915,079     87.9%     366,280     291,062   +25.84%
+2026-12-06     411,846    144,213      9,986     37,312     33,382    140,518     777,257     930,810     83.5%     394,851     296,200   +33.31%
+2026-12-07     479,834    162,804     10,821     52,130     42,861    145,343     893,793   1,049,457     85.2%     451,604     342,789   +31.74%
+
+vs DefiLlama's children (DEV-REF, USD):
+  2026-12-01: PumpSwap 224,879 vs 219,634 (+2.39%); Terminal 36,296 vs 33,140 (+9.52%); curve+mayhem+app 853,974 vs pump.fun+Mobile App 970,385 (-12.00%)
+  2026-12-02: PumpSwap 194,198 vs 194,868 (-0.34%); Terminal 44,028 vs 37,755 (+16.62%); curve+mayhem+app 741,344 vs pump.fun+Mobile App 829,204 (-10.60%)
+  2026-12-03: PumpSwap 230,805 vs 234,796 (-1.70%); Terminal 44,158 vs 42,998 (+2.70%); curve+mayhem+app 730,847 vs pump.fun+Mobile App 905,006 (-19.24%)
+  2026-12-04: PumpSwap 190,262 vs 163,117 (+16.64%); Terminal 37,227 vs 31,483 (+18.24%); curve+mayhem+app 733,704 vs pump.fun+Mobile App 758,545 (-3.27%)
+  2026-12-05: PumpSwap 172,346 vs 167,302 (+3.01%); Terminal 34,311 vs 34,203 (+0.31%); curve+mayhem+app 597,396 vs pump.fun+Mobile App 713,574 (-16.28%)
+  2026-12-06: PumpSwap 154,199 vs 159,328 (-3.22%); Terminal 33,382 vs 32,895 (+1.48%); curve+mayhem+app 589,677 vs pump.fun+Mobile App 738,587 (-20.16%)
+  2026-12-07: PumpSwap 173,625 vs 173,817 (-0.11%); Terminal 42,861 vs 40,007 (+7.13%); curve+mayhem+app 677,307 vs pump.fun+Mobile App 835,633 (-18.95%)
+
+Terminal split (R31: SOL part at the day's price + USDC leg at par; DefiLlama's Terminal counts SOL balances only):
+  2026-12-01: SOL part -2,989 + USDC leg 39,284 = 36,296
+  2026-12-02: SOL part -7,873 + USDC leg 51,902 = 44,028
+  2026-12-03: SOL part 10,686 + USDC leg 33,472 = 44,158
+  2026-12-04: SOL part 22,937 + USDC leg 14,290 = 37,227
+  2026-12-05: SOL part 24,945 + USDC leg 9,366 = 34,311
+  2026-12-06: SOL part 26,353 + USDC leg 7,028 = 33,382
+  2026-12-07: SOL part 32,120 + USDC leg 10,741 = 42,861
+
+vs the scoping figures (SOL for curve / mayhem / terminal, USDC for app):
+  2026-12-03: curve 7,405.217 vs 7,410.470 (-0.07%); mayhem 723.693 vs 723.693 (+0.00%, +0.00 ATA rents); pumpswap 230,805 vs scoping 230,000 (REFERENCE ONLY: AKJRX scan, misses USDC-only claims, R16)
+  2026-12-04: curve 7,204.399 vs 7,210.080 (-0.08%); mayhem 895.673 vs 895.673 (+0.00%, +0.00 ATA rents); terminal 352.985 vs 352.980 (+0.00%); pumpswap 190,262 vs scoping 194,300 (REFERENCE ONLY: AKJRX scan, misses USDC-only claims, R16)
+  2026-12-05: curve 6,844.875 vs 6,839.180 (+0.08%); mayhem 758.680 vs 758.680 (+0.00%, +0.00 ATA rents); terminal 443.687 vs 443.687 (+0.00%); app 169,613 vs 169,613 (+0.00%), sweeps 400 vs 400; pumpswap 172,346 vs scoping 174,300 (REFERENCE ONLY: AKJRX scan, misses USDC-only claims, R16)
+  2026-12-05: burn vs halves +25.84% (scoping 366,000 vs 292,000, +25.34%: an open item, spec 8.3)
+
+window 2026-12-01..2026-12-07 (7 days): curve 3,441,501, pumpswap_sol 1,254,291, pumpswap_usdc 86,023, mayhem 350,656, terminal 272,262, app 1,132,090; orion 6,536,824; on the 7 DefiLlama days 6,536,824 vs 7,316,278 = coverage 89.3%; burn 3,028,710 vs halves 2,443,997 (+23.92%)
+PASS: every line has every day of 2026-12-01..2026-12-07 from its started; the gaps above are reported, not judged

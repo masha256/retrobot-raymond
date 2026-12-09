@@ -1,0 +1,49 @@
+
+added 89 packages, and audited 90 packages in 5s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (2 moderate, 5 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   better-sqlite3@13.0.3 (install: node-gyp rebuild)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> orion@1.0.0 build
+> tsc -p tsconfig.build.json && node scripts/build/copy-migrations.mjs
+
+copied 8 migration(s) to dist/db/pg/migrations
+
+ RUN  v5.0.1 /home/hermes/.hermes/profiles/raymond/cache/scratch/orion-build-orion-2026.12.09.1
+
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+
+ Test Files  165 passed | 1 skipped (166)
+      Tests  2467 passed | 1 skipped (2468)
+   Start at  04:09:45
+   Duration  156.95s (tests 75%, import 22%, transform 2%)
+
+    Isolate  166 workers spawned · ~105ms startup each (spawn + environment, per file)
+             at least ~8.61s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> orion@1.0.0 typecheck
+> tsc --noEmit
+
+tarball: /home/hermes/orion-releases/orion-2026.12.09.1.tgz
+sha256:  a49e007db0a153a201c2bd26aa786bd8fdd753e9ba5b0dc079f6a45a3cfd4940
+RELEASE: {"tag":"orion-2026.12.09.1","commit":"7687dcd0fac7def5df1694739afcf72a1bca6022","schema":8,"built_at":"2026-12-09T03:53:05Z","node":"v26.7.0"}
