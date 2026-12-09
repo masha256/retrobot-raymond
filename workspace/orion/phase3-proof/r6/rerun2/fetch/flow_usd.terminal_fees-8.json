@@ -1,0 +1,37 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 888,
+  "outcome": "ok",
+  "startedAt": "2026-12-09T02:29:07.495Z",
+  "endedAt": "2026-12-09T02:29:47.909Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.terminal_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.terminal_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": [
+        "flow_usd.terminal_fees: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07"
+      ]
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.terminal_fees",
+      "value": 36295.669322805945,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36895
+    }
+  ],
+  "anomalies": [],
+  "watch": []
+}

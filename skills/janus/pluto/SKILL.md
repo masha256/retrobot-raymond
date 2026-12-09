@@ -66,7 +66,11 @@ fences. Reads are append-only and supersede per date. Every step is idempotent p
    and has drifted from it. Treat `DEFAULT_CONFIG` in `src/config/schema.ts` as the truth. The
    agent defaults (model, effort, concurrency, per-run budgets) live in `DEFAULT_AGENT_CONFIG`.
    `DEFAULT_CONFIG.agent` is `{}`, so `pluto init` writes an empty block and later default changes
-   still reach existing installs. Read the agent settings through `effectiveAgentConfig`.
+   still reach existing installs. Read the agent settings through `effectiveAgentConfig`. The
+   `agent` block of `pluto.config.defaults.json` IS pinned to `DEFAULT_AGENT_CONFIG` by
+   `tests/config/agent.test.ts`, so change both together. Likewise a new `.env` key must be added to
+   `scripts/provision/files/env.template` AND the exact key list in
+   `scripts/provision/test/test_host_files.py`, or the provision suite fails.
 9. Reports up to the cutover were written by Gordon's harness and reflect the code deployed then.
    From the cutover on, the format is `src/report/render.ts`, pinned by `tests/fixtures/report/`.
 10. Proofs against live data: copy the live install into scratch with SQLite `.backup` plus the
@@ -121,6 +125,13 @@ fences. Reads are append-only and supersede per date. Every step is idempotent p
    safe file reads, the install/switch/rollback/load order, the mutating-verb flock and the deploy
    window, the ping and backup helpers (secret URLs only through curl's stdin config), the `.env`
    blank-key invariant, and bash `pipefail` traps.
+20. Planning a change that adds a dependency or a new default credential (e.g. a web provider):
+   inject it through `RunDepsInput`/`RunDeps` (and an optional `runProbe` parameter) as a factory,
+   and give the `tests/commands/run.test.ts` harness a null/no-op default. Why: a new default that
+   needs a key makes every existing test on the default config fail preflight; a harness default
+   keeps the 400+ existing tests unchanged and only the new tests use the production factory. Any
+   new error class that carries a numeric `status` must be matched by `name` in `describeApiError`
+   BEFORE the generic HTTP-status branch, which would otherwise claim it with the wrong detail.
 16. The suites outside vitest are:
    - `SHELLCHECK=<bin> bash scripts/release/test/run.sh`, for the release scripts;
    - `python3 -m unittest discover -s scripts/provision/test -p 'test_*.py'`, for `pluto-remote` and
@@ -238,7 +249,10 @@ Measured live behaviour (opus-5-5, 49 markets), the baseline to judge prod days 
   rather than calling it a judgement error.
 - Multi-day shadow proofs are driven by `~/.hermes/profiles/raymond/scripts/pluto-ret208-shadow-day.sh [N] [date]`
   (scratch under `workspace/pluto/ret208-shadow`; it aborts before touching anything if Gordon's run for the
-  day is missing), scheduled as one-shot crons after Gordon's 07:00 run.
+  day is missing), scheduled as one-shot crons after Gordon's 07:00 run. It hardcodes `S` (scratch dir) and
+  `WT` (the worktree it builds and runs); for a new branch run a copy with both repointed, never the original,
+  or it shadows the old branch's code. Gordon's install is frozen at the cutover, so shadow a pre-cutover
+  day (or the venus copy) and say which in the proof.
 
 ## Operating the venus install
 

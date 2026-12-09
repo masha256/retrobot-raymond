@@ -1,0 +1,70 @@
+{
+  "assetId": "pump",
+  "dryRun": false,
+  "fetchRunId": 889,
+  "outcome": "ok",
+  "startedAt": "2026-12-09T02:29:48.628Z",
+  "endedAt": "2026-12-09T02:33:41.869Z",
+  "sources": [
+    {
+      "sourceId": "adapter:pump.mayhem_fees_daily",
+      "status": "ok",
+      "error": null,
+      "metricsWritten": [
+        "flow_usd.mayhem_fees"
+      ],
+      "crossChecks": [],
+      "unlistedTransfers": [],
+      "conflicts": [],
+      "retiredObservationIds": [],
+      "notes": [
+        "flow_usd.mayhem_fees: not in the series, skipped: 6 days from 2026-12-02 to 2026-12-07"
+      ]
+    }
+  ],
+  "written": [
+    {
+      "metricKey": "flow_usd.mayhem_fees",
+      "value": 57296.01509237079,
+      "observedAt": "2026-12-02T00:00:00.000Z",
+      "periodDays": 1,
+      "source": "onchain",
+      "observationId": 36896
+    }
+  ],
+  "anomalies": [
+    {
+      "id": 156,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-01",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-01",
+        "noop_sweeps": 1,
+        "signatures": [
+          "QGfpb13nNyPeMoeyWC2exz5WNDuurYFZdZufBLTKfiMLvt3w6Gi8EZGTTpiSZCxRFYMyKUtYySJyzuYnkEgEat4"
+        ],
+        "note": "SweepFees txs that changed no lamports or WSOL of the reserved set: ignored (their tx fee is not a fee); they may carry Mayhem USDC fees, which R6 does not measure (R30)"
+      }
+    },
+    {
+      "id": 155,
+      "status": "open",
+      "kind": "cross_check_mismatch",
+      "metricKey": "flow_usd.mayhem_fees",
+      "dedupeKey": "pump:mayhem_noop_sweep:2026-12-08",
+      "severity": "advisory",
+      "detail": {
+        "day": "2026-12-08",
+        "noop_sweeps": 1,
+        "signatures": [
+          "64tFPyZRVc1sNyWRRbrX43BrZrdnzjshLwHpcphqykoVaoyNH7aQ7BjrSgkPU4pfaQ3wPMLATNJtkVtyPd7Dn326"
+        ],
+        "note": "SweepFees txs that changed no lamports or WSOL of the reserved set: ignored (their tx fee is not a fee); they may carry Mayhem USDC fees, which R6 does not measure (R30)"
+      }
+    }
+  ],
+  "watch": []
+}

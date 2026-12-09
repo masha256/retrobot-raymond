@@ -8,9 +8,14 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
 - Curve (0.95%, split 50/50 by Global `buyback_basis_points`): 8 BuybackVaults (fee program pfeeUx...) carry a lifetime
   `total_claimed`; Δ Σ(total_claimed + lamports) x 10000/bps = curve protocol fee (matched exact scan within 0.16%).
   Vault `total_claimed_token1` = WSOL; `token2` = raw-unit sum of every other mint (useless).
-- PumpSwap: claimer C1oVom... calls undocumented `ClaimProtocolFees` every ~5 min; scan its WSOL ATA AKJRX...,
-  sum events (WSOL+USDC), x2. Depth only from 2026-11-25 (recipient rotation).
-- Mayhem: one `SweepFees` tx at exactly 00:00:00Z into Gygj9... = previous day's fees (agent's trading wallet).
+- PumpSwap: claimer C1oVom... calls undocumented `ClaimProtocolFees` every ~5 min; scan EACH mint's own claim ATA
+  (WSOL -> AKJRX..., USDC -> AT8Sy...): USDC-only claim txs never touch the WSOL ATA, so one scan undercounts USDC.
+  Sum events per mint, x2. Depth only from 2026-11-25 (recipient rotation).
+- Mayhem: TWO `SweepFees` txs by agent Gygj9... in the first seconds after 00:00:00Z = previous day's fees: one moves
+  SOL out of the 8 reserved recipients (+ their WSOL), ~9 s later one moves their USDC ATAs -> Gygj9's USDC ATA
+  65J3zU... (no lamports, ~1.2% of the SOL leg). Orion counts both (SOL x P + USDC at par); a day needs exactly one
+  SOL-moving sweep, and agent SOL gain must equal reserved drop - tx fee (fail otherwise). A classifier that treats
+  "no lamports moved" as a no-op silently drops the USDC sweep: classify by every balance kind of the reserved set.
 - Terminal: J5XGH... balance + DoAsx... cashback + sweeps (to GKFwoa... / 78hoB...) MISSES J5's 4th outflow kind:
   hourly J5-signed SOL->USDC swaps (term9YPb Route + PumpSwap BuyExactQuoteInV2, pool Gf7sXM...) into J5's USDC ATA
   HDyBe6..., forwarded ~6 s later to 899bwz.. (owner E6HyA4, partner-style round payouts) / Y112Hn.. (owner EkEoyR, ~200
@@ -22,6 +27,11 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   Orion's measure (Mike's pick): SOL part x P_SOL + ΔHDyBe6 + forwards to the two USDC ATAs (counts direct USDC fees,
   ~+8% vs DL), ~15-50 extra calls/day; the USDC payouts are treated as revenue, not cost.
 - Mayhem also has a 2nd daily SweepFees (USDC, 8 recipient ATAs -> Gygj9 ATA 65J3zU...): ~$0.3-1k/day, ~1.2% of SOL leg.
+- Terminal's USDC-leg guard: direct residual = ΔHDyBe6 - swap USDC in + forwards out must be >= 0 and <= a cap. A swap
+  just before midnight forwarded just after lands in day d's residual: look 120 s past B(d+1) for forwards and add their
+  swaps to day d's GUARD set only. Consequence: a run before ~00:03Z can't measure yesterday (needs that window final).
+- Measured 7d (12-01..07) vs DefiLlama: six lines = 89.3% coverage; Terminal +7.8%; curve/mayhem/terminal/app match
+  hand-checked scoping to <=0.08%. Unread: USDC/other-quote curve fees, graduation, Perps.
 - J5 balance drill (sig list + 96-pt grid + bisection) found every J5 op for ~400 sig pages + 180-380 getTransaction/day;
   a single sequential getTransaction loop runs ~2.7/s (latency-bound): shard by index across processes sharing one
   flock throttle to reach the 8 req/s cap. Never `pkill -f <script>` from the terminal tool: it matches its own shell.
