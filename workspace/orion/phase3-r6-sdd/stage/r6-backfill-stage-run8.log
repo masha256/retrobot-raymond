@@ -1,0 +1,60 @@
+== 0 timing (stage) 07:03:23
+window ok (now 07:03 UTC (23:03 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+== 1 prices (sql-ro sol_hours, pump_hole) 07:03:23
+sol prices ok (24 chain hours on every day 2026-10-16..2026-12-09: no prices job needed)
+pump hole ok (2026-11-30T06:00:00Z already priced: no prices job needed)
+prices ok (SOL 24 chain hours on every day 2026-10-17..2026-12-09, 2026-10-16 24; PUMP 2026-11-30T06:00:00Z priced)
+== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 07:03:28
+plan ok (flow_usd.mayhem_fees: nothing missing 2026-10-17..2026-12-09, no job)
+plan ok (flow_usd.terminal_fees: nothing missing 2026-10-17..2026-12-09, no job)
+plan ok (flow_usd.pumpswap_fees_sol: nothing missing 2026-11-26..2026-12-09, no job)
+plan ok (flow_usd.pumpswap_fees_usdc: nothing missing 2026-11-26..2026-12-09, no job)
+plan ok (flow_usd.curve_fees: missing 2026-10-17..2026-11-17 (32); --backfill-days 7 14 21 28 35 42 49 54 (2026-10-17..2026-12-09, one job per ~7-day step, ruling R24; stored days are skipped)
+window ok (now 07:03 UTC (23:03 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 7: 1 day(s) x ~3000 calls at 8/s = ~0.1 h, ends ~2026-12-10 07:09 UTC)
+no pump backfill job queued or running
+queued job 1826150 (flow_usd.curve_fees --backfill-days 7 of 7..54, slot 2026-12-10T07:03:32.957Z); waiting (jobs every 60s, at most 240 polls)
+job 1826150 done (written: flow_usd.curve_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily
+      note: flow_usd.curve_fees: no new or revised day in 2026-12-03 to 2026-12-09
+      note: flow_usd.curve_fees: not in the series, skipped: 6 days from 2026-12-03 to 2026-12-08
+window ok (now 07:08 UTC (23:08 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 14: 1 day(s) x ~3000 calls at 8/s = ~0.1 h, ends ~2026-12-10 07:14 UTC)
+no pump backfill job queued or running
+queued job 1826331 (flow_usd.curve_fees --backfill-days 14 of 7..54, slot 2026-12-10T07:08:45.320Z); waiting (jobs every 60s, at most 240 polls)
+job 1826331 done (written: flow_usd.curve_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily
+      note: flow_usd.curve_fees: no new or revised day in 2026-11-26 to 2026-12-09
+      note: flow_usd.curve_fees: not in the series, skipped: 13 days from 2026-11-26 to 2026-12-08
+window ok (now 07:13 UTC (23:13 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 21: 1 day(s) x ~3000 calls at 8/s = ~0.1 h, ends ~2026-12-10 07:20 UTC)
+no pump backfill job queued or running
+queued job 1826530 (flow_usd.curve_fees --backfill-days 21 of 7..54, slot 2026-12-10T07:13:57.725Z); waiting (jobs every 60s, at most 240 polls)
+job 1826530 done (written: flow_usd.curve_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily
+      note: flow_usd.curve_fees: no new or revised day in 2026-11-19 to 2026-12-09
+      note: flow_usd.curve_fees: not in the series, skipped: 20 days from 2026-11-19 to 2026-12-08
+window ok (now 07:19 UTC (23:19 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 28: 7 day(s) x ~3000 calls at 8/s = ~0.7 h, ends ~2026-12-10 08:02 UTC)
+no pump backfill job queued or running
+queued job 1826711 (flow_usd.curve_fees --backfill-days 28 of 7..54, slot 2026-12-10T07:19:10.078Z); waiting (jobs every 60s, at most 240 polls)
+job 1826711 done (written: flow_usd.curve_fees 6)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
+      note: flow_usd.curve_fees: not in the series, skipped: 21 days from 2026-11-18 to 2026-12-08
+window ok (now 08:01 UTC (00:01 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 35: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-10 08:51 UTC)
+no pump backfill job queued or running
+queued job 1828242 (flow_usd.curve_fees --backfill-days 35 of 7..54, slot 2026-12-10T08:01:22.264Z); waiting (jobs every 60s, at most 240 polls)
+job 1828242 done (written: flow_usd.curve_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
+      note: flow_usd.curve_fees: not in the series, skipped: 27 days from 2026-11-12 to 2026-12-08
+window ok (now 08:50 UTC (00:50 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 42: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-10 09:40 UTC)
+no pump backfill job queued or running
+queued job 1830007 (flow_usd.curve_fees --backfill-days 42 of 7..54, slot 2026-12-10T08:50:45.515Z); waiting (jobs every 60s, at most 240 polls)
+STOP: backfill job 1830007 (flow_usd.curve_fees --backfill-days 42 of 7..54) failed: fetch_failed: adapter:pump.curve_fees_daily: flow_usd.curve_fees: adapter pump.curve_fees_daily: solana getTransaction at https://solana-mainnet.g.alchemy.com: https://solana-mainnet.g.alchemy.com: The operation was aborted due to timeout (this step stored none of its days; the completed steps are stored: fix the cause, then rerun this script, which queues the line again from 7 days)
