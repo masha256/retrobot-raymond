@@ -1,21 +1,22 @@
-risk_off, confidence 0.7: Still risk_off on day 34: equities bounced only 0.5%, ETF inflows stopped after one day, BTC closed at $47.3K, and a hawkish Fed hike, Nvidia's 10-Q and CPI all land in the next 36 hours.
+risk_off, confidence 0.55: Risk-off for a 35th day at lower confidence: Fed and CPI passed and ETF inflows hit $809M, but BTC is giving back the $50K rally as AI-funding stress and a firmer dollar hit risk.
 
 ```
 Symbol   Inertia   Δ 1d   Δ 7d  Cat/Tech/Macro
-AAPL        3.21  +0.23  -1.66           1/1/0
-AMZN        2.00  +0.37  -0.23           1/1/0
-PLTR       -0.06  +0.60  +1.05           1/1/0
-GMX        -6.20  -2.65  -4.80         -4/-3/0
-STRC       -6.71  -0.37  -3.01          0/-4/0
+AAPL        2.36  -0.54  -2.28          0/-1/0
+AMZN        1.24  -0.76  -1.52          -2/0/0
+PLTR        0.44  +0.50  +1.20           0/2/0
+GMX        -5.33  -0.25  -4.06          0/-3/0
+STRC       -6.29  +0.42  -2.47          1/-2/0
 …
-CRV       -22.85  -0.27  -1.16         -1/-9/0
-ETH       -22.88  +0.01  -5.48         -1/-8/0
-VIRTUAL   -24.17  -0.08  -1.58         0/-10/0
-SNDK      -24.37  -0.14  -0.56         -2/-8/0
-NVDA      -26.41  -0.27  -4.08         -3/-7/0
+DOGE      -22.49  -0.01  -1.00          0/-9/0
+SNDK      -23.99  +0.10  -0.07         -2/-7/0
+VIRTUAL   -24.25  -0.08  -1.42         0/-10/0
+OP        -25.65  -4.65  -7.01         -5/-9/0
+NVDA      -27.10  +0.43  -4.18        -2/-5/-1
 ```
 
 ```
 Symbol  Catalyst  Rationale
-GMX           -4  The window runs from the previous read (8 Dec, about 15:05 UTC) to today. One GMX-specific event falls inside it: GMX published an incident report on 8 Dec (X: https://x.com/GMX_IO/status/2130336259910533240; also covered by TokenPost https://www.tokenpost.com/news/technology/71325, Decentradge, TML and Gate/ChainCatcher at about 16:21 UTC). According to the report, on 5-6 Dec, 105 addresses exploited a timing gap between order execution and cancellation on GMX's Solana deployment, in the BTC/USD, ETH/USD and SOL/USD markets. Gross losses to the pools were $832,736. After $412,669 of fees the attackers paid, the net loss to LPs was $420,067. GMX says no private keys were compromised and no unauthorized transfers occurred. Its response: it paused the affected Solana markets and reopened them with market-order cancellation disabled. It sent 408,542 USDC (99% of the related treasury fees, which normally fund GT buybacks) to the affected pools. It froze the attackers' GT rewards and plans a GT airdrop to cover the rest. It delayed the 5 Dec GT-sale proceeds. The report also found a similar limit-order risk on the EVM deployments and added temporary execution safeguards there, which may delay some new limit orders. Contract upgrades and keeper latency work are promised. Why -4 and not the rubric's -6 ("confirmed exploit under 10% of TVL"): the loss is small, it sits on a satellite deployment, it was an arbitrage of order logic rather than a theft of funds, and it was largely made whole with fees on the same day. When unsure I take the lower level. It still counts as more than routine, because it is a confirmed loss of LP funds and the same class of risk was confirmed on the main EVM deployments. I did not find the deployment's TVL, so I cannot compute the loss as a share of TVL. Separately, I re-fetched the anonymous "high/critical" vulnerability thread (gov.gmx.io t/5297). It is unchanged: 2 posts and a referral to Immunefi. Nothing links it to this incident.
+VVV            4  New since the previous read (9 Dec, ~15:10 UTC): Venice announced on X (status 2130709373551038904) that it will halve VVV's annual issuance from 2M to 1M in three steps. The rate goes to 1.8M/yr on 5 Jan 2027, 1.5M on 5 Feb and 1M on 5 Mar. The Defiant, Bankless, Crypto Briefing, ChainCatcher/RootData and CoinMarketCal all reported it on 9-10 Dec. This changes the token's supply economics in a real way, not just a routine burn. At 1M/yr, issuance is ~83.3K VVV/month, so burns only need to grow ~1.5x to break even, against ~3x at today's 2M rate (Bankless). Venice has delivered every scheduled cut since May. Several things keep this below 5. It is announced, not yet shipped: Bankless found the staking contract still showing 2M/yr on Wednesday morning, and each step needs a multisig transaction. It also does not make VVV deflationary on its own, because November burns were ~54K VVV, short of even the new ~83K/month bar. And stakers carry the whole cost, with base yield falling from ~6% to ~3%, so staked supply could fall after 5 Jan. This sits between the rubric's 3-4 'burn increase' and 5 'shipped upgrade that changes economics'. Halving issuance is bigger than a typical burn increase, so I put it at the top of the minor band. Nothing else is new: the 26 Nov privacy allegations have had no follow-up, and the 7 Dec $535K burn was already scored.
+OP            -5  Window: 9 Dec read to 10 Dec. Catalyst -5 for a notable negative: OP Labs, the main developer of Optimism and the OP Stack, reportedly laid off about half its staff on 9 Dec. Sources: proofs engineer Paul Dowman on X ("Today Optimism laid off about half the company, including me"), a second confirmed departure (security researcher Maurelian), and coverage from The Block, CoinDesk (10 Dec), crypto.news, Crypto Briefing and PANews. OP Labs has not confirmed the headcount or explained the cuts. This is the second round in 2026, after about 20 of roughly 100 roles were cut in March (when CEO Jing Wang said the company had years of runway). CoinDesk links it to Coinbase's Base leaving the OP Stack in February. A reader would still cite this a month later. Halving the core developer's staff raises execution risk on the roadmap and suggests the business is shrinking, and the ZK-proof team that had just finished fast-withdrawal groundwork was among those hit. Why not -6: the figure is one engineer's estimate, there is no public dispute and no sign of insolvency, and Upgrade 22 still goes ahead (governance approval on 8 Dec, mainnet L1 migration 14 Dec, Lagoon 11 Jan 2027 per docs.optimism.io/notices/upgrade-22). Not new: the ZK dispute-game postponement after the EF's BN254 warning (already scored on 9 Dec; the 8 Dec governance update now says enabling it will need a new non-BN254 verifier and a fresh proposal) and the Superfluid OPx drain (about $950K, still no remediation plan). The Sepolia Lagoon activation today at 16:00 UTC is routine. Scored as the largest single item.
 ```

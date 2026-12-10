@@ -52,6 +52,22 @@ Parallel-provider shadow (2026-12-09, RET-281) baseline vs venus Anthropic tools
 vs 190/25, same wall time (~645 s), catalyst sign 33/49. A `fetch budget spent` tool result is
 `is_error` but not a web failure.
 
+Shadow day 2 (2026-12-10, RET-283, branch 8013931: one Parallel search per query, 8k excerpts) with
+a same-day `provider: anthropic` copy as the noise floor:
+- Catalyst sign vs venus: parallel 31/49, anthropic 34/49. Parallel vs anthropic: 27/49. The
+  run-to-run noise floor is wide.
+- Largest single-request context per asset run (median): parallel 50k, anthropic 92k, venus 122k.
+- Parallel bills one search per `queries` entry: 288 per day (101 calls), about $0.31 per day in
+  `fast` mode.
+- Anthropic server tools go over 150k context per request on about 6 runs a day (max 236k). Parallel
+  stayed under 146k.
+
+Macro pitfall: macro_alignment is scored only on a regime-change day. When venus flips the regime and
+the shadow, running about 45 minutes later, does not, macro sign agreement collapses on every copy
+(6/49 and 7/49 that day). A 49/49 macro criterion therefore fails on run-time skew plus a borderline
+regime call, not on the provider. Check the regime labels first, and check whether the control copy
+fails it too.
+
 ## Diagnosing catalyst disagreements
 
 When Mike asks why catalysts differ ("does provider X just have better information?"), answer
