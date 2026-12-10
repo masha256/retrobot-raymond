@@ -67,3 +67,28 @@ window ok (now 10:34 UTC (02:34 PST); next closed: RPC quiet window 05:00-06:30 
 fit ok (flow_usd.curve_fees --backfill-days 49: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-10 11:24 UTC)
 no pump backfill job queued or running
 queued job 1833740 (flow_usd.curve_fees --backfill-days 49 of 7..54, slot 2026-12-10T10:34:16.198Z); waiting (jobs every 60s, at most 240 polls)
+job 1833740 done (written: flow_usd.curve_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
+      note: flow_usd.curve_fees: not in the series, skipped: 41 days from 2026-10-29 to 2026-12-08
+window ok (now 11:21 UTC (03:21 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 54: 6 day(s) x ~3000 calls at 8/s = ~0.6 h, ends ~2026-12-10 11:59 UTC)
+no pump backfill job queued or running
+queued job 1835451 (flow_usd.curve_fees --backfill-days 54 of 7..54, slot 2026-12-10T11:21:36.167Z); waiting (jobs every 60s, at most 240 polls)
+job 1835451 done (written: flow_usd.curve_fees 5)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
+      note: flow_usd.curve_fees: not in the series, skipped: 48 days from 2026-10-22 to 2026-12-08
+plan ok (flow_usd.app_fees: missing 2026-10-20..2026-12-02 (44); --backfill-days 7 14 21 28 35 42 49 51 (2026-10-20..2026-12-09, one job per ~7-day step, ruling R24; stored days are skipped)
+window ok (now 11:55 UTC (03:55 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.app_fees --backfill-days 7: 1 day(s) x ~4500 calls at 8/s = ~0.2 h, ends ~2026-12-10 12:04 UTC)
+no pump backfill job queued or running
+queued job 1836676 (flow_usd.app_fees --backfill-days 7 of 7..51, slot 2026-12-10T11:55:34.831Z); waiting (jobs every 60s, at most 240 polls)
+job 1836676 done (written: flow_usd.app_fees 0)
+  PUMP fetch ok
+    ok       adapter:pump.app_fees_daily
+      note: flow_usd.app_fees: no new or revised day in 2026-12-03 to 2026-12-09
+      note: flow_usd.app_fees: not in the series, skipped: 6 days from 2026-12-03 to 2026-12-08
+    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
+window ok (now 11:56 UTC (03:56 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+STOP: flow_usd.app_fees --backfill-days 14: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, past the RPC quiet window 05:00-06:30 PT from 2026-12-10 13:00 UTC: rerun this script after 2026-12-10 14:30 UTC (the steps done are stored: the rerun queues them again from 7 days and they page signatures only)
