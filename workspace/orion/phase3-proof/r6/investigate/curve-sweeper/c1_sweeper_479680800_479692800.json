@@ -1,0 +1,4400 @@
+[
+ {
+  "sig": "4hDiCN82URxoWziMmgLtwVs2UopnFMNWMHBD5bEEzdUsbLRgwss3TYLUAMTjrjLwmVdSSX7bLDfjkawb7b3LavxB",
+  "slot": 479692757,
+  "time": "2026-12-10T06:07:01Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 62446283,
+    "token": 2,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "RACEyWiM2ztEZcJx2AHXU2eWjhxU57x3vXn92b39dLD"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 62446283,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -62446283
+  }
+ },
+ {
+  "sig": "3aRWV6z1qPG1j9zs2RYS2k2kwxYxBS85HwXDtCQz1qC6v6XaYQtuH2fceTbE5nzhwq3KAfkojHQJ6kbv3ZHAJgFZ",
+  "slot": 479692750,
+  "time": "2026-12-10T06:06:59Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 1,
+    "sol": 40847067,
+    "token": 2516,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump"
+   },
+   {
+    "index": 5,
+    "sol": 9887746,
+    "token": 1193,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 50734813,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -40847067,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -9887746
+  }
+ },
+ {
+  "sig": "2BC89TjHpYQwQ9Z5P5pG8goVVnsWCCQkgrzpFjkvVxSQsfvN5FkcTg1FWcieZqqT2hXCUB5RveVmtVcSEeA3zEyU",
+  "slot": 479692741,
+  "time": "2026-12-10T06:06:57Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 1,
+    "sol": 11239700,
+    "token": 443528,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 11239700,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -11239700
+  }
+ },
+ {
+  "sig": "4JTSEZnByr7oTyYKr1fFnbHmoUzqQLtgVnVejAL1kwUSpynUzBFwgKtwLeDXPosvjUAjeE2TgjXATKEfAhQhptzy",
+  "slot": 479692733,
+  "time": "2026-12-10T06:06:55Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 6038950,
+    "token": 1187,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL"
+   },
+   {
+    "index": 5,
+    "sol": 12556451,
+    "token": 767,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 18595401,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -6038950,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -12556451
+  }
+ },
+ {
+  "sig": "5cFkmmsqjqfsks6u2hLNdxKH24nE2LE7YyPReAsxhCk6PecvhstLzcV3mDvNRVhkP1dRoH3hWHYMj2ikZsEesWPv",
+  "slot": 479692723,
+  "time": "2026-12-10T06:06:53Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 1277619,
+    "token": 4014,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo"
+   },
+   {
+    "index": 2,
+    "sol": 775350,
+    "token": 683,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 2052969,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -1277619,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -775350
+  }
+ },
+ {
+  "sig": "2EvGigMePEnEHPp51SxECF9YhZXBSHzQ7v4jc8AukJigKpPPKkHfCsQBijnrtwZSvqBg5DmVahb1riWpPGoUE2Cs",
+  "slot": 479692715,
+  "time": "2026-12-10T06:06:52Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 11510311,
+    "token": 275172,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 1,
+    "sol": 30671892,
+    "token": 139544,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 2,
+    "sol": 25958926,
+    "token": 189171,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 3,
+    "sol": 12708063,
+    "token": 173762,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 4,
+    "sol": 30031180,
+    "token": 239473,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 5,
+    "sol": 0,
+    "token": 235261,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 6,
+    "sol": 25305484,
+    "token": 209020,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   },
+   {
+    "index": 7,
+    "sol": 125274,
+    "token": 424747,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 136311130,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -11510311,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -30671892,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -25958926,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -12708063,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -30031180,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -25305484,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -125274
+  }
+ },
+ {
+  "sig": "2WKusyDYMSdcjQLL3Rophnp4F3WzT9P5TEcd7TRjv1Fjt8YNv4k1VQeuCNWJHzPM1bprbGZEkR7aF2LTeN997ty3",
+  "slot": 479692705,
+  "time": "2026-12-10T06:06:50Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 19947509,
+    "token": 1227073,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX"
+   },
+   {
+    "index": 4,
+    "sol": 7897008,
+    "token": 204528,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX"
+   },
+   {
+    "index": 5,
+    "sol": 5100599,
+    "token": 300346,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX"
+   },
+   {
+    "index": 7,
+    "sol": 10334354,
+    "token": 482500,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 43279470,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -19947509,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -7897008,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -5100599,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -10334354
+  }
+ },
+ {
+  "sig": "3aNsNiqRztnThDUi2dYuxsvLdAxsMkqfi9dsyAL9PTQLp5SNQLz8nHZv6gKs9VNnpMRXZJsuPaWZbMGMAa7cou99",
+  "slot": 479692694,
+  "time": "2026-12-10T06:06:47Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 6437528,
+    "token": 2933,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 6437528,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -6437528
+  }
+ },
+ {
+  "sig": "2nnt8D7mtvzdQs9iRRW11fRHoTB7RaFMcY81nzXTZUXGNKKb7N3SsFPkU7y12wnc1YpEY1Vc1vB6Gy8b3iqeitub",
+  "slot": 479692685,
+  "time": "2026-12-10T06:06:45Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 23588939,
+    "token": 741,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 23588939,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -23588939
+  }
+ },
+ {
+  "sig": "2kCjSis7S3Pa4hsko8MEF2UGhJv7tsHYH427JL97nYGArcPJN2eo8LJGDG9goXLVHR852zqCg9JNDwLNsJi6XzPc",
+  "slot": 479692673,
+  "time": "2026-12-10T06:06:43Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 13322592,
+    "token": 2342346,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 1,
+    "sol": 3229941,
+    "token": 1690413,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 2,
+    "sol": 1267853,
+    "token": 651294,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 3,
+    "sol": 12789103,
+    "token": 492708,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 4,
+    "sol": 400344,
+    "token": 400329,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 5,
+    "sol": 7535070,
+    "token": 127200,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 6,
+    "sol": 14789972,
+    "token": 2058196,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 7,
+    "sol": 9446962,
+    "token": 578736,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 62781837,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -13322592,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -3229941,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -1267853,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -12789103,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -400344,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -7535070,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -14789972,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -9446962
+  }
+ },
+ {
+  "sig": "4ABvj1sCPgmxakai7ERxD6utvnH54RdHoH9EkS3duJMW7odzvLk1LoYZHZai6kvbNW1PQwgfZHteCy3qNdMznhWy",
+  "slot": 479692657,
+  "time": "2026-12-10T06:06:39Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 3361618674,
+    "token": 2025415873,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 1,
+    "sol": 1834589083,
+    "token": 688027155,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 2,
+    "sol": 1304398333,
+    "token": 470461158,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 3,
+    "sol": 1634967768,
+    "token": 393978802,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 4,
+    "sol": 1916624207,
+    "token": 452222572,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 5,
+    "sol": 1644463781,
+    "token": 541790860,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 6,
+    "sol": 1886761822,
+    "token": 509496835,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 7,
+    "sol": 1513855340,
+    "token": 672246425,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "9fGuRouYy1fH9F4pPjniVVxiLrAbxZa6PYtVPhTD2Nz1": 5753639680,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 15097279008,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -3361618674,
+   "HjQjngTDqoHE6aaGhUqfz9aQ7WZcBRjy5xB8PScLSr8i": -2025415873,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -1834589083,
+   "GAFuhgcd328SkkBYHpfadzmef9hTGAFRCi9QoCnsZQug": -688027155,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -1304398333,
+   "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY": -470461158,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -1634967768,
+   "6rVkF4HSgy1jrnC3HogfRgPHrq4CtLg5f11URpsC4i9D": -393978802,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -1916624207,
+   "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": -452222572,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -1644463781,
+   "CA7v8gHfbquYXyDnDx6QxWW8hmL1H7X6Y2RYDrGLnuck": -541790860,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -1886761822,
+   "CASRL2zkwDnppxEFQ4LgdwgR9pdz5Q8R8nEMKVZ9QoLp": -509496835,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -1513855340,
+   "qkYdTGRPHbWTWuBMz45bCiU6a23axRqf6sBHm9295WY": -672246425
+  }
+ },
+ {
+  "sig": "3tS8gyH4FhiSdJmYTh8yP9UiLftPWEG13ct2BCJrr2mz3nYHx8rNGDK1A1kZQEghfDYgGyoMgx9hBDup1K2tj5Gr",
+  "slot": 479690059,
+  "time": "2026-12-10T05:57:24Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 30005578,
+    "token": 533998,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP"
+   },
+   {
+    "index": 4,
+    "sol": 1811599,
+    "token": 28,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 31817177,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -30005578,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -1811599
+  }
+ },
+ {
+  "sig": "wX7wfwDXs9T4Wf4eDrV2Pi2TNQZtZe2imQZvesi6RYpE6AuuPpVJiFrkZq9tF5MnmkxQLn7Um7awJS1hnERXssP",
+  "slot": 479690051,
+  "time": "2026-12-10T05:57:22Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 6,
+    "sol": 0,
+    "token": 45746530,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000
+  }
+ },
+ {
+  "sig": "4aMcLBvEmy51B8b9ESp5pCp68eaBJU6XEc3zHkbwpMAoWAjgoY8APUEQXhH5Ebhf5QFQqLBUceBxvDMkLJLm5Dnf",
+  "slot": 479690045,
+  "time": "2026-12-10T05:57:21Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 2489938,
+    "token": 2942,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE"
+   },
+   {
+    "index": 1,
+    "sol": 5277463,
+    "token": 53,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE"
+   },
+   {
+    "index": 5,
+    "sol": 1005085,
+    "token": 3474,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE"
+   },
+   {
+    "index": 6,
+    "sol": 0,
+    "token": 54,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE"
+   },
+   {
+    "index": 7,
+    "sol": 4469448,
+    "token": 418,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 13241934,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -2489938,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -5277463,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -1005085,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -4469448
+  }
+ },
+ {
+  "sig": "4VS3dbV5VjsCD9gpzhGY4q4EZ1nCE4bhjj9kZiUJTDw76EVTxCE6k2ku6qysuPw7JdcWW8UAw5Sa2bVV43DuTWhL",
+  "slot": 479690037,
+  "time": "2026-12-10T05:57:19Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 24635981,
+    "token": 6052374459,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   },
+   {
+    "index": 1,
+    "sol": 24376161,
+    "token": 39154530,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   },
+   {
+    "index": 3,
+    "sol": 19337811,
+    "token": 1183221659,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   },
+   {
+    "index": 4,
+    "sol": 11061626,
+    "token": 2811733898,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   },
+   {
+    "index": 5,
+    "sol": 0,
+    "token": 7332204841,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   },
+   {
+    "index": 6,
+    "sol": 3104988,
+    "token": 115311988,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   },
+   {
+    "index": 7,
+    "sol": 35705978,
+    "token": 41893358,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 118222545,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -24635981,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -24376161,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -19337811,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -11061626,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -3104988,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -35705978
+  }
+ },
+ {
+  "sig": "2FHtrJ5CumimLZxacjWsqHoJWi5ReoxBbGVMQtd8BQKfp9cCr39k2r2USMnu2KxVvmfmGFq5HsjV9APVGcdR7Znj",
+  "slot": 479690032,
+  "time": "2026-12-10T05:57:18Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 5,
+    "sol": 92146634,
+    "token": 688,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 92146634,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -92146634
+  }
+ },
+ {
+  "sig": "59iXFhzADztcqKW2M4iarvEGLZxfo5RqKUNVDYPxQLYrVRDKM4NrSC8LN2xGqNm64EgVLBXUMEzVftRNDH92RHE3",
+  "slot": 479690025,
+  "time": "2026-12-10T05:57:16Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 1743360,
+    "token": 14689,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN"
+   },
+   {
+    "index": 6,
+    "sol": 66958229,
+    "token": 715,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 68701589,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -1743360,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -66958229
+  }
+ },
+ {
+  "sig": "fQzYtFwPp2joCM8YPK4Rdd9ipJd2PTGu98CNnhHLVmeSp6XvqFsnKXirz7x3HzoimLEJ4DSbc7a3Qua6NMWj3Ej",
+  "slot": 479690018,
+  "time": "2026-12-10T05:57:15Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 2,
+    "sol": 54300973,
+    "token": 909,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "DtR4D9FtVoTX2569gaL837ZgrB6wNjj6tkmnX9Rdk9B2"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 54300973,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -54300973
+  }
+ },
+ {
+  "sig": "5mCa3VuFKrBEwQ6NWsVjB2EmtBtngQuBQCD99Zs6cYPFE5m5iHAmZAPSf722LUYvwnrSKQrdgGsRRhupAVZKsBvj",
+  "slot": 479690011,
+  "time": "2026-12-10T05:57:13Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 71054721,
+    "token": 15381,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "DKNGQFNGQmoBdXSRGKJ8tTu7uPDasw5JDcfMmWniNfow"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 71054721,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -71054721
+  }
+ },
+ {
+  "sig": "3QCKfy72nN4Z4e7PtARfADVMP6EiM2mKe4xzi4jLfp79G4kzw76X7ubkqJzfGnsqWW5NND7aJ1zhxwz6Ydt9UC73",
+  "slot": 479690004,
+  "time": "2026-12-10T05:57:12Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 16591747,
+    "token": 184,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo"
+   },
+   {
+    "index": 2,
+    "sol": 232222,
+    "token": 2355,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 16823969,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -16591747,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -232222
+  }
+ },
+ {
+  "sig": "3wpThMEL9FPdRXcazXUmahZtZ8aeiotVnJ6FHzsW7HtNZn3TsGSKBqHsJoYS6Cy5o9oHFntjCEQEb83EysoqphHv",
+  "slot": 479689997,
+  "time": "2026-12-10T05:57:10Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 6095375,
+    "token": 273,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 6095375,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -6095375
+  }
+ },
+ {
+  "sig": "2rWFrjnUWXpsLwvacVc2CvLZMD1GwXYWMJ1LKM6TVdCbdkvct8nTrc8vAQXko2Rn93dftjUfpiB9koTG7gqKUGXG",
+  "slot": 479689988,
+  "time": "2026-12-10T05:57:08Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 17177868,
+    "token": 7651,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+   },
+   {
+    "index": 2,
+    "sol": 13658484,
+    "token": 867,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+   },
+   {
+    "index": 4,
+    "sol": 17096722,
+    "token": 3,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+   },
+   {
+    "index": 5,
+    "sol": 622603,
+    "token": 4365,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+   },
+   {
+    "index": 6,
+    "sol": 2051740,
+    "token": 133,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 50607417,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -17177868,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -13658484,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -17096722,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -622603,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -2051740
+  }
+ },
+ {
+  "sig": "2zZM2RVamcE4AQnpJdiaXr8jZga7cohfQuakn4Q1LwKYD7syFySFXoZPLejPiuGhxstvKKP9FKTh5aoL2suHekS9",
+  "slot": 479689979,
+  "time": "2026-12-10T05:57:06Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 17357728,
+    "token": 925193,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+   },
+   {
+    "index": 1,
+    "sol": 2514395,
+    "token": 718773,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+   },
+   {
+    "index": 4,
+    "sol": 2076847,
+    "token": 2369,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+   },
+   {
+    "index": 5,
+    "sol": 926766,
+    "token": 3,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+   },
+   {
+    "index": 7,
+    "sol": 5670706,
+    "token": 318931,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 28546442,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -17357728,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -2514395,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -2076847,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -926766,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -5670706
+  }
+ },
+ {
+  "sig": "2NGsrCVByc1VR17LtosmmkueQMmPyURgb3obwmd9ZKhkNmUqMh4Yioi4FYoHspNSPSrjA4fx3FhTicy2yUvY5vYU",
+  "slot": 479689969,
+  "time": "2026-12-10T05:57:04Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 30693263,
+    "token": 2794127,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 1,
+    "sol": 15196806,
+    "token": 640731,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 2,
+    "sol": 5164708,
+    "token": 593416,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 3,
+    "sol": 2591355,
+    "token": 858618,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 4,
+    "sol": 11226497,
+    "token": 645622,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 5,
+    "sol": 5779758,
+    "token": 349470,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 6,
+    "sol": 3333962,
+    "token": 378042,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   },
+   {
+    "index": 7,
+    "sol": 870645,
+    "token": 333336,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 74856994,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -30693263,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -15196806,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -5164708,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -2591355,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -11226497,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -5779758,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -3333962,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -870645
+  }
+ },
+ {
+  "sig": "5JopTQBTVPUq3D2Tfb9BTCqukNCVg34Bkk5Xe1ajwC4CNLUZHstHjPXfBmTUDpi89fEyCehWvHjx3zFhst31YHXe",
+  "slot": 479689957,
+  "time": "2026-12-10T05:57:02Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 34580604,
+    "token": 1480436,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 1,
+    "sol": 17679262,
+    "token": 4097673,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 2,
+    "sol": 2208795,
+    "token": 134405,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 3,
+    "sol": 5619081,
+    "token": 109439,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 4,
+    "sol": 8700590,
+    "token": 256176,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 5,
+    "sol": 0,
+    "token": 141271,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 6,
+    "sol": 13834930,
+    "token": 291511,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 7,
+    "sol": 245394,
+    "token": 631840,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 82868656,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -34580604,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -17679262,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -2208795,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -5619081,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -8700590,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -13834930,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -245394
+  }
+ },
+ {
+  "sig": "4oVaTs5m4AdwJfbnVmqP53BAYgt51DQuVQ7xa6DmVhJYjxKutGNesishe3QL7668fQjKFu927qFuMZpH8WtEHkqd",
+  "slot": 479689939,
+  "time": "2026-12-10T05:56:58Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 4713546154,
+    "token": 1459748069,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 1,
+    "sol": 2296996453,
+    "token": 572442783,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 2,
+    "sol": 2215668846,
+    "token": 492295565,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 3,
+    "sol": 1842639489,
+    "token": 471285564,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 4,
+    "sol": 2417804446,
+    "token": 462893546,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 5,
+    "sol": 2217345696,
+    "token": 642224155,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 6,
+    "sol": 1951768583,
+    "token": 503552599,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 7,
+    "sol": 2465051530,
+    "token": 723025535,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "9fGuRouYy1fH9F4pPjniVVxiLrAbxZa6PYtVPhTD2Nz1": 5327467816,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 20120821197,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -4713546154,
+   "HjQjngTDqoHE6aaGhUqfz9aQ7WZcBRjy5xB8PScLSr8i": -1459748069,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -2296996453,
+   "GAFuhgcd328SkkBYHpfadzmef9hTGAFRCi9QoCnsZQug": -572442783,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -2215668846,
+   "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY": -492295565,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -1842639489,
+   "6rVkF4HSgy1jrnC3HogfRgPHrq4CtLg5f11URpsC4i9D": -471285564,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -2417804446,
+   "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": -462893546,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -2217345696,
+   "CA7v8gHfbquYXyDnDx6QxWW8hmL1H7X6Y2RYDrGLnuck": -642224155,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -1951768583,
+   "CASRL2zkwDnppxEFQ4LgdwgR9pdz5Q8R8nEMKVZ9QoLp": -503552599,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -2465051530,
+   "qkYdTGRPHbWTWuBMz45bCiU6a23axRqf6sBHm9295WY": -723025535
+  }
+ },
+ {
+  "sig": "TZAZw4ykVb4JBP2855b12WdQRx1vyeAFrzyPNREChYBGjTMboLeUvkxFY9gw9GNAYHfiNzV4DqcRNdHApsjo8N1",
+  "slot": 479687093,
+  "time": "2026-12-10T05:46:50Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 7091003,
+    "token": 65746,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 1,
+    "sol": 14808123,
+    "token": 786,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 2,
+    "sol": 5160494,
+    "token": 14990,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 3,
+    "sol": 11527069,
+    "token": 44,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 4,
+    "sol": 9313977,
+    "token": 9388,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 5,
+    "sol": 120672803,
+    "token": 32740,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 6,
+    "sol": 24956942,
+    "token": 32012,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   },
+   {
+    "index": 7,
+    "sol": 144373157,
+    "token": 5749,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 337903568,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -7091003,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -14808123,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -5160494,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -11527069,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -9313977,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -120672803,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -24956942,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -144373157
+  }
+ },
+ {
+  "sig": "iDAhduuKrZE4Dw234FYPp5L2NicuQgmbvx6sojo5v4Z73jjeB5G3e7VVctTpLrjDcKdcrNxmhsStidVGm8qt53t",
+  "slot": 479687086,
+  "time": "2026-12-10T05:46:49Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 1629554,
+    "token": 8178,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF"
+   },
+   {
+    "index": 1,
+    "sol": 21164805,
+    "token": 616972,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF"
+   },
+   {
+    "index": 6,
+    "sol": 19652829,
+    "token": 1017,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 42447188,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -1629554,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -21164805,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -19652829
+  }
+ },
+ {
+  "sig": "2zvuVTVFV9gfDunpgQZSW9RsafT3AVeUrage9S7ShMGjafzCAzogDQb4UavWv2wN7zVeGRH3JUMHG2AZgbjTHQic",
+  "slot": 479687078,
+  "time": "2026-12-10T05:46:47Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 30172032,
+    "token": 1808448,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp"
+   },
+   {
+    "index": 2,
+    "sol": 20922317,
+    "token": 238189,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp"
+   },
+   {
+    "index": 3,
+    "sol": 35539396,
+    "token": 14467,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 86633745,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -30172032,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -20922317,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -35539396
+  }
+ },
+ {
+  "sig": "5fyeVeMBgogByEznGjwRYNhrHRaEVLsDdgApJrYM56zRbEL4nTkS3dM7D2Y16xnAZdvdtr4Jyxg5DyyPxqrKPV2t",
+  "slot": 479687072,
+  "time": "2026-12-10T05:46:46Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 107747590,
+    "token": 9489889,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "DvdmEnztCmXwBnAbedD48XVGZJSxq31zNvnyftXdpump"
+   },
+   {
+    "index": 4,
+    "sol": 17602461,
+    "token": 340660,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "DvdmEnztCmXwBnAbedD48XVGZJSxq31zNvnyftXdpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 125350051,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -107747590,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -17602461
+  }
+ },
+ {
+  "sig": "5GYeG6oznLhf1ChQV8SN5ffgLzF3GUG91oHw25i3AVPz76STMmaA23rzgyphnuf4qMjQtfnAD9LreoSVPY843AAU",
+  "slot": 479687064,
+  "time": "2026-12-10T05:46:44Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 1,
+    "sol": 555132,
+    "token": 19429,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 555132,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -555132
+  }
+ },
+ {
+  "sig": "5ew2pC4VdXGz6P354uWQkiubjn4DGidA9wtfrmkveSmqfHKEfK6DQhr1a19CJeWF7XrGheEWduA1TxLtmX7J4DxS",
+  "slot": 479687058,
+  "time": "2026-12-10T05:46:43Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 14553384,
+    "token": 593999,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+   },
+   {
+    "index": 1,
+    "sol": 1435292,
+    "token": 217,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 15988676,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -14553384,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -1435292
+  }
+ },
+ {
+  "sig": "3MXmWH9Admes2cgsC3MSvsKWUUaZ3y4LZ2H7pu82PyYfxCALTeNxHdVNQ17RTNPjkuXJi978XhzNrQQ3yn61smfC",
+  "slot": 479687051,
+  "time": "2026-12-10T05:46:41Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 12005355,
+    "token": 4532621,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump"
+   },
+   {
+    "index": 1,
+    "sol": 12746668,
+    "token": 605,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 24752023,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -12005355,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -12746668
+  }
+ },
+ {
+  "sig": "2QPkN7nu4RLZtAYV5BsmNFY8vTZDQAgN3YRr6ZXoAi9PjjirzPPoR385yzM2xsAfu5TpTZ1QHadRneGN6c8SnkSS",
+  "slot": 479687043,
+  "time": "2026-12-10T05:46:39Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 9963529,
+    "token": 18279,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump"
+   },
+   {
+    "index": 2,
+    "sol": 492535,
+    "token": 2363,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 10456064,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -9963529,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -492535
+  }
+ },
+ {
+  "sig": "3ANsVChFpT8GkDHEfgKEnBtvCxMy6uUckXNzMgAyRXujjrFh73bgfvFFSMyFTtABg6JuPWYWpfeZXsSFqyMn368a",
+  "slot": 479687037,
+  "time": "2026-12-10T05:46:38Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 41813594,
+    "token": 2763954,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 1,
+    "sol": 16672138,
+    "token": 141799,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 2,
+    "sol": 133991292,
+    "token": 164381,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 3,
+    "sol": 34950690,
+    "token": 27034,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 4,
+    "sol": 16195007,
+    "token": 612783,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 5,
+    "sol": 2657319,
+    "token": 690773,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 6,
+    "sol": 68455915,
+    "token": 11650,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   },
+   {
+    "index": 7,
+    "sol": 14398467,
+    "token": 203341,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 329134422,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -41813594,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -16672138,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -133991292,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -34950690,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -16195007,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -2657319,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -68455915,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -14398467
+  }
+ },
+ {
+  "sig": "4Se2tUuykYaBy81rvUg5cfY31smJ14dzbUGGoRQrcjrweTetYY6hQ65D7GJtoQEDnT999DewJchNHtNZsUTUfks9",
+  "slot": 479687026,
+  "time": "2026-12-10T05:46:36Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 2,
+    "sol": 20478783,
+    "token": 171,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3"
+   },
+   {
+    "index": 5,
+    "sol": 0,
+    "token": 2069,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 20478783,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -20478783
+  }
+ },
+ {
+  "sig": "3UDHYYCevUh26HosaLtYFf743oWeNCzUvs2uQwLnuKDpEewDtmTjq5MG2QacqCN3tKQNz15MpCCB7BD5q27UBghu",
+  "slot": 479687015,
+  "time": "2026-12-10T05:46:33Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 39071567,
+    "token": 544029,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 1,
+    "sol": 2642642,
+    "token": 504364,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 2,
+    "sol": 14689250,
+    "token": 225021,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 3,
+    "sol": 21767945,
+    "token": 216880,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 4,
+    "sol": 5339375,
+    "token": 912840,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 5,
+    "sol": 23735340,
+    "token": 134191,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 6,
+    "sol": 34547834,
+    "token": 243023,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 7,
+    "sol": 1823723,
+    "token": 98574,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 143617676,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -39071567,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -2642642,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -14689250,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -21767945,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -5339375,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -23735340,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -34547834,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -1823723
+  }
+ },
+ {
+  "sig": "4QLPSRKCvVkyEGqBUcHgzvbex5TqNY25wU7nfc3jyfAuqSNAAcRU94bgS16vAa6sUUDKEWdbS1eutnFd6ZcUAAB1",
+  "slot": 479687002,
+  "time": "2026-12-10T05:46:30Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 5054546293,
+    "token": 2646697056,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 1,
+    "sol": 2773199410,
+    "token": 425552881,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 2,
+    "sol": 2020728817,
+    "token": 429122262,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 3,
+    "sol": 2797970035,
+    "token": 395730797,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 4,
+    "sol": 3282110518,
+    "token": 323981868,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 5,
+    "sol": 2319073784,
+    "token": 373481404,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 6,
+    "sol": 2522239228,
+    "token": 343736836,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 7,
+    "sol": 2044726397,
+    "token": 806895172,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "9fGuRouYy1fH9F4pPjniVVxiLrAbxZa6PYtVPhTD2Nz1": 5745198276,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 22814594482,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -5054546293,
+   "HjQjngTDqoHE6aaGhUqfz9aQ7WZcBRjy5xB8PScLSr8i": -2646697056,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -2773199410,
+   "GAFuhgcd328SkkBYHpfadzmef9hTGAFRCi9QoCnsZQug": -425552881,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -2020728817,
+   "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY": -429122262,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -2797970035,
+   "6rVkF4HSgy1jrnC3HogfRgPHrq4CtLg5f11URpsC4i9D": -395730797,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -3282110518,
+   "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": -323981868,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -2319073784,
+   "CA7v8gHfbquYXyDnDx6QxWW8hmL1H7X6Y2RYDrGLnuck": -373481404,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -2522239228,
+   "CASRL2zkwDnppxEFQ4LgdwgR9pdz5Q8R8nEMKVZ9QoLp": -343736836,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -2044726397,
+   "qkYdTGRPHbWTWuBMz45bCiU6a23axRqf6sBHm9295WY": -806895172
+  }
+ },
+ {
+  "sig": "2AviSt2DycApaWUX6FgbSosmZEtgZMyjLgGWABF27MjEMLapFURMfC9tPUyzL76R6oYW4eqFgJUn7mbkJJvbNjuP",
+  "slot": 479684415,
+  "time": "2026-12-10T05:37:20Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 5,
+    "sol": 5403073,
+    "token": 62,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 5403073,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -5403073
+  }
+ },
+ {
+  "sig": "erGivfoYoN4tEZovU93126YpbAXz9V7ZKm7gvAu1Ksqb4G7rX7Hu8kPkcPVNGY1yMTv4MyfKk2sjtroFWdLLWPM",
+  "slot": 479684407,
+  "time": "2026-12-10T05:37:18Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 14869414,
+    "token": 754,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF"
+   },
+   {
+    "index": 5,
+    "sol": 58763405,
+    "token": 754,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 73632819,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -14869414,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -58763405
+  }
+ },
+ {
+  "sig": "3iCVFUsEP18BVEWB6gfZzDwb7pM5AMD1iyiKvS5mFoBTAWH4BPiQizwQr3WNgjFvhiADSBuE1aL3YcU58hvkKpFR",
+  "slot": 479684398,
+  "time": "2026-12-10T05:37:16Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 35951922,
+    "token": 67,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "LMT3i1BHgixFqPUgcyteJhnEz2dpy9i3cYy4pi9BoeV"
+   },
+   {
+    "index": 6,
+    "sol": 59426861,
+    "token": 3,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "LMT3i1BHgixFqPUgcyteJhnEz2dpy9i3cYy4pi9BoeV"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 95378783,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -35951922,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -59426861
+  }
+ },
+ {
+  "sig": "5PQLKF7VPccbBX2F7wKvBqv1GwmWvUkwVEyfXK3FaJFvktCvr1yFvSwR8BYcxkfocEgJRFXCLRxCm7oKxCfneXdD",
+  "slot": 479684383,
+  "time": "2026-12-10T05:37:13Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 1,
+    "sol": 49539202,
+    "token": 10919,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "AywAYdNJnSLSXwKWYxDciPjqGRnwp4iZdQptuuQTpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 49539202,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -49539202
+  }
+ },
+ {
+  "sig": "4visRRJooZhkCUHDvnSJpzbUoLS7xRGauz4HzrSVw44EZfUn4dGZmd1weDSTkbiKs7QHptAR9JudTrEyqrCrCeXf",
+  "slot": 479684376,
+  "time": "2026-12-10T05:37:11Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 32615662,
+    "token": 1367134,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump"
+   },
+   {
+    "index": 4,
+    "sol": 21072573,
+    "token": 201781,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 53688235,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -32615662,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -21072573
+  }
+ },
+ {
+  "sig": "KuDgcioJFg2uzaM1oeguRHVMhEngL1eWYEg8yt7eN9y95GmyoQwa2eCePu1AM7MhubffevorNBWovRxQaStGGzL",
+  "slot": 479684367,
+  "time": "2026-12-10T05:37:09Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 9967360,
+    "token": 32151,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 9967360,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -9967360
+  }
+ },
+ {
+  "sig": "bj8GiMwQUstPJVDWgBLXoBSBGzTVPk352ER3S6dUSLVcfxC4dTqrJXkzGr2QwVNyc1zZUG69KE15bPFshMz743g",
+  "slot": 479684358,
+  "time": "2026-12-10T05:37:08Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 5,
+    "sol": 9989417,
+    "token": 1218,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 9989417,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -9989417
+  }
+ },
+ {
+  "sig": "5JeLVUXRttDYqcx3kWs7Ue9vqgKGVkUwXyzMusAtD7rxBYVYgUfcpywCDyMyYJn6xF22bvjLfX9FtxkDWCYT89t2",
+  "slot": 479684350,
+  "time": "2026-12-10T05:37:06Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 1214951,
+    "token": 6198976,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+   },
+   {
+    "index": 3,
+    "sol": 36063382,
+    "token": 673685,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+   },
+   {
+    "index": 4,
+    "sol": 9168295,
+    "token": 19941,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 46446628,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -1214951,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -36063382,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -9168295
+  }
+ },
+ {
+  "sig": "38eLN6eRDXvPJ3cnn8ZtoMgvfkSvweEiUr826uVXqeFJFnh9mVaGfogP5DcRagVf599xdBo6h2UaLFynyj4Cy4yN",
+  "slot": 479684341,
+  "time": "2026-12-10T05:37:04Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 29221722,
+    "token": 67661467,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn"
+   },
+   {
+    "index": 4,
+    "sol": 23060662,
+    "token": 29745192,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 52282384,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -29221722,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -23060662
+  }
+ },
+ {
+  "sig": "4nKyvnq3ZQSHgEdDxyaMsqm5LmcFT3PoNjVWqG6TZ8jDA1sc2mqvv5r67aFS2A3nKtj28AdYvYKqzJht7Ec445Cm",
+  "slot": 479684327,
+  "time": "2026-12-10T05:37:01Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 18801200,
+    "token": 27586526,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R"
+   },
+   {
+    "index": 1,
+    "sol": 25621088,
+    "token": 1814055076,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R"
+   },
+   {
+    "index": 2,
+    "sol": 9643060,
+    "token": 33553171,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R"
+   },
+   {
+    "index": 5,
+    "sol": 10977934,
+    "token": 1732086059,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R"
+   },
+   {
+    "index": 6,
+    "sol": 19226062,
+    "token": 1753366472,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 84269344,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -18801200,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -25621088,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -9643060,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -10977934,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -19226062
+  }
+ },
+ {
+  "sig": "3ZYSwaUTvdn61HgFoK3zwMGsCTqEf2ZfZNELmsMArBD3mtpirpE4LdCiH3cAvU4eZhbBqgyKWEh1TwmVPEtAX1xy",
+  "slot": 479684315,
+  "time": "2026-12-10T05:36:59Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 33845550,
+    "token": 86,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 33845550,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -33845550
+  }
+ },
+ {
+  "sig": "42wqzW1ykHdhoBXPhxWtvcECPrkfTU5RoQtA9G4ASD28D5PHnzVWUuujWq4pcKGTUgHqjWEmr6LpbhgQgjRPeTQ7",
+  "slot": 479684307,
+  "time": "2026-12-10T05:36:57Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 43741811,
+    "token": 11147,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 1,
+    "sol": 37531,
+    "token": 3292,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 2,
+    "sol": 5266028,
+    "token": 6380,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 3,
+    "sol": 18248326,
+    "token": 1587,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 4,
+    "sol": 39068510,
+    "token": 7623,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 5,
+    "sol": 154271,
+    "token": 18986,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 6,
+    "sol": 12356327,
+    "token": 4214,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   },
+   {
+    "index": 7,
+    "sol": 1912412,
+    "token": 26752,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 120785216,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -43741811,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -37531,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -5266028,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -18248326,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -39068510,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -154271,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -12356327,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -1912412
+  }
+ },
+ {
+  "sig": "3BzfssUxtwBDNNqTMLJ1ckqKrV2cdEcnERG3kXR3vuL9Jdv4nZ67jRESJipLV9WAyssRYa92No1mhHVHvWSeinaT",
+  "slot": 479684297,
+  "time": "2026-12-10T05:36:55Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 11937568,
+    "token": 24103080,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp"
+   },
+   {
+    "index": 1,
+    "sol": 4633795,
+    "token": 21242852,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp"
+   },
+   {
+    "index": 2,
+    "sol": 879550,
+    "token": 73032,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp"
+   },
+   {
+    "index": 5,
+    "sol": 0,
+    "token": 86377,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp"
+   },
+   {
+    "index": 7,
+    "sol": 0,
+    "token": 96028881,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 17450913,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -11937568,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -4633795,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -879550
+  }
+ },
+ {
+  "sig": "4BjEzVHTbstDxWPp1ib1GotAp3vGoeMpJ1E5UxGxQCchXbKyzK5hLacCKGDHZaqobuPUH6F47VNAxkMRxfZ2Yyw1",
+  "slot": 479684288,
+  "time": "2026-12-10T05:36:53Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 12042641,
+    "token": 160501,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   },
+   {
+    "index": 1,
+    "sol": 20245804,
+    "token": 1211,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   },
+   {
+    "index": 2,
+    "sol": 2787787,
+    "token": 4110,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   },
+   {
+    "index": 4,
+    "sol": 23420587,
+    "token": 660,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   },
+   {
+    "index": 5,
+    "sol": 964309,
+    "token": 784,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   },
+   {
+    "index": 6,
+    "sol": 6782280,
+    "token": 894,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   },
+   {
+    "index": 7,
+    "sol": 7064022,
+    "token": 650,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 73307430,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -12042641,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -20245804,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -2787787,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -23420587,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -964309,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -6782280,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -7064022
+  }
+ },
+ {
+  "sig": "5W5Yvtgozbg4KC4MozAtEXEYFVSfPoDVCohYSjEZnW6uTNCwcS8QN1LiSwWyaF1fPccDYGmcywZkMbUGWEv7vC9g",
+  "slot": 479684272,
+  "time": "2026-12-10T05:36:50Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 1125876,
+    "token": 15573,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 1125876,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -1125876
+  }
+ },
+ {
+  "sig": "4WLpFAXNvhHU2goWsiPzPqjzHDV7GzYbkf6pv6ehCyjDPWQXu3ttHCUDVsTKAmYkiQHm88v1G1gsJA3VKZwYkrDC",
+  "slot": 479684256,
+  "time": "2026-12-10T05:36:46Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 6488183,
+    "token": 170282,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 1,
+    "sol": 1184683,
+    "token": 74270,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 2,
+    "sol": 5455394,
+    "token": 888962,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 3,
+    "sol": 1392650,
+    "token": 53684,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 4,
+    "sol": 305136,
+    "token": 95100,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 5,
+    "sol": 1647190,
+    "token": 932198,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 6,
+    "sol": 622106,
+    "token": 184647,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 7,
+    "sol": 5029547,
+    "token": 644260,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 22124889,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -6488183,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -1184683,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -5455394,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -1392650,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -305136,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -1647190,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -622106,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -5029547
+  }
+ },
+ {
+  "sig": "3yY1yRUtTCXtUXqbAxZQrfwsELfXzGrsA4X4gixLwc6BA65sPfKBvNBstgmyEUaumRvMU5hNnkQuei9PN5DB8umD",
+  "slot": 479684240,
+  "time": "2026-12-10T05:36:43Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 3898325597,
+    "token": 3114450087,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 1,
+    "sol": 2028860867,
+    "token": 838641323,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 2,
+    "sol": 1721327293,
+    "token": 786227364,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 3,
+    "sol": 1756905009,
+    "token": 522206007,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 4,
+    "sol": 1775628053,
+    "token": 762937142,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 5,
+    "sol": 1749550900,
+    "token": 824111021,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 6,
+    "sol": 1592016666,
+    "token": 762002508,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 7,
+    "sol": 2032832164,
+    "token": 992673546,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "9fGuRouYy1fH9F4pPjniVVxiLrAbxZa6PYtVPhTD2Nz1": 8603248998,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 16555446549,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -3898325597,
+   "HjQjngTDqoHE6aaGhUqfz9aQ7WZcBRjy5xB8PScLSr8i": -3114450087,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -2028860867,
+   "GAFuhgcd328SkkBYHpfadzmef9hTGAFRCi9QoCnsZQug": -838641323,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -1721327293,
+   "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY": -786227364,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -1756905009,
+   "6rVkF4HSgy1jrnC3HogfRgPHrq4CtLg5f11URpsC4i9D": -522206007,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -1775628053,
+   "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": -762937142,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -1749550900,
+   "CA7v8gHfbquYXyDnDx6QxWW8hmL1H7X6Y2RYDrGLnuck": -824111021,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -1592016666,
+   "CASRL2zkwDnppxEFQ4LgdwgR9pdz5Q8R8nEMKVZ9QoLp": -762002508,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -2032832164,
+   "qkYdTGRPHbWTWuBMz45bCiU6a23axRqf6sBHm9295WY": -992673546
+  }
+ },
+ {
+  "sig": "4Js5fRs5ScUCd5L3DjBeshASRFgTdb2ApZawLcQXQqRTrXMvqwkCvEWCZC1uwYR6bZzQm5wB994sHUBgqGMPEptr",
+  "slot": 479681617,
+  "time": "2026-12-10T05:27:19Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 37134518,
+    "token": 114,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe"
+   },
+   {
+    "index": 2,
+    "sol": 18075435,
+    "token": 8,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe"
+   },
+   {
+    "index": 3,
+    "sol": 70698393,
+    "token": 25,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe"
+   },
+   {
+    "index": 7,
+    "sol": 17755309,
+    "token": 32,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 143663655,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -37134518,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -18075435,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -70698393,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -17755309
+  }
+ },
+ {
+  "sig": "2xy4ZaLnhx3gKDqkzeY61nnsyYH8bYiLW5TyAUJL1w3MCQCX3nSv2yt7eSNS7hZfoX44o2FKxphTKXM6tKpdBSBF",
+  "slot": 479681605,
+  "time": "2026-12-10T05:27:16Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 6,
+    "sol": 231752,
+    "token": 372,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "TSM2Hiuf7Z9REcwZFQvsBEekBYCYziWBABfFnj6V6gQ"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 231752,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -231752
+  }
+ },
+ {
+  "sig": "35VcooitgrkCak4CU6KQphzbNMyc3ZtKDMGLRd7PUY3BUVCE1dmYyTMEq5LJ8ZFiJ9kybBqWezE6wivsjQNj8FVV",
+  "slot": 479681595,
+  "time": "2026-12-10T05:27:14Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 17694959,
+    "token": 13378,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+   },
+   {
+    "index": 6,
+    "sol": 39456381,
+    "token": 8663,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+   },
+   {
+    "index": 7,
+    "sol": 87197614,
+    "token": 2505,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 144348954,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -17694959,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -39456381,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -87197614
+  }
+ },
+ {
+  "sig": "4ZJE5wyk52WH6uSSp2MgwL4yUN5mpw4KCAhohS8tssLmMEmPhDZGiDu68XtecZNaW4JhQuGzL8i2yeAUxe9yaWoU",
+  "slot": 479681586,
+  "time": "2026-12-10T05:27:12Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 39092191,
+    "token": 70252,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS"
+   },
+   {
+    "index": 1,
+    "sol": 7227033,
+    "token": 107320,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS"
+   },
+   {
+    "index": 2,
+    "sol": 14583890,
+    "token": 3,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS"
+   },
+   {
+    "index": 6,
+    "sol": 49346007,
+    "token": 183009,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 110249121,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -39092191,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -7227033,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -14583890,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -49346007
+  }
+ },
+ {
+  "sig": "29LBK7VDMP1Rxh8YwaFWLapT29DuCQfCZBHPTWqhwQR1RHgpv2pJNvgVDTs2kEZoSbbooMJs9nLumux6uAyXHu1H",
+  "slot": 479681578,
+  "time": "2026-12-10T05:27:11Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 1,
+    "sol": 29673952,
+    "token": 31028,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "GTBxUiw6wJdmmkCGZgRHLyYxqu1vG4KtRpeox6yDpump"
+   },
+   {
+    "index": 3,
+    "sol": 81651232,
+    "token": 23315,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "GTBxUiw6wJdmmkCGZgRHLyYxqu1vG4KtRpeox6yDpump"
+   },
+   {
+    "index": 4,
+    "sol": 122143489,
+    "token": 19274,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "GTBxUiw6wJdmmkCGZgRHLyYxqu1vG4KtRpeox6yDpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 233468673,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -29673952,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -81651232,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -122143489
+  }
+ },
+ {
+  "sig": "eysam4QofizkyP7h7yzFPQAG17qPZ6yCvGMAwhEKEQcMx518z8buHGG3tEJxZR3ZjYpQujRvewcqMxpAQuWFJ9J",
+  "slot": 479681570,
+  "time": "2026-12-10T05:27:09Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 5,
+    "sol": 32483940,
+    "token": 315,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 32483940,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -32483940
+  }
+ },
+ {
+  "sig": "44hr6U6bD5WevMyQhyDbhfnwFKoiL21GdzdGR53TX9ro7Y4Wy1c2Sa4thobPN3TgWVio1amfjcBB7nd7pvnVJeed",
+  "slot": 479681561,
+  "time": "2026-12-10T05:27:07Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 3781334,
+    "token": 1501713,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 3781334,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -3781334
+  }
+ },
+ {
+  "sig": "5jpMU1bjGZ893GkxweQiavFtGAtaH5Nqf6GNsWoj3fGFKyGEKE2zYssBWiJcXE77rR4SAiVLUhwAk3KacDgKid7o",
+  "slot": 479681554,
+  "time": "2026-12-10T05:27:05Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 29615127,
+    "token": 268106,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw"
+   },
+   {
+    "index": 2,
+    "sol": 21615154,
+    "token": 1850,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 51230281,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -29615127,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -21615154
+  }
+ },
+ {
+  "sig": "27nV9xHyM6SmisoYjUMvAwLbaFUqoGHdqfgas583XZn9AZsDHxmZ9WRb1f2NGFsEgxpHzXw67vHYbnCn4XP9JpeU",
+  "slot": 479681547,
+  "time": "2026-12-10T05:27:04Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 10476414,
+    "token": 971,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 10476414,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -10476414
+  }
+ },
+ {
+  "sig": "3FpCz5qFeEKvG1WpbTKvEpzK3r1jhPvJB4GmvPwaBaaNbDnb5UjeM9cdvjwPpE2fR1n5MhYmLgK4d7RvA7b3om2E",
+  "slot": 479681539,
+  "time": "2026-12-10T05:27:02Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 76892,
+    "token": 16675,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 76892,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -76892
+  }
+ },
+ {
+  "sig": "4Q1heKvu4LQKjQ15jnW8rAt689Xt9JmPjxMhwDfxn7ZE6hrTnMDhDWWr1CNEuQjdc9Gq3CKveeUNSJ6F6f3TnqZf",
+  "slot": 479681524,
+  "time": "2026-12-10T05:26:59Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 3516390,
+    "token": 9723271,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc"
+   },
+   {
+    "index": 1,
+    "sol": 12958673,
+    "token": 65,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc"
+   },
+   {
+    "index": 7,
+    "sol": 9595023,
+    "token": 55367,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 26070086,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -3516390,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -12958673,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -9595023
+  }
+ },
+ {
+  "sig": "V6RhCy3amSjtW3vyfuCAVGJdaZXzJdATpXe5GxqHEnYWNdRaqMCHscyyUD4drLgur7BKkimLWLm1rS6G7AKWz4A",
+  "slot": 479681514,
+  "time": "2026-12-10T05:26:57Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 413900,
+    "token": 44494748,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 1,
+    "sol": 36095,
+    "token": 9875869,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 2,
+    "sol": 213927,
+    "token": 49172400,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 3,
+    "sol": 0,
+    "token": 29380150,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 4,
+    "sol": 146795,
+    "token": 11390274,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 5,
+    "sol": 1632006,
+    "token": 9578165,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 6,
+    "sol": 40605,
+    "token": 6795362,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   },
+   {
+    "index": 7,
+    "sol": 41236,
+    "token": 8614239,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 2524564,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -413900,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -36095,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -213927,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -146795,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -1632006,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -40605,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -41236
+  }
+ },
+ {
+  "sig": "597qbDat8bCpc95bwP96W9JNdXdjCTXszCr99AqrMNFinT7pBARUYjviWgJNUomSzEUQYRXuLHwVBmP19urfBdBf",
+  "slot": 479681505,
+  "time": "2026-12-10T05:26:55Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 4499859,
+    "token": 853043,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2"
+   },
+   {
+    "index": 1,
+    "sol": 170296,
+    "token": 312954,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2"
+   },
+   {
+    "index": 3,
+    "sol": 3211598,
+    "token": 50925,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2"
+   },
+   {
+    "index": 4,
+    "sol": 34485,
+    "token": 23359,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2"
+   },
+   {
+    "index": 6,
+    "sol": 694304,
+    "token": 140338,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2"
+   },
+   {
+    "index": 7,
+    "sol": 23418,
+    "token": 35607,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 8633960,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -4499859,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -170296,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -3211598,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -34485,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -694304,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -23418
+  }
+ },
+ {
+  "sig": "4V2GRHnCseE1cHZub49v1DFzQ49ND5nDgzRtGzru5JxyougBjb5rMnTM7Tccoa1oG1t7qNAh8qFtifwqPqCfHTGx",
+  "slot": 479681495,
+  "time": "2026-12-10T05:26:53Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked",
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 4014157,
+    "token": 165738,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 1,
+    "sol": 12887361,
+    "token": 12342,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 2,
+    "sol": 4150759,
+    "token": 27010,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 3,
+    "sol": 14889464,
+    "token": 1867,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 4,
+    "sol": 17960470,
+    "token": 18918,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 5,
+    "sol": 2389843,
+    "token": 5797,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 6,
+    "sol": 11077626,
+    "token": 16908,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   },
+   {
+    "index": 7,
+    "sol": 928889,
+    "token": 20307,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 68298569,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -4014157,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -12887361,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -4150759,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -14889464,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -17960470,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -2389843,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -11077626,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -928889
+  }
+ },
+ {
+  "sig": "2Nc8dQVJE8vW2ossof76mtSCxHAokjM4QL8QHbAjwq5xZgKLyUuQG919XuzrZTE35T5sjR3KXFgmnZw148zVgyG9",
+  "slot": 479681482,
+  "time": "2026-12-10T05:26:50Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "TransferChecked"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 17285592,
+    "token": 3225,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 17285592,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -17285592
+  }
+ },
+ {
+  "sig": "2geFXmKZwkfCDb3dZPewBV1gSPPWVCExZ1Ltbr8VwCpkrgJ1rAZXCsSDbcNEP6bvpuVF9kYYFQ9uQhuZVC2iaNcM",
+  "slot": 479681471,
+  "time": "2026-12-10T05:26:48Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 16557158,
+    "token": 3167211,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 1,
+    "sol": 207690,
+    "token": 198110,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 2,
+    "sol": 444136,
+    "token": 94129,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 3,
+    "sol": 5963960,
+    "token": 433080,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 4,
+    "sol": 2384289,
+    "token": 533256,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 5,
+    "sol": 7265083,
+    "token": 412544,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 6,
+    "sol": 8097301,
+    "token": 612316,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   },
+   {
+    "index": 7,
+    "sol": 523340,
+    "token": 129474,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 41442957,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -16557158,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -207690,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -444136,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -5963960,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -2384289,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -7265083,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -8097301,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -523340
+  }
+ },
+ {
+  "sig": "2i9CkhZprk6wo64u3KXAZknryhNEhc2BfDj3CxqLjMcxsRvXHQUCuyKvqDXbtsMER6EdrQwd4XHevieBKoxijtNN",
+  "slot": 479681451,
+  "time": "2026-12-10T05:26:44Z",
+  "err": null,
+  "signers": [
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP"
+  ],
+  "ins": [
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback",
+   "SweepBuyback"
+  ],
+  "programs": [
+   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "ComputeBudget111111111111111111111111111111",
+   "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  ],
+  "events": [
+   {
+    "index": 0,
+    "sol": 3539138474,
+    "token": 1151303307,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 1,
+    "sol": 1713929577,
+    "token": 546087996,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 2,
+    "sol": 1847937802,
+    "token": 465256769,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 3,
+    "sol": 1585443654,
+    "token": 263095434,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 4,
+    "sol": 2232782475,
+    "token": 418715215,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 5,
+    "sol": 1868406289,
+    "token": 449351449,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 6,
+    "sol": 1729856172,
+    "token": 471535985,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD",
+    "mint": "So11111111111111111111111111111111111111112"
+   },
+   {
+    "index": 7,
+    "sol": 1366140389,
+    "token": 315860318,
+    "dest": "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz",
+    "vault": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
+    "mint": "So11111111111111111111111111111111111111112"
+   }
+  ],
+  "deltas": {
+   "4zmJQ6KQXftutXjLAHJFmgANchhPD98Tm9vpNe3zogGP": -145000,
+   "9fGuRouYy1fH9F4pPjniVVxiLrAbxZa6PYtVPhTD2Nz1": 4081206473,
+   "2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz": 15883634832,
+   "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD": -3539138474,
+   "HjQjngTDqoHE6aaGhUqfz9aQ7WZcBRjy5xB8PScLSr8i": -1151303307,
+   "9M4giFFMxmFGXtc3feFzRai56WbBqehoSeRE5GK7gf7": -1713929577,
+   "GAFuhgcd328SkkBYHpfadzmef9hTGAFRCi9QoCnsZQug": -546087996,
+   "GXPFM2caqTtQYC2cJ5yJRi9VDkpsYZXzYdwYpGnLmtDL": -1847937802,
+   "AktftA98kSWAxn6kVSoqBXBELUArjKu2H9WmKB48ULFY": -465256769,
+   "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR": -1585443654,
+   "6rVkF4HSgy1jrnC3HogfRgPHrq4CtLg5f11URpsC4i9D": -263095434,
+   "5cjcW9wExnJJiqgLjq7DEG75Pm6JBgE1hNv4B2vHXUW6": -2232782475,
+   "GYH1Gae1wJytMSvMvw8JVcv7nuAbxi8i9erNVbERnzXd": -418715215,
+   "EHAAiTxcdDwQ3U4bU6YcMsQGaekdzLS3B5SmYo46kJtL": -1868406289,
+   "CA7v8gHfbquYXyDnDx6QxWW8hmL1H7X6Y2RYDrGLnuck": -449351449,
+   "5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD": -1729856172,
+   "CASRL2zkwDnppxEFQ4LgdwgR9pdz5Q8R8nEMKVZ9QoLp": -471535985,
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": -1366140389,
+   "qkYdTGRPHbWTWuBMz45bCiU6a23axRqf6sBHm9295WY": -315860318
+  }
+ }
+]
