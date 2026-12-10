@@ -59,3 +59,11 @@ window ok (now 09:45 UTC (01:45 PST); next closed: RPC quiet window 05:00-06:30 
 fit ok (flow_usd.curve_fees --backfill-days 42: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-10 10:35 UTC)
 no pump backfill job queued or running
 queued job 1832011 (flow_usd.curve_fees --backfill-days 42 of 7..54, slot 2026-12-10T09:45:54.448Z); waiting (jobs every 60s, at most 240 polls)
+job 1832011 done (written: flow_usd.curve_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.curve_fees_daily  wrote flow_usd.curve_fees
+      note: flow_usd.curve_fees: not in the series, skipped: 34 days from 2026-11-05 to 2026-12-08
+window ok (now 10:34 UTC (02:34 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.curve_fees --backfill-days 49: 8 day(s) x ~3000 calls at 8/s = ~0.8 h, ends ~2026-12-10 11:24 UTC)
+no pump backfill job queued or running
+queued job 1833740 (flow_usd.curve_fees --backfill-days 49 of 7..54, slot 2026-12-10T10:34:16.198Z); waiting (jobs every 60s, at most 240 polls)
