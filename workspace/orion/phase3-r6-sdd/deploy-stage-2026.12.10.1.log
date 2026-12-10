@@ -1,0 +1,385 @@
+== deploy stage orion-2026.12.10.1 (commit f19ba30079174970095a1454cca84b329a08cb67 on origin/main, sha256 cb000d514331a706e2fbf8dd27ce0eaef2dff3770dfaf175495e66b798eb54e0)
+== install orion-2026.12.10.1 on stage
+
+added 39 packages, and audited 40 packages in 5s
+
+12 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+{
+  "tag": "orion-2026.12.10.1",
+  "sha256": "cb000d514331a706e2fbf8dd27ce0eaef2dff3770dfaf175495e66b798eb54e0",
+  "release": {
+    "tag": "orion-2026.12.10.1",
+    "commit": "f19ba30079174970095a1454cca84b329a08cb67",
+    "schema": 8,
+    "built_at": "2026-12-10T06:23:33Z",
+    "node": "v26.7.0"
+  },
+  "validate": [
+    {
+      "id": "aero",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "cake",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "crv",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "cvxcrv",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "hype",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "link",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "lit",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "pump",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "sdcrv",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "sky",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "uni",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "vvv",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "ycrv",
+      "errors": [],
+      "listingBar": {
+        "ok": true,
+        "failing": []
+      }
+    },
+    {
+      "id": "schedule.yaml",
+      "errors": []
+    }
+  ],
+  "db": {
+    "schema": "orion",
+    "dbAt": 8,
+    "codeRequires": 8,
+    "applied": [
+      {
+        "id": 1,
+        "name": "baseline",
+        "sha256": "38bd9522ddb31125bf52f37a287a62b9891271260f704dd4e9fd6e9e3d1ccb2a",
+        "appliedAt": "2026-11-04T20:50:07.965Z"
+      },
+      {
+        "id": 2,
+        "name": "daemon",
+        "sha256": "e1267f83cb06e79fc2c49b4ef795bdc326ab9815351dd08aedb1d058943976db",
+        "appliedAt": "2026-11-04T20:50:08.002Z"
+      },
+      {
+        "id": 3,
+        "name": "checks",
+        "sha256": "a9841bef2980a731936642c5189ff49e4275e83fda3b56053f2f49323bc2611d",
+        "appliedAt": "2026-11-08T16:04:16.078Z"
+      },
+      {
+        "id": 4,
+        "name": "provenance",
+        "sha256": "63b6ef7716c381c6e36da4fc339a400732d6e847cc6ec3eb41923a71f3173e5b",
+        "appliedAt": "2026-11-08T16:04:16.090Z"
+      },
+      {
+        "id": 5,
+        "name": "tokens_prices",
+        "sha256": "343a7f93f163ac37b6b03746a73311d3d3c890461bd095e49855eb9e5462570f",
+        "appliedAt": "2026-11-08T16:04:16.157Z"
+      },
+      {
+        "id": 6,
+        "name": "provenance_not_null",
+        "sha256": "d6f9d0cf53135dfedeba5b9108015d6e857832eb45784cc2cfb64c7c91c7e40a",
+        "appliedAt": "2026-11-11T16:25:36.876Z"
+      },
+      {
+        "id": 7,
+        "name": "job_params",
+        "sha256": "e0bd10b7e47fd5cee5e031ad29a10c066c0e9a5d461710bcf8575f184f627766",
+        "appliedAt": "2026-11-12T23:30:08.493Z"
+      },
+      {
+        "id": 8,
+        "name": "chain_prices",
+        "sha256": "2c188e6e1cbaff3ec791a0e63690aa35522d3dd1448e22edead6e24de8233a67",
+        "appliedAt": "2026-11-17T05:02:49.545Z"
+      }
+    ],
+    "pending": [],
+    "changed": [],
+    "state": "current"
+  },
+  "registry": {
+    "added": [],
+    "missing": [],
+    "returned": [],
+    "configChanged": []
+  }
+}
+== switch stage to orion-2026.12.10.1
+{
+  "from": "orion-2026.12.09.3",
+  "to": "orion-2026.12.10.1",
+  "migrations": [],
+  "registry": [
+    {
+      "assetId": "aero",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:10.696Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "8b0352283ee83d1d904bf56975dad00ab7c39b8a3b13af91b90ece456879a7b1",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817063,
+      "lastRunAt": "2026-12-10T02:46:33.603Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "cake",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:11.952Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "a4da1200171aa5c73b9543b1a92fbe220934b3e9fd06c05f263ac4bcd22cea4b",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817064,
+      "lastRunAt": "2026-12-10T02:46:36.939Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "crv",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:13.182Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "55b52e1fa4f5b1e336add007a1637d6a8924629bb63d020843ef3c1e06be33b3",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817065,
+      "lastRunAt": "2026-12-10T02:46:39.481Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "cvxcrv",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:14.430Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "f792c7ab2bda6d5eb6c2593f92bda9c6f9160b1e5648da3def9a667f23fa0d01",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817066,
+      "lastRunAt": "2026-12-10T02:46:42.106Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "hype",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:15.675Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "adfd4ee9cfb82e55d204c86eb133a6b09d5a91b54e79f727d0ab2344a7b9cb5c",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817067,
+      "lastRunAt": "2026-12-10T02:46:49.680Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "link",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:16.912Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "f0994df56fb7ab98837ebce2f8d83bb8503efefd3c3af723d8689806bb11c2c7",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817068,
+      "lastRunAt": "2026-12-10T02:46:51.455Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "lit",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:18.157Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "4f2495ba6269b3f23cf1039a2f0f88c522eab41888b85079042163e378410237",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817069,
+      "lastRunAt": "2026-12-10T02:47:45.411Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "pump",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:19.384Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "16c41c3d9db8055466c7d8d48b268c69c79d9fcb54013c8dfb80bf463b3760b3",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817070,
+      "lastRunAt": "2026-12-10T03:05:38.384Z",
+      "lastOutcome": "done (report_unavailable)"
+    },
+    {
+      "assetId": "sdcrv",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:20.632Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "bb3a58dae0d77a00ae31ad4b29f5d7d3bb47c7aaf53b4cea6700316dcaf93635",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817071,
+      "lastRunAt": "2026-12-10T03:05:42.977Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "sky",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:21.852Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "33fda1251d993c36003b17c959dac48269d2ca7ed3683d2018e68d0c21478ed9",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817072,
+      "lastRunAt": "2026-12-10T03:05:44.782Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "uni",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:23.092Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "78c1f3e011f86b601cc0d36843c222b231457de5509333691413ab2afe9b8d44",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817073,
+      "lastRunAt": "2026-12-10T03:05:45.571Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "vvv",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:24.349Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "65e5cae9632927abea3c051b5f32d1d587a973acd23f96888bd68a49d80ab381",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817074,
+      "lastRunAt": "2026-12-10T03:06:08.381Z",
+      "lastOutcome": "done"
+    },
+    {
+      "assetId": "ycrv",
+      "state": "active",
+      "stateSince": "2026-11-04T20:52:25.596Z",
+      "stateBy": "mike via raymond",
+      "stateReason": null,
+      "pausedFrom": null,
+      "configHash": "a3b3aa21136813bc61e68ea0c740af3e23315ef123782feeaf9b7e78c952f9a9",
+      "firstSeenRelease": "orion-2026.11.04.2",
+      "lastJobId": 1817075,
+      "lastRunAt": "2026-12-10T03:06:10.437Z",
+      "lastOutcome": "done"
+    }
+  ],
+  "next": "soak on orion-2026.12.10.1 (its first scheduled nightly); to go back: orion-remote rollback"
+}
+== deploy report (stage)
+before: orion-2026.12.09.3
+after:  orion-2026.12.10.1
+migrations applied: none
+registry changes: none
+next: levels 2026-12-10T12:15:00.000Z
+next nightly: 2026-12-11T02:45:00.000Z
+soak: not gated (stage)
