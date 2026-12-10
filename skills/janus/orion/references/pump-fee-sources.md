@@ -52,7 +52,10 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
 - J5 balance drill (sig list + 96-pt grid + bisection) found every J5 op for ~400 sig pages + 180-380 getTransaction/day;
   a single sequential getTransaction loop runs ~2.7/s (latency-bound): shard by index across processes sharing one
   flock throttle to reach the 8 req/s cap. Never `pkill -f <script>` from the terminal tool: it matches its own shell.
-- App fee (web+mobile 0.45%): KfHbT5...-signed USDC inflows to 4iWr1P...; ~4.2k getTransaction/day; since 10-19.
+- App fee (web+mobile 0.45%): KfHbT5...-signed USDC inflows to 4iWr1P...; ~4.2k getTransaction/day. KfHbT5 took fees
+  from 10-19 20:17Z (its USDC ATA 3F72P7 created then) but swept NOTHING until 10-21 20:34:40Z (one 83.6k + 44x~5.4k
+  catch-up = ~2 days of backlog, 331.6k on 10-21); 10-20 has 0 sweeps. First clean sweep day = 10-22. Details:
+  workspace/orion/phase3-proof/r6/investigate/app-early/findings.md.
 - No single convergence wallet; sampling random blocks FAILED exact checks (Mayhem 4.5x high, app fee 2.5x low) —
   don't propose sampled estimators for lumpy fee streams.
 - Burn wallets 99mRw3/9jHrTC retired 2026-11-05/06; burns now via 2ifjK... and 78hoB.... Nothing burned before
