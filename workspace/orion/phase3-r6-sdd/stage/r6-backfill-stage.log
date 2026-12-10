@@ -77,3 +77,14 @@ window ok (now 19:08 UTC (11:08 PST); next closed: backfill gate (stage nightly 
 fit ok (flow_usd.app_fees --backfill-days 42: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 20:23 UTC)
 no pump backfill job queued or running
 queued job 1852254 (flow_usd.app_fees --backfill-days 42 of 7..51, slot 2026-12-10T19:08:41.119Z); waiting (jobs every 60s, at most 240 polls)
+job 1852254 done (written: flow_usd.app_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.app_fees_daily  wrote flow_usd.app_fees
+      note: flow_usd.app_fees: not in the series, skipped: 34 days from 2026-11-05 to 2026-12-08
+    anomaly #161 cross_check_mismatch on flow_usd.app_fees (advisory)
+    anomaly #162 cross_check_mismatch on flow_usd.app_fees (advisory)
+    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
+window ok (now 20:04 UTC (12:04 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
+fit ok (flow_usd.app_fees --backfill-days 49: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 21:19 UTC)
+no pump backfill job queued or running
+queued job 1854253 (flow_usd.app_fees --backfill-days 49 of 7..51, slot 2026-12-10T20:04:14.414Z); waiting (jobs every 60s, at most 240 polls)
