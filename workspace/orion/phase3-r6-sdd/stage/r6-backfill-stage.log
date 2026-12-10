@@ -1,90 +1,23 @@
-start 14:32:48
-== 0 timing (stage) 14:32:48
-window ok (now 14:32 UTC (06:32 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-== 1 prices (sql-ro sol_hours, pump_hole) 14:32:48
+== 0 timing (stage) 21:14:47
+window ok (now 21:14 UTC (13:14 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
+== 1 prices (sql-ro sol_hours, pump_hole) 21:14:47
 sol prices ok (24 chain hours on every day 2026-10-16..2026-12-09: no prices job needed)
 pump hole ok (2026-11-30T06:00:00Z already priced: no prices job needed)
 prices ok (SOL 24 chain hours on every day 2026-10-17..2026-12-09, 2026-10-16 24; PUMP 2026-11-30T06:00:00Z priced)
-== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 14:32:53
+== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 21:14:52
 plan ok (flow_usd.mayhem_fees: nothing missing 2026-10-17..2026-12-09, no job)
 plan ok (flow_usd.terminal_fees: nothing missing 2026-10-17..2026-12-09, no job)
 plan ok (flow_usd.pumpswap_fees_sol: nothing missing 2026-11-26..2026-12-09, no job)
 plan ok (flow_usd.pumpswap_fees_usdc: nothing missing 2026-11-26..2026-12-09, no job)
 plan ok (flow_usd.curve_fees: nothing missing 2026-10-17..2026-12-09, no job)
-plan ok (flow_usd.app_fees: missing 2026-10-20..2026-12-02 (44); --backfill-days 7 14 21 28 35 42 49 51 (2026-10-20..2026-12-09, one job per ~7-day step, ruling R24; stored days are skipped)
-window ok (now 14:32 UTC (06:32 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 7: 1 day(s) x ~4500 calls at 8/s = ~0.2 h, ends ~2026-12-10 14:42 UTC)
+== 3 burn refill (2026-11-29 -> yesterday) 21:14:54
+burn plan ok (flow_usd.buyback missing 2026-11-30; --backfill-days 11 = 2026-11-29..2026-12-09)
+window ok (now 21:14 UTC (13:14 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
 no pump backfill job queued or running
-queued job 1842330 (flow_usd.app_fees --backfill-days 7 of 7..51, slot 2026-12-10T14:32:58.168Z); waiting (jobs every 60s, at most 240 polls)
-job 1842330 done (written: flow_usd.app_fees 0)
+queued job 1856811 (burn pair, slot 2026-12-10T21:14:56.712Z); waiting (jobs every 60s, at most 240 polls)
+job 1856811 done (written: flow_tokens.buyback 0, flow_usd.buyback 1)
   PUMP fetch ok
-    ok       adapter:pump.app_fees_daily
-      note: flow_usd.app_fees: no new or revised day in 2026-12-03 to 2026-12-09
-      note: flow_usd.app_fees: not in the series, skipped: 6 days from 2026-12-03 to 2026-12-08
-    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
-window ok (now 14:34 UTC (06:34 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 14: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 15:49 UTC)
-no pump backfill job queued or running
-queued job 1842367 (flow_usd.app_fees --backfill-days 14 of 7..51, slot 2026-12-10T14:34:04.005Z); waiting (jobs every 60s, at most 240 polls)
-job 1842367 done (written: flow_usd.app_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.app_fees_daily  wrote flow_usd.app_fees
-      note: flow_usd.app_fees: not in the series, skipped: 6 days from 2026-12-03 to 2026-12-08
-    anomaly #146 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #147 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #148 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
-window ok (now 15:47 UTC (07:47 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 21: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 17:02 UTC)
-no pump backfill job queued or running
-queued job 1844996 (flow_usd.app_fees --backfill-days 21 of 7..51, slot 2026-12-10T15:47:05.347Z); waiting (jobs every 60s, at most 240 polls)
-job 1844996 done (written: flow_usd.app_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.app_fees_daily  wrote flow_usd.app_fees
-      note: flow_usd.app_fees: not in the series, skipped: 13 days from 2026-11-26 to 2026-12-08
-    anomaly #149 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #150 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #151 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #152 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #153 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
-window ok (now 16:55 UTC (08:55 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 28: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 18:10 UTC)
-no pump backfill job queued or running
-queued job 1847481 (flow_usd.app_fees --backfill-days 28 of 7..51, slot 2026-12-10T16:56:00.082Z); waiting (jobs every 60s, at most 240 polls)
-job 1847481 done (written: flow_usd.app_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.app_fees_daily  wrote flow_usd.app_fees
-      note: flow_usd.app_fees: not in the series, skipped: 20 days from 2026-11-19 to 2026-12-08
-    anomaly #154 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #155 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #156 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #157 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #158 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
-window ok (now 18:16 UTC (10:16 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 35: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 19:31 UTC)
-no pump backfill job queued or running
-queued job 1850362 (flow_usd.app_fees --backfill-days 35 of 7..51, slot 2026-12-10T18:16:12.821Z); waiting (jobs every 60s, at most 240 polls)
-job 1850362 done (written: flow_usd.app_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.app_fees_daily  wrote flow_usd.app_fees
-      note: flow_usd.app_fees: not in the series, skipped: 27 days from 2026-11-12 to 2026-12-08
-    anomaly #159 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #160 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
-window ok (now 19:08 UTC (11:08 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 42: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 20:23 UTC)
-no pump backfill job queued or running
-queued job 1852254 (flow_usd.app_fees --backfill-days 42 of 7..51, slot 2026-12-10T19:08:41.119Z); waiting (jobs every 60s, at most 240 polls)
-job 1852254 done (written: flow_usd.app_fees 7)
-  PUMP fetch ok
-    ok       adapter:pump.app_fees_daily  wrote flow_usd.app_fees
-      note: flow_usd.app_fees: not in the series, skipped: 34 days from 2026-11-05 to 2026-12-08
-    anomaly #161 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #162 cross_check_mismatch on flow_usd.app_fees (advisory)
-    anomaly #145 cross_check_mismatch on flow_usd.app_fees (advisory)
-window ok (now 20:04 UTC (12:04 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-fit ok (flow_usd.app_fees --backfill-days 49: 8 day(s) x ~4500 calls at 8/s = ~1.2 h, ends ~2026-12-10 21:19 UTC)
-no pump backfill job queued or running
-queued job 1854253 (flow_usd.app_fees --backfill-days 49 of 7..51, slot 2026-12-10T20:04:14.414Z); waiting (jobs every 60s, at most 240 polls)
+    ok       adapter:solana.supply_burn_daily  wrote flow_usd.buyback
+      note: flow_tokens.buyback: no new or revised day in 2026-11-29 to 2026-12-09
+== 4 verify (sql-ro days) 21:15:59
+STOP: flow_usd.app_fees missing 2026-10-20..2026-10-21 (2)
