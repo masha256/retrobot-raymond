@@ -1,23 +1,36 @@
-== 0 timing (stage) 21:14:47
-window ok (now 21:14 UTC (13:14 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-== 1 prices (sql-ro sol_hours, pump_hole) 21:14:47
-sol prices ok (24 chain hours on every day 2026-10-16..2026-12-09: no prices job needed)
+== 0 timing (stage) 21:06:26
+window ok (now 21:06 UTC (13:06 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
+== 1 prices (sql-ro sol_hours, pump_hole) 21:06:26
+sol prices ok (24 chain hours on every day 2026-10-16..2026-12-10: no prices job needed)
 pump hole ok (2026-11-30T06:00:00Z already priced: no prices job needed)
-prices ok (SOL 24 chain hours on every day 2026-10-17..2026-12-09, 2026-10-16 24; PUMP 2026-11-30T06:00:00Z priced)
-== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 21:14:52
-plan ok (flow_usd.mayhem_fees: nothing missing 2026-10-17..2026-12-09, no job)
-plan ok (flow_usd.terminal_fees: nothing missing 2026-10-17..2026-12-09, no job)
-plan ok (flow_usd.pumpswap_fees_sol: nothing missing 2026-11-26..2026-12-09, no job)
-plan ok (flow_usd.pumpswap_fees_usdc: nothing missing 2026-11-26..2026-12-09, no job)
-plan ok (flow_usd.curve_fees: nothing missing 2026-10-17..2026-12-09, no job)
-== 3 burn refill (2026-11-29 -> yesterday) 21:14:54
-burn plan ok (flow_usd.buyback missing 2026-11-30; --backfill-days 11 = 2026-11-29..2026-12-09)
-window ok (now 21:14 UTC (13:14 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
-no pump backfill job queued or running
-queued job 1856811 (burn pair, slot 2026-12-10T21:14:56.712Z); waiting (jobs every 60s, at most 240 polls)
-job 1856811 done (written: flow_tokens.buyback 0, flow_usd.buyback 1)
-  PUMP fetch ok
-    ok       adapter:solana.supply_burn_daily  wrote flow_usd.buyback
-      note: flow_tokens.buyback: no new or revised day in 2026-11-29 to 2026-12-09
-== 4 verify (sql-ro days) 21:15:59
-STOP: flow_usd.app_fees missing 2026-10-20..2026-10-21 (2)
+prices ok (SOL 24 chain hours on every day 2026-10-17..2026-12-10, 2026-10-16 24; PUMP 2026-11-30T06:00:00Z priced)
+== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 21:06:31
+plan ok (flow_usd.mayhem_fees: nothing missing 2026-10-17..2026-12-10, no job)
+plan ok (flow_usd.terminal_fees: nothing missing 2026-10-17..2026-12-10, no job)
+plan ok (flow_usd.pumpswap_fees_sol: nothing missing 2026-11-26..2026-12-10, no job)
+plan ok (flow_usd.pumpswap_fees_usdc: nothing missing 2026-11-26..2026-12-10, no job)
+plan ok (flow_usd.curve_fees: nothing missing 2026-10-17..2026-12-10, no job)
+plan ok (flow_usd.app_fees: nothing missing 2026-10-22..2026-12-10, no job)
+== 3 burn refill (2026-11-29 -> yesterday) 21:06:33
+burn plan ok (nothing missing 2026-11-29..2026-12-10, no job)
+== 4 verify (sql-ro days) 21:06:33
+  flow_usd.mayhem_fees 2026-10-17..2026-12-10: 55 days; basis - 55
+  flow_usd.terminal_fees 2026-10-17..2026-12-10: 55 days; basis - 55
+  flow_usd.pumpswap_fees_sol 2026-11-26..2026-12-10: 15 days; basis - 15
+  flow_usd.pumpswap_fees_usdc 2026-11-26..2026-12-10: 15 days; basis - 15
+  flow_usd.curve_fees 2026-10-17..2026-12-10: 55 days; basis - 55
+  flow_usd.app_fees 2026-10-22..2026-12-10: 50 days; basis - 50
+  flow_usd.buyback 2026-10-17..2026-12-10: 55 days; basis - 55
+  flow_tokens.buyback 2026-10-17..2026-12-10: 55 days; basis - 55
+verify ok (8 metrics, exactly one active one-day row per day from each line's started to 2026-12-10; flow_usd.buyback has 2026-11-30)
+== 5 purge: counts and open anomalies (sql-ro) 21:06:34
+  flow_usd.llama_revenue: 556 rows (132 superseded) 2025-10-12 00:00..2026-12-09 00:00
+  flow_usd.buyback: 363 rows (0 superseded) 2025-10-20 00:00..2026-10-17 00:00
+  flow_tokens.buyback: 366 rows (3 superseded) 2025-10-20 00:00..2026-10-17 00:00
+purge rows ok (1285 pump rows to purge: flow_usd.llama_revenue 556, flow_usd.buyback 363, flow_tokens.buyback 366; 0 open anomalies)
+== 5 purge: dry run (llama) 21:06:37
+  flow_usd.llama_revenue: observations 556 superseded 132 days 2025-10-12..2026-12-09 valueSum 793724109.7999997 fetchCursors 1 latestLevels 0 watchState 0
+purge dry ok (llama: flow_usd.llama_revenue 556)
+== 5 purge: dry run (burn) 21:06:38
+orion-remote: unknown or misplaced option for this verb (usage: data purge <asset> --metrics <k1,k2,...> [--source-type <rung>] [--yes] (a dry run without --yes))
+STOP: /home/hermes/r6-stage/purge-dry-burn.json: not readable JSON (Expecting value: line 1 column 1 (char 0))

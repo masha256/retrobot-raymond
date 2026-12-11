@@ -1,0 +1,23 @@
+== 0 timing (stage) 21:14:47
+window ok (now 21:14 UTC (13:14 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
+== 1 prices (sql-ro sol_hours, pump_hole) 21:14:47
+sol prices ok (24 chain hours on every day 2026-10-16..2026-12-09: no prices job needed)
+pump hole ok (2026-11-30T06:00:00Z already priced: no prices job needed)
+prices ok (SOL 24 chain hours on every day 2026-10-17..2026-12-09, 2026-10-16 24; PUMP 2026-11-30T06:00:00Z priced)
+== 2 revenue backfill (sql-ro days, then per line that misses a day one job per ~7-day step, ruling R24) 21:14:52
+plan ok (flow_usd.mayhem_fees: nothing missing 2026-10-17..2026-12-09, no job)
+plan ok (flow_usd.terminal_fees: nothing missing 2026-10-17..2026-12-09, no job)
+plan ok (flow_usd.pumpswap_fees_sol: nothing missing 2026-11-26..2026-12-09, no job)
+plan ok (flow_usd.pumpswap_fees_usdc: nothing missing 2026-11-26..2026-12-09, no job)
+plan ok (flow_usd.curve_fees: nothing missing 2026-10-17..2026-12-09, no job)
+== 3 burn refill (2026-11-29 -> yesterday) 21:14:54
+burn plan ok (flow_usd.buyback missing 2026-11-30; --backfill-days 11 = 2026-11-29..2026-12-09)
+window ok (now 21:14 UTC (13:14 PST); next closed: backfill gate (stage nightly 02:45 UTC -4 h / +2 h) from 22:45 UTC (14:45 PST))
+no pump backfill job queued or running
+queued job 1856811 (burn pair, slot 2026-12-10T21:14:56.712Z); waiting (jobs every 60s, at most 240 polls)
+job 1856811 done (written: flow_tokens.buyback 0, flow_usd.buyback 1)
+  PUMP fetch ok
+    ok       adapter:solana.supply_burn_daily  wrote flow_usd.buyback
+      note: flow_tokens.buyback: no new or revised day in 2026-11-29 to 2026-12-09
+== 4 verify (sql-ro days) 21:15:59
+STOP: flow_usd.app_fees missing 2026-10-20..2026-10-21 (2)

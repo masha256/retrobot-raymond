@@ -200,8 +200,8 @@ queries(id TEXT, sweep_id, symbol, template, text)  PK(sweep_id, id)
 calls(id, sweep_id, arm, query_id, started_at, latency_ms, attempts, http_status, status,
       n_hits, text_chars, input_tokens, output_tokens, cost_usd, issued_query, raw_path, error)
 hits(id, call_id, rank, url, canon_url, title, provider_date_raw, provider_ts, snippet)
-items(canon_url PRIMARY KEY, symbol, first_seen_at, best_title, best_snippet, judged_at,
-      label, true_published, event_id, judge_note)
+items(id INTEGER UNIQUE, canon_url, symbol, first_seen_at, best_title, best_snippet, judged_at,
+      label, true_published, event_id, judge_note, PRIMARY KEY(canon_url, symbol))
 events(id, symbol, headline, event_time, time_precision, magnitude, created_day)
 judge_runs(id, day, symbol, started_at, model, n_items, input_tokens, output_tokens, status, error)
 ```
