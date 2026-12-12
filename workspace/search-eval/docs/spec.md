@@ -88,7 +88,7 @@ and is reported as missing; it is not caught up late.
 |---|---|---|
 | `seval-full` | 07:30 | `sweep --kind full` |
 | `seval-news` | 01:30, 13:30, 19:30 | `sweep --kind news` |
-| `seval-judge` | 08:30 | `judge` then `report --day <today>` |
+| `seval-judge` | 08:30 | `judge` (TimeoutStartSec 5 h), then `report` as `ExecStopPost`, so it runs even if the judge fails or times out |
 
 `config.json` holds `start_date` (PT, the first full sweep) and `days: 7`. A sweep whose PT time
 falls before `start_date 07:30` or after `start_date + 7 days 07:30` is outside the window, which
@@ -101,7 +101,9 @@ recommendation section from the scorecard numbers, posts the scorecard to RET-28
 ## 5. Arms
 
 All arms: one query per call, 10 results, no date, domain or recency filters, a 30 s timeout, and at
-most 4 calls in flight per arm (arms run concurrently with each other).
+most 4 calls in flight per arm (arms run concurrently with each other). Call starts are paced per arm:
+Exa at least 0.15 s apart (its 10 QPS limit), and each Parallel arm 0.25 s apart (the two share one key's
+600/min). Each arm's first calls run serially until one is not `auth`, so a dead key costs exactly 3 calls.
 
 Retry once after 2 s on a timeout, a connection error, HTTP 5xx or HTTP 429. For a 429, honour
 `retry-after` up to 10 s. Each call records its attempt count.
@@ -207,7 +209,8 @@ judge_runs(id, day, symbol, started_at, model, n_items, input_tokens, output_tok
 ```
 
 `status` is one of `ok`, `no_results`, `no_search`, `rate_limited`, `http_error`, `timeout`, `auth`,
-`skipped_auth` or `parse_error`. `no_results` means HTTP 200 with zero hits. It counts as ok for the
+`skipped_auth`, `parse_error` or `store_error`. `store_error` means the response could not be stored, e.g. a
+hit URL that breaks the store; it never aborts the sweep. Any exception in a worker is recorded as a call. `no_results` means HTTP 200 with zero hits. It counts as ok for the
 error rate and as zero for recall.
 
 `provider_ts` is UTC ISO. Date-only values become 00:00Z. A relative value ("3 days ago") is taken
@@ -260,9 +263,11 @@ a known id or a `new_events` key. On failure, one retry with the validation erro
 failure records `judge_runs.status = 'invalid'` and leaves those items unjudged for the next run.
 
 Material events are those with magnitude ≥ 3. An event's `event_time` is the earliest credible
-publication time, as the judge reads it from the items. The harness then lowers it to the earliest
-`provider_ts` among the event's items if that is earlier and within 48 h, and the precision becomes
-`minute`.
+publication time, as the judge reads it from the items; it is also kept unchanged as `judge_event_time`.
+The harness then lowers `event_time` to the earliest `provider_ts` among the event's items that is
+earlier than `judge_event_time` and within 48 h of it, and the precision becomes `minute`. Only provider
+dates with a real clock time count: date-only values, relative values ("3 days ago") and placeholder
+midnights (`T00:00:00`) do not.
 
 Spot check: after judging, `spot-check/<D>.md` lists 25 random items judged that day, with url,
 title, label, true date, event headline and magnitude. It draws 10 from `material` and 15 from the
@@ -279,13 +284,19 @@ day's unit. Each metric is per arm, per day and over the week.
    - `recall_full`: the share of those events the arm returned in D's full sweep.
    - `recall_any`: the share it returned in any of D's sweeps.
 
+   An event can be ground truth on several days, once for each day new coverage of it first appears.
+   Week totals sum the event-days. `recall_full` only sums days that had a full sweep: day 8 has news
+   sweeps only.
+
    Also reported: seeds found per full sweep, and recall split by template.
 2. **Precision.** Over the arm's hits on D, scored per hit:
    - 1 for material or relevant, provided the hit is not misdated and not stale-as-new;
    - 0 otherwise.
 
-   The rates of `off_topic`, `seo_filler`, misdated and stale-as-new are reported separately, along
-   with the share of unjudged hits (expected 0).
+   The `off_topic` and `seo_filler` rates and the share of unjudged hits (expected 0) are reported
+   separately. Misdated and stale-as-new are rates over hits that carry a provider date, shown beside each
+   arm's share of dated hits. An arm that returns no dates, like Tavily with `topic: general`, cannot be
+   caught misdating, and the dated share makes that visible.
 3. **Liveness.** Only events with `event_time` on or after the window start and a precision of
    `minute` or `hour` count. For each event and arm, the lag is the `started_at` of the arm's first
    sweep that returned any item of the event, minus `event_time`. Reported: median and p75 lag in
@@ -309,7 +320,10 @@ day's unit. Each metric is per arm, per day and over the week.
      and $5/M output. The subscription quota it actually used is shown in tokens. The judge's tokens
      are reported separately.
 
-`report --day D` writes a short table of these metrics for D, plus missing sweeps and errors.
+`report --day D` writes a short table of these metrics for D, plus missing sweeps and errors. It also
+reports per-arm complete sweeps: a sweep is complete for an arm when at least 95% of the queries it
+SENT (`sweeps.n_queries`) ended `ok` or `no_results`, so missing calls count as failures. This is the
+§1 success test. Two failed sweeps in a row are flagged.
 `report --final` writes `reports/scorecard.md`, which contains:
 - the week table per arm;
 - the per-day recall table;

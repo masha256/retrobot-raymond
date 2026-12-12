@@ -1,0 +1,34 @@
+[
+ {
+  "id": "bn254-lighter",
+  "symbol": "LIT",
+  "query": "Lighter BN254 security warning",
+  "event_time": "2026-12-06T14:12:23Z",
+  "must_match": "(?i)bn254",
+  "note": "EF blog 'A security warning about the BN254 curve' (Drake, Sanso), EF X post 2129579712187949567; Lighter verifies a BN254 PLONK wrapper. RET-248 miss."
+ },
+ {
+  "id": "link-sp-datalink",
+  "symbol": "LINK",
+  "query": "Chainlink S&P Global stablecoin assessments DataLink Canton",
+  "event_time": "2026-12-09T14:00:00Z",
+  "must_match": "(?i)datalink|canton|(s&p|s-p|spglobal|s-and-p).{0,80}stablecoin|stablecoin.{0,80}(s&p|s-p|spglobal|s-and-p)",
+  "note": "PRNewswire 14:00 UTC 9 Dec; Chainlink X 2130664297017520634 at 14:02 UTC. RET-248 miss."
+ },
+ {
+  "id": "hood-us-perps",
+  "symbol": "HOOD",
+  "query": "Robinhood perpetual futures launch US",
+  "event_time": "2026-12-08T17:30:25Z",
+  "must_match": "(?i)perp",
+  "note": "Robinhood X 2130354322508496957 'Long story short: perps are here'. RET-248 find."
+ },
+ {
+  "id": "ankr-dot-winddown",
+  "symbol": "DOT",
+  "query": "Ankr liquid staking wind down DOT ankrDOT",
+  "event_time": "2026-12-08T16:02:13Z",
+  "must_match": "(?i)ankr",
+  "note": "Ankr X 2130332126662808023 + docs changelog 8 Dec; deposits close 10 Dec. RET-248 find."
+ }
+]

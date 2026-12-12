@@ -66,6 +66,16 @@ the Claude subscription instead of a metered Console key.
 Client-side vendor search tools (Parallel etc.) also work on the subscription token; their design,
 costs and the MCP question are in `vendor-web-tools.md`.
 
+## Thinking is on by default for sonnet-5
+
+- `claude-sonnet-5` uses adaptive thinking unless the request sends `thinking: {"type": "disabled"}`. A
+  JSON grading call over 10 items spent 5,040 of 6,197 output tokens thinking. A 46-item batch hit
+  `max_tokens` 16000 twice and returned no JSON. The fix (`thinking: disabled`) brought it down to about
+  4.2k output tokens and 34 s per batch. For bulk structured output, set thinking explicitly; never
+  rely on the default.
+- Diagnose with one direct call: read `usage.output_tokens_details.thinking_tokens` and the content
+  block types (`thinking` vs `text`).
+
 ## Custom submit tools (the model hands back structured output)
 
 - Keep a submit tool's `input_schema` FLAT: scalar properties only (`catalyst_score`,
@@ -78,6 +88,13 @@ costs and the MCP question are in `vendor-web-tools.md`.
   A per-call counter hits a "two rejections" limit inside the first response and stops the run
   before the model ever sees the errors. The tell: every rejected run has `requests = 1`.
 - Validation errors returned to the model must name the fields as the model sent them.
+- sonnet-5 thinks by default when the request has no `thinking` field. For a batch
+  structured-output call (a judge grading dozens of items into JSON), send
+  `thinking: {type: "disabled"}` explicitly. Otherwise thinking takes most of `max_tokens`
+  (~500 thinking tokens per item) and the JSON comes back truncated or missing. The tell:
+  `output_tokens` equals `max_tokens` and `usage.output_tokens_details.thinking_tokens` is large.
+  Pin the request body (model, max_tokens, thinking) in a unit test, because fixture-driven tests
+  never see this.
 - To diagnose a batch of failed runs, walk every transcript and count the failure modes: clean
   single call, multi-call response, markup leak, rejection detail. Do this before ruling on a fix.
   The counts show whether it is the model, the schema or the loop.

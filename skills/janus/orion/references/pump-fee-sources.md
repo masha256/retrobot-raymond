@@ -19,10 +19,15 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   The SOL sweep is usually at 00:00:00Z but can be seconds late (10-28: 00:00:04Z, no skipped slot): the adapter
   accepts it anywhere in the 60 s scan window with advisory `pump:mayhem_late_sweep` (each sweep takes everything since
   the previous one, so totals are conserved). Before blaming a skipped slot, `getBlocks(slot-30, slot)` + `getBlockTime`.
+  It can also be EARLY (day 10-18's SOL sweep at 23:59:59Z, one slot before B(d+1)): the SOL window is
+  [boundaryAt(00:00Z-10 s), boundaryAt(+60 s)), early ones get `pump:mayhem_early_sweep`. Reserved balances only ever
+  drop at SweepFees (they are Mayhem-program PDAs), and daily sweeps run back to at least 2026-07.
   Never page Gygj9's signature list to find sweeps: it signs ~1000 txs/min (a 10-min scan covered ~5 min of chain).
-  Early history differs: for day 2026-10-18 the 10-19 00:00Z window held only the USDC sweep, no SOL sweep (10-21 on is
-  normal); see `workspace/orion/phase3-proof/r6/investigate/mayhem-early/findings.md` before assuming the daily model
-  holds for 10-17..10-20. Slots run ~403k/day (~4.67/s): anchor bisections on a known day-first slot, not 2.5/s.
+  Cheap probes instead: a reserved recipient's USDC ATA (D3ANwvai..., owner 463MEn, ~500 txs/day) sees every USDC
+  SweepFees (each touches all 8 reserved USDC ATAs; SOL sweeps touch none of them) -> the USDC part of day d is listed
+  over [d 00:30Z, d+1 00:30Z), closing before prod's 00:45Z nightly; a reserved WSOL account (BZeq7y8a..., owner 463MEn)
+  sees every SOL sweep -> used only on a held (no-sweep) day to prove no mid-day sweep.
+  Slots run ~403k/day (~4.67/s): anchor bisections on a known day-first slot, not 2.5/s.
 - Exact-shape asserts proven on a 7-day window (exact second, one sweep/day, account sets) meet older chain behaviour
   only in the full stage backfill: expect a STOP per quirk, each needing RPC diagnosis -> ruling -> fix -> new tag ->
   redeploy -> rerun (the runner resumes from stored steps). Budget hours for it before the Sunday refresh.
@@ -47,6 +52,9 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
 - Terminal's USDC-leg guard: direct residual = ΔHDyBe6 - swap USDC in + forwards out must be >= 0 and <= a cap. A swap
   just before midnight forwarded just after lands in day d's residual: look 120 s past B(d+1) for forwards and add their
   swaps to day d's GUARD set only. Consequence: a run before ~00:03Z can't measure yesterday (needs that window final).
+- Curve's live sweeper check (Δtotal_claimed of the 8 vaults == the sweeper's SweepBuyback sum over the run) once fell
+  short by one sweep 2 slots before the end read: signature-index lag, not a second signer (re-listing closed it to the
+  lamport). The check now waits for the index and re-lists before failing.
 - Measured 7d (12-01..07) vs DefiLlama: six lines = 89.3% coverage; Terminal +7.8%; curve/mayhem/terminal/app match
   hand-checked scoping to <=0.08%. Unread: USDC/other-quote curve fees, graduation, Perps.
 - J5 balance drill (sig list + 96-pt grid + bisection) found every J5 op for ~400 sig pages + 180-380 getTransaction/day;
@@ -54,7 +62,8 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   flock throttle to reach the 8 req/s cap. Never `pkill -f <script>` from the terminal tool: it matches its own shell.
 - App fee (web+mobile 0.45%): KfHbT5...-signed USDC inflows to 4iWr1P...; ~4.2k getTransaction/day. KfHbT5 took fees
   from 10-19 20:17Z (its USDC ATA 3F72P7 created then) but swept NOTHING until 10-21 20:34:40Z (one 83.6k + 44x~5.4k
-  catch-up = ~2 days of backlog, 331.6k on 10-21); 10-20 has 0 sweeps. First clean sweep day = 10-22. Details:
+  catch-up = ~2 days of backlog, 331.6k on 10-21); 10-20 has 0 sweeps. Mike chose: the app line starts 10-22 (first
+  clean sweep day), the ~$307k of 10-20/21 named in the notes, not estimated. Details:
   workspace/orion/phase3-proof/r6/investigate/app-early/findings.md.
 - No single convergence wallet; sampling random blocks FAILED exact checks (Mayhem 4.5x high, app fee 2.5x low) —
   don't propose sampled estimators for lumpy fee streams.

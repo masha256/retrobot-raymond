@@ -113,6 +113,17 @@ the basis for any harness or adapter. All five use plain HTTPS JSON, so the stdl
 | Brave | `GET api.search.brave.com/res/v1/web/search?q=&count=&extra_snippets=true`, `x-subscription-token` | `web.results[].description` plus `extra_snippets` | `page_age` ISO | ≈$5/1k; up to $20 a month free | ~0.6 s |
 | Anthropic server `web_search` | Messages API with `web_search_20250305`, `max_uses 1`, on haiku | `web_search_tool_result.content[]` of `{url, title, page_age, encrypted_content}` | `page_age` is RELATIVE ("0 days ago"); convert it against the call time | $10/1k on a metered key; on the subscription it counts against quota, ≈11k input tokens per search | ~5 s |
 
+Bad-key responses (to map to `auth` and not retry): Parallel 401 `{"code":16,...}`, Exa 401, Tavily
+401 `{"detail":{"error":...}}`, and Brave **HTTP 422** `{"error":{"code":"SUBSCRIPTION_TOKEN_INVALID"}}`.
+Treat Brave's 422 as auth, because a generic 4xx mapping would call a dead key a plain error
+every call. Brave's `title`, `description` and `extra_snippets` carry `<strong>` tags, so strip
+them before counting characters. Brave omits the `web` key entirely when there are no results
+(`type: "search"` only), which is a no-results reply, not a parse error.
+
+For seed events with a known timestamp, an X/Twitter status id encodes its post time:
+`ms = (id >> 22) + 1288834974657`. That is often the earliest primary timestamp for an exchange or
+protocol announcement.
+
 The Anthropic result text is encrypted. Only the model can read it, so you can't grade its snippets
 or count its characters. Compare it on the URL, title and page_age, and measure its evidence volume as
 `usage.input_tokens`. The model may also rewrite the query, so record `server_tool_use.input.query`.

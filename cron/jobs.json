@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2329
+        "completed": 2330
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-12T08:15:00-08:00",
-      "last_run_at": "2026-12-12T06:15:48.254354-08:00",
+      "next_run_at": "2026-12-12T09:15:00-08:00",
+      "last_run_at": "2026-12-12T07:15:44.210913-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-12T07:15:34.939667-08:00",
-        "by": "uranus:2446890:f27f93e14d93469485cc0a230fc72ffd"
+        "at": "2026-12-12T08:15:35.255738-08:00",
+        "by": "uranus:2446890:bac2118c499c48348cb09e9dde6ffd04"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-12T07:15:00-08:00",
-        "dispatched_at": "2026-12-12T07:15:33.312858-08:00",
+        "scheduled_at": "2026-12-12T08:15:00-08:00",
+        "dispatched_at": "2026-12-12T08:15:33.283780-08:00",
         "lateness_seconds": 33.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "e75aa2155ca34025971d88093f68eaab"
+        "dc37b4d87698445d9c296526547eaa7a"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -476,7 +476,113 @@
       "canonical_completions": [
         "e31974ccf9934c47a44f32426dd224cd"
       ]
+    },
+    {
+      "id": "1d5037365a14",
+      "name": "RET-284 search-eval final scorecard",
+      "prompt": "RET-284: the one-week search-provider head-to-head (search-eval) ended at 07:30 PT today. Produce the final scorecard and recommendation for Mike. Your final response is posted to the RET-284 Linear thread.\n\nProject root: /home/hermes/.hermes/profiles/raymond/workspace/search-eval (standalone Python, no git). Spec: docs/spec.md. Ledger: docs/progress.md.\n\nSteps (terminal; use only plain commands, no python -c or heredocs):\n1. `cd /home/hermes/.hermes/profiles/raymond/workspace/search-eval && /usr/bin/python3 -m seval judge`. If it prints LOCKED (the 08:30 timer judge is still running), `sleep 300` and retry, up to 12 times.\n2. `/usr/bin/python3 -m seval report --final` (writes reports/scorecard.md), then `/usr/bin/python3 -m seval status`.\n3. `/usr/bin/python3 -m seval remove-timers`, then `systemctl --user list-timers 'seval-*' --no-pager` and confirm nothing is listed.\n4. Read reports/scorecard.md in full, and grep every reports/daily-*.md for its Flags lines.\n5. Replace the line `_To be written from the numbers above._` under `## Recommendation` in reports/scorecard.md with a recommendation built only from the scorecard's numbers. Choose one: keep Parallel (fast or advanced), switch to a named arm, or a mix (for example one arm for news-type queries and another for the rest). Name the deciding metrics with their values: recall full/any, liveness median and first-sweep share, precision and stale-as-new, chars per call, latency p95, error rate, complete sweeps, and cost per Pluto day. State the caveats:\n   - Anthropic text is encrypted, so its volume is in tokens.\n   - Misdated and stale-as-new are rates over DATED hits only. Read them beside the 'dated hits' column: an arm with few dated hits (e.g. Tavily) is not shown to be accurate, only unmeasured.\n   - Seeds measure persistence, not liveness.\n   - The judge is one model.\n   - Day 1's ground truth includes a backlog of pre-window events.\n\nFinal response format (Linear markdown, concise, a hedge-fund style memo, no filler):\n- A one-line verdict.\n- The week summary table copied from the scorecard (the `## Summary (week)` table).\n- 3-6 bullets on what decided it, with numbers.\n- Spend: paid cash total per provider and in total, plus Anthropic-arm and judge subscription tokens.\n- Flags, incomplete sweeps or missing sweeps, if any, and the spot-check disagreement count.\n- The path to reports/scorecard.md, and the next step: Pluto's production provider change is a follow-up decision for Mike.\nIf any step fails (e.g. there is no data, or every sweep is missing), say so plainly with the command output instead of a recommendation. Never invent numbers.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2026-12-20T10:00:00-08:00",
+        "display": "once at 2026-12-20 10:00"
+      },
+      "schedule_display": "once at 2026-12-20 10:00",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-12T07:54:33.825776-08:00",
+      "next_run_at": "2026-12-20T10:00:00-08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "linear",
+        "chat_id": "d10a6bde-9725-4c48-84dc-179b1410b1ef:1",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": "/home/hermes/.hermes/profiles/raymond/workspace/search-eval"
+    },
+    {
+      "id": "19d0cf1cf996",
+      "name": "RET-284 search-eval day-1 check",
+      "prompt": "RET-284 day-1 check for the search-eval harness (the search-provider head-to-head; first full sweep ran at 07:30 PT today, the judge at 08:30). Your final response is posted to the RET-284 Linear thread: keep it to 3-6 lines.\n\nProject root: /home/hermes/.hermes/profiles/raymond/workspace/search-eval. Use plain terminal commands only (no python -c, no heredocs). Do NOT run sweep, probe, install-timers or remove-timers.\n\n1. `cd /home/hermes/.hermes/profiles/raymond/workspace/search-eval && /usr/bin/python3 -m seval status`\n2. `systemctl --user list-timers 'seval-*' --no-pager` and `systemctl --user status seval-full.service seval-judge.service --no-pager | head -40`\n3. `ls -t logs | head` and read the newest full-*.log, judge-*.log and judge-report-*.log.\n4. If the judge is still running (seval-judge.service active), say so, report the sweep numbers only, and add that the daily report will follow at the end of the judge run.\n5. Otherwise read reports/daily-2026-12-13.md.\n\nReport:\n- Per arm: complete sweeps, ok rate, 429s, and latency p50 and p95.\n- Items judged, and judge runs that were invalid or errored.\n- Any flags.\n- Exa's and Parallel's 429 counts. If they are non-zero, call that out explicitly: pacing may need tightening.\n- Anything broken, with the exact error from the logs.\nNever invent numbers.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2026-12-13T11:00:00-08:00",
+        "display": "once at 2026-12-13 11:00"
+      },
+      "schedule_display": "once at 2026-12-13 11:00",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-12T08:08:24.066114-08:00",
+      "next_run_at": "2026-12-13T11:00:00-08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "linear",
+        "chat_id": "d10a6bde-9725-4c48-84dc-179b1410b1ef:1",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": "/home/hermes/.hermes/profiles/raymond/workspace/search-eval"
     }
   ],
-  "updated_at": "2026-12-12T07:15:34.940282-08:00"
+  "updated_at": "2026-12-12T08:15:35.256419-08:00"
 }
