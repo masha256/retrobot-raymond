@@ -15,7 +15,8 @@ systemd --user timers (installed with `python3 -m seval install-timers`) fire at
 |---|---|---|
 | `seval-full` | 07:30 | `sweep --kind full`: 147 template queries plus 4 seeds × 6 arms |
 | `seval-news` | 01:30, 13:30, 19:30 | `sweep --kind news`: 49 queries × 6 arms |
-| `seval-judge` | 08:30 | `judge` then `report` |
+| `seval-judge` | 08:30 | `judge`, then `report` (ExecStopPost) |
+| `seval-quota` | every :00 and :30 | `quota`: Slack-DMs Mike at 80% and 90% of the 5h or 7d Claude subscription window |
 
 On 2026-12-20 at 10:00 PT, a one-shot Hermes cron (`1d5037365a14`) runs the final judge and
 `report --final`, removes the timers and posts the scorecard to RET-284. A second one-shot

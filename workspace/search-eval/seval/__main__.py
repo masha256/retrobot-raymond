@@ -81,6 +81,12 @@ def cmd_report(a) -> int:
     return 0
 
 
+def cmd_quota(a) -> int:
+    from . import quota
+    from .env import load_env
+    return quota.check(load_env())
+
+
 def cmd_install_timers(a) -> int:
     from . import config, timers
     timers.install(config.ROOT)
@@ -107,7 +113,7 @@ def main(argv=None) -> int:
     sub.add_parser("status")
     jd = sub.add_parser("judge"); jd.add_argument("--day")
     rp = sub.add_parser("report"); g = rp.add_mutually_exclusive_group(); g.add_argument("--day"); g.add_argument("--final", action="store_true")
-    sub.add_parser("install-timers"); sub.add_parser("remove-timers")
+    sub.add_parser("quota"); sub.add_parser("install-timers"); sub.add_parser("remove-timers")
     a = p.parse_args(argv)
     fn = {"probe": cmd_probe, "sweep": cmd_sweep, "status": cmd_status}.get(a.verb)
     if fn is None:

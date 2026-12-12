@@ -5,8 +5,8 @@ from pathlib import Path
 
 UNIT_DIR = Path.home() / ".config/systemd/user"
 TZ = "America/Los_Angeles"
-TIMERS = ("seval-full.timer", "seval-news.timer", "seval-judge.timer")
-SCHEDULE = {"full": ["07:30"], "news": ["01:30", "13:30", "19:30"], "judge": ["08:30"]}
+TIMERS = ("seval-full.timer", "seval-news.timer", "seval-judge.timer", "seval-quota.timer")
+SCHEDULE = {"full": ["07:30"], "news": ["01:30", "13:30", "19:30"], "judge": ["08:30"], "quota": ["*:00", "*:30"]}
 
 
 def _service(root: Path, python: str, name: str, cmd: str, post: str | None = None, timeout: str = "3h") -> str:
@@ -27,11 +27,13 @@ def _timer(name: str, times: list[str]) -> str:
 
 def units(root: Path, python: str) -> dict[str, str]:
     py = f"{python} -m seval"
-    cmds = {"full": f"{py} sweep --kind full", "news": f"{py} sweep --kind news", "judge": f"{py} judge"}
+    cmds = {"full": f"{py} sweep --kind full", "news": f"{py} sweep --kind news", "judge": f"{py} judge", "quota": f"{py} quota"}
     out = {}
     for name, cmd in cmds.items():
         if name == "judge":
             out[f"seval-{name}.service"] = _service(root, python, name, cmd, post=f"{py} report", timeout="5h")
+        elif name == "quota":
+            out[f"seval-{name}.service"] = _service(root, python, name, cmd, timeout="2min")
         else:
             out[f"seval-{name}.service"] = _service(root, python, name, cmd)
         out[f"seval-{name}.timer"] = _timer(name, SCHEDULE[name])
@@ -54,7 +56,7 @@ def install(root: Path, python: str = "/usr/bin/python3", unit_dir: Path = UNIT_
 def remove(unit_dir: Path = UNIT_DIR, systemctl=run_systemctl):
     unit_dir = Path(unit_dir)
     systemctl(["disable", "--now", *TIMERS])
-    for name in ("full", "news", "judge"):
+    for name in ("full", "news", "judge", "quota"):
         for ext in ("service", "timer"):
             (unit_dir / f"seval-{name}.{ext}").unlink(missing_ok=True)
     systemctl(["daemon-reload"])

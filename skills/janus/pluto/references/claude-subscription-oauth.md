@@ -66,15 +66,25 @@ the Claude subscription instead of a metered Console key.
 Client-side vendor search tools (Parallel etc.) also work on the subscription token; their design,
 costs and the MCP question are in `vendor-web-tools.md`.
 
-## Thinking is on by default for sonnet-5
+## Usage quota watch (subscription utilization)
 
-- `claude-sonnet-5` uses adaptive thinking unless the request sends `thinking: {"type": "disabled"}`. A
-  JSON grading call over 10 items spent 5,040 of 6,197 output tokens thinking. A 46-item batch hit
-  `max_tokens` 16000 twice and returned no JSON. The fix (`thinking: disabled`) brought it down to about
-  4.2k output tokens and 34 s per batch. For bulk structured output, set thinking explicitly; never
-  rely on the default.
-- Diagnose with one direct call: read `usage.output_tokens_details.thinking_tokens` and the content
-  block types (`thinking` vs `text`).
+Mike has spare usage resets: any long-running job that spends the subscription (a multi-day eval,
+shadow runs, a judge) must Slack-DM him when usage reaches 80% so he can apply one, instead of
+letting the job hit the limit.
+
+- Every OAuth response (even a 1-token haiku call, and 429s) carries
+  `anthropic-ratelimit-unified-{5h,7d}-utilization` (0..1), `-{5h,7d}-reset` (unix s) and
+  `anthropic-ratelimit-unified-status` (`allowed`/`rejected`). One `max_tokens: 1` call with the
+  identity system block reads both windows for almost nothing.
+- Run that check on its own timer (every 30 min) rather than only inside the job: usage is shared
+  with every bot on the token, and jumps during big batches.
+- Alert on either window at 80% and again at 90%, once per window keyed by its reset timestamp
+  (state file), so a new window can alert again and nothing repeats every 30 min. Name the window,
+  the %, the other window's %, and the reset time in PT; say "exhausted" when status is rejected.
+- Post with the profile's `SLACK_BOT_TOKEN` via `chat.postMessage` to `SLACK_HOME_CHANNEL` (Raymond's
+  is the DM with Mike), tagging Mike's user ID. Verify once with `auth.test` and `conversations.info`
+  (`is_im`, `user`) instead of sending a test alert.
+- Remove the watch timer together with the job's other timers at the end of the run.
 
 ## Custom submit tools (the model hands back structured output)
 
@@ -92,7 +102,8 @@ costs and the MCP question are in `vendor-web-tools.md`.
   structured-output call (a judge grading dozens of items into JSON), send
   `thinking: {type: "disabled"}` explicitly. Otherwise thinking takes most of `max_tokens`
   (~500 thinking tokens per item) and the JSON comes back truncated or missing. The tell:
-  `output_tokens` equals `max_tokens` and `usage.output_tokens_details.thinking_tokens` is large.
+  `output_tokens` equals `max_tokens` and `usage.output_tokens_details.thinking_tokens` is large
+  (diagnose with one direct call and check the content block types, `thinking` vs `text`).
   Pin the request body (model, max_tokens, thinking) in a unit test, because fixture-driven tests
   never see this.
 - To diagnose a batch of failed runs, walk every transcript and count the failure modes: clean

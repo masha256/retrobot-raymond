@@ -10,7 +10,7 @@ class TimersTest(unittest.TestCase):
     def test_units(self):
         u = timers.units(ROOT, "/usr/bin/python3")
         self.assertEqual(set(u), {"seval-full.service", "seval-full.timer", "seval-news.service", "seval-news.timer",
-                                  "seval-judge.service", "seval-judge.timer"})
+                                  "seval-judge.service", "seval-judge.timer", "seval-quota.service", "seval-quota.timer"})
         news = u["seval-news.timer"]
         cal = [l for l in news.splitlines() if l.startswith("OnCalendar=")]
         self.assertEqual(cal, ["OnCalendar=*-*-* 01:30:00 America/Los_Angeles", "OnCalendar=*-*-* 13:30:00 America/Los_Angeles",
@@ -42,12 +42,12 @@ class TimersTest(unittest.TestCase):
             calls = []
             ud = Path(d) / "user"
             timers.install(ROOT, python="/usr/bin/python3", unit_dir=ud, systemctl=calls.append)
-            self.assertEqual(len(list(ud.iterdir())), 6)
-            self.assertEqual(calls, [["daemon-reload"], ["enable", "--now", "seval-full.timer", "seval-news.timer", "seval-judge.timer"]])
+            self.assertEqual(len(list(ud.iterdir())), 8)
+            self.assertEqual(calls, [["daemon-reload"], ["enable", "--now", "seval-full.timer", "seval-news.timer", "seval-judge.timer", "seval-quota.timer"]])
             calls.clear()
             timers.remove(unit_dir=ud, systemctl=calls.append)
             self.assertEqual(list(ud.iterdir()), [])
-            self.assertEqual(calls, [["disable", "--now", "seval-full.timer", "seval-news.timer", "seval-judge.timer"], ["daemon-reload"]])
+            self.assertEqual(calls, [["disable", "--now", "seval-full.timer", "seval-news.timer", "seval-judge.timer", "seval-quota.timer"], ["daemon-reload"]])
 
 
 class DefaultPythonTest(unittest.TestCase):

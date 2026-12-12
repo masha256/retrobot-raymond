@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2331
+        "completed": 2332
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-12T10:15:00-08:00",
-      "last_run_at": "2026-12-12T08:15:48.542589-08:00",
+      "next_run_at": "2026-12-12T11:15:00-08:00",
+      "last_run_at": "2026-12-12T09:15:46.113571-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-12T09:15:34.832527-08:00",
-        "by": "uranus:2446890:d1ccc798fa4949dcb337dab8101d6585"
+        "at": "2026-12-12T10:15:34.926831-08:00",
+        "by": "uranus:2446890:758e32abbf2b4361a7eccff2fa04f76a"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-12T09:15:00-08:00",
-        "dispatched_at": "2026-12-12T09:15:33.274753-08:00",
+        "scheduled_at": "2026-12-12T10:15:00-08:00",
+        "dispatched_at": "2026-12-12T10:15:33.310076-08:00",
         "lateness_seconds": 33.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "ef6025be4ab34a4e95ef13612a78f625"
+        "24d13c03148c40ccbe845fe2d33492af"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -584,5 +584,5 @@
       "workdir": "/home/hermes/.hermes/profiles/raymond/workspace/search-eval"
     }
   ],
-  "updated_at": "2026-12-12T09:15:34.833156-08:00"
+  "updated_at": "2026-12-12T10:15:34.927451-08:00"
 }
