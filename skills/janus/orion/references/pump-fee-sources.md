@@ -25,8 +25,10 @@ Spec: `docs/superpowers/specs/2026-12-06-orion-phase3-r6-pump-revenue-design.md`
   Never page Gygj9's signature list to find sweeps: it signs ~1000 txs/min (a 10-min scan covered ~5 min of chain).
   Cheap probes instead: a reserved recipient's USDC ATA (D3ANwvai..., owner 463MEn, ~500 txs/day) sees every USDC
   SweepFees (each touches all 8 reserved USDC ATAs; SOL sweeps touch none of them) -> the USDC part of day d is listed
-  over [d 00:30Z, d+1 00:30Z), closing before prod's 00:45Z nightly; a reserved WSOL account (BZeq7y8a..., owner 463MEn)
-  sees every SOL sweep -> used only on a held (no-sweep) day to prove no mid-day sweep.
+  over [d 00:30Z, d+1 00:30Z), closing before prod's 00:45Z nightly. No cheap probe sees SOL sweeps: the reserved WSOL
+  accounts (~49k txs/day) and the sweep-only-looking accounts 13ec7X.../8FoNgz... (>60k/h) are touched by every trade.
+  So a day with no SOL sweep in its window FAILS (a held day can't be told from a sweep >60 s late, which would lose a
+  whole day); app fee, whose scan covers the whole day, may store a held 0 only on a full day's rise of 3F72P7.
   Slots run ~403k/day (~4.67/s): anchor bisections on a known day-first slot, not 2.5/s.
 - Exact-shape asserts proven on a 7-day window (exact second, one sweep/day, account sets) meet older chain behaviour
   only in the full stage backfill: expect a STOP per quirk, each needing RPC diagnosis -> ruling -> fix -> new tag ->
