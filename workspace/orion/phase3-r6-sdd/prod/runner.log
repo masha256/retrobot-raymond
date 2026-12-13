@@ -1,1 +1,3 @@
 run 1 start 2026-12-13T14:58:10Z
+run 1 exit 1 2026-12-13T16:07:19Z: STOP: backfill job 1793363 (flow_usd.mayhem_fees --backfill-days 7 of 7..57) failed: fetch_failed: adapter:pump.mayhem_fees_daily: flow_usd.mayhem_fees: adapter pump.mayhem_fees_daily: pump: mayhem_reserved_usdc_probe D3ANwvaijotpP2BZJTxHs7mdhKaNDZ8JgWAZRAGX5wva in tx 3nPk1N2eabLxgvray2FBJuPMyrYLNoMnkmXpgqn85YxRbufri8wdh6RdgBQPZtVXg1ASbTRfriBUsAD6D4prsUrY holds no token balance of i (this step stored none of its days; the completed steps are stored: fix the cause, then rerun this script, which queues the line again from 7 days)
+runner done 2026-12-13T16:07:19Z
