@@ -12,6 +12,7 @@ from .queries import load_markets
 MODEL = "claude-sonnet-5"
 MAX_TOKENS = 16000
 BATCH = 80
+MIN_SPLIT = 10  # a batch that stays invalid after its retry is halved until it is this small
 LOOKBACK_DAYS = 7
 EVENT_DAYS = 14
 LOWER_WINDOW_H = 48
@@ -130,6 +131,19 @@ def _event_ref(v, keys: set, event_ids: set):
     except (TypeError, ValueError):
         return None
     return ("id", i) if i in event_ids else None
+
+
+def normalise(output):
+    """Coerce harmless format slips before validation: month- or year-only true_published -> first day."""
+    if isinstance(output, dict) and isinstance(output.get("items"), list):
+        for it in output["items"]:
+            tp = it.get("true_published") if isinstance(it, dict) else None
+            if isinstance(tp, str):
+                if re.fullmatch(r"\d{4}-\d{2}", tp):
+                    it["true_published"] = tp + "-01"
+                elif re.fullmatch(r"\d{4}", tp):
+                    it["true_published"] = tp + "-01-01"
+    return output
 
 
 def validate(output, item_ids: set, event_ids: set) -> list[str]:
@@ -259,19 +273,22 @@ def default_model_call(prompt: str):
     return text, int(u.get("input_tokens") or 0) + int(u.get("cache_read_input_tokens") or 0), int(u.get("output_tokens") or 0)
 
 
-def _judge_batch(conn, symbol, market, items, now, day, model_call) -> str:
+def _judge_batch(conn, symbol, market, items, now, day, model_call, root=None) -> list[str]:
+    """Judge one batch; returns the leaf statuses. A batch still invalid after its retry is recorded as 'split'
+    and halved (down to MIN_SPLIT items), so one bad item or one garbled reply cannot strand the whole batch."""
     started = _iso(config.utcnow())
     events = load_events(conn, symbol, now)
     ids = {i["id"] for i in items}
     eids = {e["id"] for e in events}
     prompt = build_prompt(symbol, market, now, events, items)
     tin = tout = 0
-    status, error = "invalid", None
+    status, error, texts = "invalid", None, []
     try:
         for attempt in range(2):
             text, i_, o_ = model_call(prompt)
             tin += i_; tout += o_
-            out = extract_json(text)
+            texts.append(text or "")
+            out = normalise(extract_json(text))
             errs = validate(out, ids, eids) if out is not None else ["no JSON object found in the reply"]
             if not errs:
                 apply(conn, symbol, out, day, now)
@@ -281,12 +298,23 @@ def _judge_batch(conn, symbol, market, items, now, day, model_call) -> str:
             prompt = (prompt + "\n\nYOUR PREVIOUS ANSWER WAS REJECTED. Fix these errors and answer again in full:\n- "
                       + "\n- ".join(errs[:50]))
     except Exception as e:  # noqa: BLE001 — one symbol's failure must not stop the others
+        conn.rollback()
         status, error = "error", f"{type(e).__name__}: {e}"[:2000]
+    split = status == "invalid" and len(items) > MIN_SPLIT
+    if status == "invalid" and root is not None:
+        d = Path(root) / "data/judge-invalid"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{day}-{symbol}-{started.replace(':', '')}-{len(items)}.txt").write_text(
+            f"error: {error}\n" + "".join(f"\n===== attempt {k + 1} =====\n{t}" for k, t in enumerate(texts)))
     conn.execute("INSERT INTO judge_runs(day, symbol, started_at, model, n_items, input_tokens, output_tokens, status, error)"
-                 " VALUES(?,?,?,?,?,?,?,?,?)", (day, symbol, started, MODEL, len(items), tin, tout, status,
-                                                 None if status == "ok" else error))
+                 " VALUES(?,?,?,?,?,?,?,?,?)", (day, symbol, started, MODEL, len(items), tin, tout,
+                                                 "split" if split else status, None if status == "ok" else error))
     conn.commit()
-    return status
+    if not split:
+        return [status]
+    h = len(items) // 2
+    return (_judge_batch(conn, symbol, market, items[:h], now, day, model_call, root)
+            + _judge_batch(conn, symbol, market, items[h:], now, day, model_call, root))
 
 
 def run(day: str | None = None, *, now=None, model_call=None, conn=None, root=None) -> int:
@@ -305,9 +333,10 @@ def run(day: str | None = None, *, now=None, model_call=None, conn=None, root=No
     for s in syms:
         items = load_items(conn, s, now)
         for i in range(0, len(items), BATCH):
-            st = _judge_batch(conn, s, markets.get(s, {"symbol": s}), items[i:i + BATCH], now, day, model_call)
-            statuses.append(st)
-            print(f"judge {s} batch {i // BATCH + 1}: {len(items[i:i + BATCH])} items -> {st}")
+            st = _judge_batch(conn, s, markets.get(s, {"symbol": s}), items[i:i + BATCH], now, day, model_call, root)
+            statuses += st
+            shown = st[0] if len(st) == 1 else f"split -> {', '.join(f'{x} x{st.count(x)}' for x in sorted(set(st)))}"
+            print(f"judge {s} batch {i // BATCH + 1}: {len(items[i:i + BATCH])} items -> {shown}")
     path = write_spot_check(conn, day, root=root)
     print(f"spot-check: {path}")
     if own:

@@ -166,6 +166,36 @@ def _spread_events(conn, limit=10):
                   for _, _, ev, found in rows[:limit]]
 
 
+def _pluto_cost_section(op, vo, root) -> list[str]:
+    from . import pluto_cost
+    vol = pluto_cost.load_volume(root or config.ROOT)
+    head = ["## Cost to run Pluto (normal operation)", ""]
+    if not vol:
+        return head + ["No Pluto volume recorded: run `python3 -m seval pluto-volume`.", ""]
+    v, s = vol["venus"], vol["seam"]
+    head += [f"Volume, from Pluto's agent_runs for today's watchlist: production venus (Anthropic native) "
+             f"{v['searches_per_day']} searches + {v['fetches_per_day']} fetches/day over {v['days']} days to {v['through']}; "
+             f"through the provider seam (Parallel shadow) {s['searches_per_day']} + {s['fetches_per_day']}/day over "
+             f"{s['days']} day(s) to {s['through']}. Seam providers: central = seam volume, high = venus volume. "
+             f"Search price = this run's measured cash per query; fetch = the provider's extract API. "
+             f"Month = {pluto_cost.DAYS_PER_MONTH} days, net of monthly free allowances.", ""]
+    rows = []
+    for a in op:
+        if a not in pluto_cost.LIST_SEARCH:
+            continue
+        e = pluto_cost.estimate(a, op[a]["cost_per_query"], vol)
+        c, h = e["central"], e["high"]
+        chars = vo.get(a, {}).get("chars_per_call_p50")
+        load = (f"~{fi(chars / 4 * c['searches_per_day'])} tok" if chars and a != "anthropic"
+                else f"~{fi((vo.get(a, {}).get('tokens_per_call_p50') or 0) * c['searches_per_day'])} tok")
+        rows.append([a, fc(e["search_price"]), fi(c["searches_per_day"]), fc(c["per_day"], 2), fc(c["gross_month"], 2),
+                     fc(c["net_month"], 2), fc(h["net_month"], 2) if h else "—",
+                     c.get("plan") or (f"metered equiv {fc(c['metered_month'], 2)}/mo" if a == "anthropic" else ""),
+                     load, e["note"]])
+    return head + [table(["provider", "search $/query", "searches/day", "$/day", "$/month gross", "$/month net (central)",
+                          "$/month net (high)", "plan", "evidence into Pluto/day", "notes"], rows), ""]
+
+
 def final(conn, root=None) -> str:
     root = Path(root or config.ROOT)
     rc, pr, vo, op = metrics.recall(conn), metrics.precision(conn), metrics.volume(conn), metrics.ops(conn)
@@ -176,12 +206,12 @@ def final(conn, root=None) -> str:
          f"Days: {days[0] if days else '—'} → {days[-1] if days else '—'} ({len(days)}). Arms: {', '.join(arms)}.", ""]
     L += ["## Summary (week)", "", table(
         ["arm", "recall full", "recall any", "precision", "liveness median h", "stale-as-new", "chars/call p50",
-         "lat p50 ms", "lat p95 ms", "errors", "cost/query", "cost/Pluto day"],
+         "lat p50 ms", "lat p95 ms", "errors", "cost/query"],
         [[a, f2(rc.get(a, {}).get("recall_full")), f2(rc.get(a, {}).get("recall_any")), f2(pr.get(a, {}).get("precision")),
           fh(lv.get(a, {}).get("median_h")), fp(pr.get(a, {}).get("stale_as_new")),
           fi(vo.get(a, {}).get("chars_per_call_p50")) if a != "anthropic" else f"{fi(vo.get(a, {}).get('tokens_per_call_p50'))} tok",
-          fi(op[a]["latency_p50"]), fi(op[a]["latency_p95"]), fp(op[a]["error_rate"]), fc(op[a]["cost_per_query"]),
-          fc(op[a]["cost_per_pluto_day"], 2)] for a in arms]), ""]
+          fi(op[a]["latency_p50"]), fi(op[a]["latency_p95"]), fp(op[a]["error_rate"]), fc(op[a]["cost_per_query"])]
+         for a in arms]), "", "Pluto running cost per provider: see \"Cost to run Pluto\" below.", ""]
     per_day = {d: metrics.recall(conn, d) for d in days}
     L += ["## Recall per day", "", "Recall of material events (magnitude ≥ 3) in the day's full sweep / any sweep.", "",
           table(["day", "events"] + arms,
@@ -217,10 +247,9 @@ def final(conn, root=None) -> str:
           [[a, f"{comp_week.get(a, (0, 0))[0]}/{comp_week.get(a, (0, 0))[1]}"]
            + ["{}/{}".format(*completeness(conn, d).get(a, (0, 0))) for d in days] for a in arms]), "", table(
         ["arm", "calls", "lat p50 ms", "lat p95 ms", "error rate", "429s", "retries", "cash total", "cost/query",
-         "cost/Pluto day (200)", "metered equiv/query"],
+         "metered equiv/query"],
         [[a, op[a]["calls"], fi(op[a]["latency_p50"]), fi(op[a]["latency_p95"]), fp(op[a]["error_rate"]), op[a]["n_429"],
-          op[a]["retries"], fc(op[a]["cost_usd"], 2), fc(op[a]["cost_per_query"]), fc(op[a]["cost_per_pluto_day"], 2),
-          fc(op[a]["metered_equiv_per_query"])] for a in arms]), ""]
+          op[a]["retries"], fc(op[a]["cost_usd"], 2), fc(op[a]["cost_per_query"]), fc(op[a]["metered_equiv_per_query"])] for a in arms]), ""]
     if "anthropic" in op:
         L += [f"Anthropic arm subscription usage: {fi(op['anthropic']['input_tokens'])} input / "
               f"{fi(op['anthropic']['output_tokens'])} output haiku tokens.", ""]
@@ -233,6 +262,7 @@ def final(conn, root=None) -> str:
           table(["symbol", "event", "mag", "event time"] + sp_arms, sp_rows) if sp_rows else "None.", ""]
     m, t = spot_check_disagreements(root)
     L += ["## Spot-check disagreements", "", f"Mike marked {m} of {t} spot-checked items as wrong.", ""]
+    L += _pluto_cost_section(op, vo, root)
     ju = metrics.judge_usage(conn)
     L += ["## Spend", "", table(["item", "amount"],
           [[f"{a} cash", fc(op[a]["cost_usd"], 2)] for a in arms]

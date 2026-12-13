@@ -82,9 +82,49 @@ def cmd_report(a) -> int:
 
 
 def cmd_quota(a) -> int:
-    from . import quota
+    """Claude subscription windows, then the paid providers' limits (Tavily credits, Exa spend)."""
+    import json
+    from . import config, quota, store, usage
     from .env import load_env
-    return quota.check(load_env())
+    env = load_env()
+    rc = quota.check(env)
+    try:
+        conn = store.connect(config.ROOT / "data/seval.db")
+        usage.check(env, conn, json.loads((config.ROOT / "config.json").read_text()))
+        conn.close()
+    except Exception as e:  # noqa: BLE001 — a provider usage outage must not hide the Claude check
+        print(f"usage: failed: {type(e).__name__}: {e}")
+        rc = rc or 1
+    return rc
+
+
+def cmd_pluto_volume(a) -> int:
+    """Refresh Pluto's measured daily search/fetch volume (venus prod over ssh, seam from the RET-248 shadow DB)."""
+    import json, sqlite3, subprocess
+    from pathlib import Path
+    from . import config, pluto_cost
+    home = Path.home()
+    out = subprocess.run(["ssh", "-i", str(home / ".ssh/pluto-prod_ed25519"), "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+                          "-o", "ConnectTimeout=15", "pluto-prod@192.168.0.12", "sql-ro", f"'{pluto_cost.VOLUME_SQL}'"],
+                         capture_output=True, text=True, timeout=60)
+    d = json.loads(out.stdout or "{}")
+    if not d.get("ok"):
+        print(f"venus: failed: {out.stdout[:300]} {out.stderr[:300]}")
+        return 1
+    venus = pluto_cost.aggregate(d["rows"])
+    db = home / ".hermes/profiles/raymond/workspace/pluto/ret248-shadow/pluto.sqlite"
+    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    seam = pluto_cost.aggregate(c.execute(pluto_cost.VOLUME_SQL).fetchall())
+    c.close()
+    if not venus or not seam:
+        print(f"no full days: venus={venus} seam={seam}")
+        return 1
+    p = config.ROOT / "config.json"
+    cfg = json.loads(p.read_text())
+    cfg["pluto_volume"] = {"venus": venus, "seam": seam}
+    p.write_text(json.dumps(cfg, indent=1) + "\n")
+    print(json.dumps(cfg["pluto_volume"]))
+    return 0
 
 
 def cmd_install_timers(a) -> int:
@@ -113,7 +153,7 @@ def main(argv=None) -> int:
     sub.add_parser("status")
     jd = sub.add_parser("judge"); jd.add_argument("--day")
     rp = sub.add_parser("report"); g = rp.add_mutually_exclusive_group(); g.add_argument("--day"); g.add_argument("--final", action="store_true")
-    sub.add_parser("quota"); sub.add_parser("install-timers"); sub.add_parser("remove-timers")
+    sub.add_parser("quota"); sub.add_parser("pluto-volume"); sub.add_parser("install-timers"); sub.add_parser("remove-timers")
     a = p.parse_args(argv)
     fn = {"probe": cmd_probe, "sweep": cmd_sweep, "status": cmd_status}.get(a.verb)
     if fn is None:

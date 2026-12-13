@@ -233,3 +233,61 @@ class RequestTest(unittest.TestCase):
         self.assertEqual(b["thinking"], {"type": "disabled"})
         self.assertEqual(b["system"][0]["text"], ac.IDENTITY)
         self.assertEqual(b["messages"], [{"role": "user", "content": "PROMPT"}])
+
+
+class Day1FixTest(RunTest):
+    """Day 1 (2026-12-13): 5 of 100 batches invalid -> 331 items unjudged."""
+
+    def test_month_only_true_published_normalised(self):
+        self.add("BTC", ["https://a.com/1", "https://b.com/2"])
+        ids = self.ids()
+        out = good_output(ids); out["items"][0]["true_published"] = "2025-07"; out["items"][1]["true_published"] = "2024"
+        self.assertEqual(judge.run(DAY, now=NOW, model_call=self.fake(out), conn=self.conn, root=self.root), 0)
+        tps = [r[0] for r in self.conn.execute("select true_published from items order by id")]
+        self.assertEqual(tps, ["2025-07-01", "2024-01-01"])
+
+    def _poison_call(self, poison, sizes):
+        def call(prompt):
+            blk = prompt.split("ITEMS:\n", 1)[1]
+            items = json.loads(blk.split("\n\n", 1)[0])
+            sizes.append(len(items))
+            got = [i["id"] for i in items]
+            if poison in got:
+                return "sorry, no json", 10, 10
+            return fence(good_output(got, new_event=False)), 10, 10
+        return call
+
+    def test_failed_batch_is_split_until_bad_items_isolated(self):
+        self.add("BTC", [f"https://a.com/{i}" for i in range(80)])
+        ids = self.ids()
+        sizes = []
+        rc = judge.run(DAY, now=NOW, model_call=self._poison_call(ids[37], sizes), conn=self.conn, root=self.root)
+        self.assertEqual(rc, 1)  # the leaf holding the poisoned item is still invalid
+        unjudged = [r[0] for r in self.conn.execute("select id from items where judged_at is null")]
+        self.assertIn(ids[37], unjudged)
+        self.assertLessEqual(len(unjudged), judge.MIN_SPLIT)
+        st = [r[0] for r in self.conn.execute("select status from judge_runs order by id")]
+        self.assertEqual(st[0], "split")
+        self.assertEqual(st.count("invalid"), 1)
+        self.assertEqual(sizes[:2], [80, 80])  # first batch is tried twice before splitting
+
+    def test_split_all_ok_returns_zero(self):
+        self.add("BTC", [f"https://a.com/{i}" for i in range(40)])
+        ids = self.ids()
+        calls = {"n": 0}
+
+        def call(prompt):
+            calls["n"] += 1
+            items = json.loads(prompt.split("ITEMS:\n", 1)[1].split("\n\n", 1)[0])
+            if len(items) == 40:
+                return "truncated {", 10, 10
+            return fence(good_output([i["id"] for i in items], new_event=False)), 10, 10
+        self.assertEqual(judge.run(DAY, now=NOW, model_call=call, conn=self.conn, root=self.root), 0)
+        self.assertEqual(self.conn.execute("select count(*) from items where judged_at is null").fetchone()[0], 0)
+
+    def test_invalid_reply_saved(self):
+        self.add("BTC", ["https://a.com/1"])
+        judge.run(DAY, now=NOW, model_call=self.fake("no json at all", "still none"), conn=self.conn, root=self.root)
+        saved = list((self.root / "data/judge-invalid").glob("*.txt"))
+        self.assertEqual(len(saved), 1)
+        self.assertIn("still none", saved[0].read_text())

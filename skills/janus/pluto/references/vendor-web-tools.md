@@ -120,6 +120,23 @@ every call. Brave's `title`, `description` and `extra_snippets` carry `<strong>`
 them before counting characters. Brave omits the `web` key entirely when there are no results
 (`type: "search"` only), which is a no-results reply, not a parse error.
 
+Rate limits and quota, measured under a sustained multi-arm sweep:
+- Exa `/search` allows 10 QPS on the default plans and answers in about 0.2 s, so 4 concurrent workers reach
+  about 18 QPS. Space Exa call starts at least 0.15 s apart. Parallel's fast and advanced modes share one
+  key's 600/min. Brave's headers advertise 50 QPS.
+- Tavily: `GET api.tavily.com/usage` with the search key (Bearer) returns
+  `account.{current_plan, plan_usage, plan_limit, paygo_usage, paygo_limit}` exactly, so poll it.
+  Advanced depth costs 2 credits per query, so the free 1k credits cover only about 500 queries a month.
+  Forecast credits for the whole run before starting one.
+- Exa: the balance (`GET admin-api.exa.ai/team-management/credits`) needs a Team Management service key,
+  which Exa support enables on request; the search key cannot read it. Instead, sum the `costDollars.total`
+  stored per call, and compare it with a balance Mike reads from dashboard.exa.ai. The free tier is $10 a
+  month plus a one-time $10.
+- Exa returns `publishedDate` `YYYY-MM-DDT00:00:00.000Z` for date-only pages. Treat a midnight timestamp as
+  date-only, never as a clock time.
+- Tavily with `topic:"general"` returned no dates on any hit. Any "misdated" or "stale" metric must use
+  dated hits as its denominator and report each arm's share of dated hits.
+
 For seed events with a known timestamp, an X/Twitter status id encodes its post time:
 `ms = (id >> 22) + 1288834974657`. That is often the earliest primary timestamp for an exchange or
 protocol announcement.
