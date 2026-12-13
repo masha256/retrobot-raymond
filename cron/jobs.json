@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2356
+        "completed": 2357
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-13T11:15:00-08:00",
-      "last_run_at": "2026-12-13T09:15:50.181781-08:00",
+      "next_run_at": "2026-12-13T12:15:00-08:00",
+      "last_run_at": "2026-12-13T10:15:48.199333-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-13T10:15:34.888891-08:00",
-        "by": "uranus:2446890:6ad721d7a7f8417a846a57c5a59321ac"
+        "at": "2026-12-13T11:15:45.282195-08:00",
+        "by": "uranus:2446890:52ddce111cba49d4baf3a045dacd270c"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T10:15:00-08:00",
-        "dispatched_at": "2026-12-13T10:15:33.310751-08:00",
+        "scheduled_at": "2026-12-13T11:15:00-08:00",
+        "dispatched_at": "2026-12-13T11:15:33.283180-08:00",
         "lateness_seconds": 33.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "69b6cceaea3b4c67a063bc792a3825f8"
+        "8189a9b0440640dcb7c1612911510b26"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -553,16 +553,16 @@
       "schedule_display": "once at 2026-12-13 11:00",
       "repeat": {
         "times": 1,
-        "completed": 0
+        "completed": 1
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "completed",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-12T08:08:24.066114-08:00",
-      "next_run_at": "2026-12-13T11:00:00-08:00",
-      "last_run_at": null,
-      "last_status": null,
+      "next_run_at": null,
+      "last_run_at": "2026-12-13T11:01:04.409088-08:00",
+      "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
@@ -581,8 +581,13 @@
         "terminal",
         "file"
       ],
-      "workdir": "/home/hermes/.hermes/profiles/raymond/workspace/search-eval"
+      "workdir": "/home/hermes/.hermes/profiles/raymond/workspace/search-eval",
+      "run_claim": null,
+      "fire_claim": null,
+      "canonical_completions": [
+        "e821eac179cf46c788833b1409861b79"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T10:15:34.889502-08:00"
+  "updated_at": "2026-12-13T11:15:45.283222-08:00"
 }
