@@ -134,12 +134,14 @@ def run(kind, *, now=None, limit=None, ignore_window=False, dry_run=False, arms=
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_bytes(gzip.compress(_raw_doc(http, headers, body)))
             try:
-                store.insert_call(conn, sid, arm, q, started, lat, attempts, res, raw_rel)
+                store.insert_call(conn, sid, arm, q, started, lat, attempts, res, raw_rel,
+                                  variant=getattr(ARMS.get(arm), "VARIANT", None))
             except Exception as e:  # a bad row (e.g. a hit that breaks the store) must not abort the sweep
                 conn.rollback()
                 res = store.CallResult("store_error", http, 0, [], 0, res.input_tokens, res.output_tokens, res.cost_usd,
                                        res.issued_query, f"store: {type(e).__name__}: {e}"[:300])
-                store.insert_call(conn, sid, arm, q, started, lat, attempts, res, raw_rel)
+                store.insert_call(conn, sid, arm, q, started, lat, attempts, res, raw_rel,
+                                  variant=getattr(ARMS.get(arm), "VARIANT", None))
             counts[arm][res.status] = counts[arm].get(res.status, 0) + 1
             if res.status in OK_STATUSES:
                 ok_arms.add(arm)

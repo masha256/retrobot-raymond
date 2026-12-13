@@ -166,6 +166,54 @@ def _spread_events(conn, limit=10):
                   for _, _, ev, found in rows[:limit]]
 
 
+def variant_days(conn, arm) -> dict:
+    """{variant: [days]} for an arm; a day whose calls carry more than one variant is 'mixed'."""
+    per = {}
+    for r in conn.execute("SELECT s.kind, s.started_at, c.variant FROM calls c JOIN sweeps s ON s.id=c.sweep_id WHERE c.arm=?",
+                          (arm,)):
+        per.setdefault(metrics.sweep_day(r["kind"], r["started_at"]), set()).add(r["variant"] or "none")
+    out = {}
+    for d in sorted(per):
+        out.setdefault(next(iter(per[d])) if len(per[d]) == 1 else "mixed", []).append(d)
+    return out
+
+
+def _variant_section(conn, arm="tavily", ref=("parallel_advanced", "exa")) -> list[str]:
+    vd = variant_days(conn, arm)
+    if len([k for k in vd if k != "mixed"]) < 2:
+        return []
+    rows = []
+    for v, ds in vd.items():
+        if v == "mixed":
+            continue
+        rec = {d: metrics.recall(conn, d) for d in ds}
+        prec = {d: metrics.precision(conn, d) for d in ds}
+
+        def tot(a, k):
+            return sum(rec[d].get(a, {}).get(k, 0) for d in ds)
+
+        def rate(a, num, den):
+            n, m = tot(a, num), tot(a, den)
+            return n / m if m else None
+        hits = sum(prec[d].get(arm, {}).get("hits", 0) for d in ds)
+
+        def wavg(k):
+            vals = [(prec[d][arm][k], prec[d][arm]["hits"]) for d in ds if prec[d].get(arm, {}).get(k) is not None]
+            w = sum(h for _, h in vals)
+            return sum(x * h for x, h in vals) / w if w else None
+        rf = rate(arm, "found_full", "events"); ra = rate(arm, "found_any", "events_any")
+        rel = [f"{f2(rf / rate(r, 'found_full', 'events')) if rf is not None and rate(r, 'found_full', 'events') else '—'}" for r in ref]
+        rows.append([v, f"{ds[0]} → {ds[-1]} ({len(ds)})", f2(rf), f2(ra), *rel, f2(wavg("precision")), fp(wavg("seo_filler")),
+                     fp(wavg("dated")), fp(wavg("stale_as_new")), hits])
+    mixed = vd.get("mixed", [])
+    return ["## Tavily: topic general vs news", "",
+            "Tavily switched from topic=general to topic=news at the 2026-12-13 19:30 PT sweep (Mike). Days are compared"
+            " only where every Tavily call used one topic" + (f"; mixed day(s) {', '.join(mixed)} are excluded" if mixed else "")
+            + ". 'vs X' is Tavily's full-sweep recall divided by X's on the same days, which controls for how hard each day was.", "",
+            table(["topic", "days", "recall full", "recall any"] + [f"vs {r}" for r in ref]
+                  + ["precision", "SEO filler", "dated hits", "stale-as-new (of dated)", "hits"], rows), ""]
+
+
 def _pluto_cost_section(op, vo, root) -> list[str]:
     from . import pluto_cost
     vol = pluto_cost.load_volume(root or config.ROOT)
@@ -262,6 +310,7 @@ def final(conn, root=None) -> str:
           table(["symbol", "event", "mag", "event time"] + sp_arms, sp_rows) if sp_rows else "None.", ""]
     m, t = spot_check_disagreements(root)
     L += ["## Spot-check disagreements", "", f"Mike marked {m} of {t} spot-checked items as wrong.", ""]
+    L += _variant_section(conn)
     L += _pluto_cost_section(op, vo, root)
     ju = metrics.judge_usage(conn)
     L += ["## Spend", "", table(["item", "amount"],

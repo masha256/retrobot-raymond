@@ -48,7 +48,8 @@ class BuildTest(unittest.TestCase):
         r = tavily.build_request("q", ENV)
         self.assertEqual((r.method, r.url), ("POST", "https://api.tavily.com/search"))
         self.assertEqual(r.headers["authorization"], "Bearer TKEY-789")
-        self.assertEqual(self.body(r), {"query": "q", "max_results": 10, "search_depth": "advanced", "topic": "general"})
+        self.assertEqual(self.body(r), {"query": "q", "max_results": 10, "search_depth": "advanced", "topic": "news"})
+        self.assertEqual(tavily.VARIANT, "topic=news")  # Mike 2026-12-13: switched from general, from the 19:30 PT sweep
 
     def test_brave(self):
         r = brave.build_request("q x", ENV)

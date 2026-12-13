@@ -116,7 +116,7 @@ that sweep, and the skipped calls are recorded with status `skipped_auth`.
 | `parallel_fast` | `POST https://api.parallel.ai/v1/search`, `x-api-key`; `{objective: "Find recent news, announcements and filings relevant to: <q>", search_queries: [<q>], mode: "fast", advanced_settings: {max_results: 10}}` | `results[]` | joined `excerpts` | `publish_date` | $0.001 |
 | `parallel_advanced` | same, `mode: "advanced"` | | | | $0.005 |
 | `exa` | `POST https://api.exa.ai/search`, `x-api-key`; `{query, numResults: 10, type: "auto", contents: {text: {maxCharacters: 3000}}}` | `results[]` | `text` | `publishedDate` | `costDollars.total` from the response (fallback $0.007) |
-| `tavily` | `POST https://api.tavily.com/search`, `Authorization: Bearer`; `{query, max_results: 10, search_depth: "advanced", topic: "general"}` | `results[]` | `content` | `published_date` if present | $0.016 (2 credits × $0.008) |
+| `tavily` | `POST https://api.tavily.com/search`, `Authorization: Bearer`; `{query, max_results: 10, search_depth: "advanced", topic: "news"}` (topic `general` until the 2026-12-13 13:30 PT sweep) | `results[]` | `content` | `published_date` | $0.016 (2 credits × $0.008) |
 | `brave` | `GET https://api.search.brave.com/res/v1/web/search?q=&count=10&extra_snippets=true`, `x-subscription-token` | `web.results[]` | `description` + joined `extra_snippets` | `page_age` | $0.005 |
 | `anthropic` | Messages API on the subscription token (§5.1) | `web_search_tool_result.content[]` | none (encrypted); volume = `usage.input_tokens` | `page_age` (relative, converted against the call time) | $0 cash; metered equivalent recorded (§9.6) |
 
@@ -388,3 +388,14 @@ restricted by `--limit 3` to 3 queries, and one `judge` over its items.
    reads the first full sweep, judge and daily report by hand on the next human turn after day 1 and
    posts one line) and the final scorecard. An arm that fails two sweeps in a row is flagged at the
    top of the daily report, and the day-8 job surfaces every flag.
+
+
+## Amendment 2026-12-13: Tavily topic switch (Mike)
+
+From the 2026-12-13 19:30 PT news sweep on, Tavily runs with `topic: "news"`. Before that it ran with `topic: "general"`.
+Search depth stays `advanced` (2 credits). No arm is added. Every call records its arm settings in `calls.variant`;
+earlier Tavily rows were backfilled as `topic=general`. The scorecard adds a "Tavily: topic general vs news" section.
+It compares only days on which every Tavily call used one topic: general covers day 2026-12-13; day 2026-12-14
+is mixed and excluded; news covers 2026-12-15 onward. It also shows Tavily's full-sweep recall relative to Parallel
+advanced and Exa on the same days, which controls for how hard each day was. The week-wide Tavily numbers mix the
+two topics.
