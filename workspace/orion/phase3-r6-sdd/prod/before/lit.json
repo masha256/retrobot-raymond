@@ -1,0 +1,399 @@
+{
+  "asset": "lit",
+  "day": "2026-12-12",
+  "windowDays": 91,
+  "price": 2.0415011106750005,
+  "marketCap": 506112476.39312416,
+  "fdv": 2004568885.70209,
+  "incomeStatement": {
+    "schema": 2,
+    "day": "2026-12-12",
+    "windowDays": 91,
+    "category": "perp_dex",
+    "scope": "complete",
+    "revenue": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": 8216728.6899999995,
+        "change": null,
+        "annualized": null,
+        "note": "needs 182 complete days of every flow"
+      },
+      "growthExNew": {
+        "current": null,
+        "prior": 7166823.339999999,
+        "change": null,
+        "annualized": null,
+        "note": "needs 182 complete days of every flow"
+      },
+      "excludedFromExNew": [
+        "robinhood"
+      ],
+      "provisional": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "core",
+          "label": "Lighter Core fees (Lighter API)",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": null,
+          "windowSum": null,
+          "settlement": "daily",
+          "started": null,
+          "daysMeasured": 90,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": false,
+          "growth": {
+            "current": null,
+            "prior": 7166823.339999999,
+            "change": null,
+            "annualized": null,
+            "note": "needs 182 complete days of every flow"
+          }
+        },
+        {
+          "id": "robinhood",
+          "label": "Robinhood-instance fees (Lighter API)",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": null,
+          "windowSum": null,
+          "settlement": "daily",
+          "started": "2026-06-26",
+          "daysMeasured": 90,
+          "provisionalDays": 0,
+          "coverage": null,
+          "isNew": true,
+          "growth": {
+            "current": null,
+            "prior": 1049905.35,
+            "change": null,
+            "annualized": null,
+            "note": "needs 182 complete days of every flow"
+          }
+        }
+      ]
+    },
+    "costOfRevenue": {
+      "annualized": null,
+      "measuredAnnualized": null,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "robinhood_partner",
+          "label": null,
+          "of": "robinhood",
+          "share": 0.5,
+          "method": "derived",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": 524952.675,
+            "change": null,
+            "annualized": null,
+            "note": "needs 182 complete days of every flow"
+          },
+          "note": "Robinhood's 50 percent (Q3 2026 call; Lighter's app constant)",
+          "to": "partners"
+        }
+      ]
+    },
+    "grossProfit": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": 7691776.015,
+        "change": null,
+        "annualized": null,
+        "note": "needs 182 complete days of every flow"
+      }
+    },
+    "holders": {
+      "annualized": 53902781.80191177,
+      "growth": {
+        "current": 13438775.73691499,
+        "prior": 7051111.057038996,
+        "change": 0.9059089593404297,
+        "annualized": 12.288827134953987
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "buyback",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "annualized": 53902781.80191177,
+          "growth": {
+            "current": 13438775.73691499,
+            "prior": 7051111.057038996,
+            "change": 0.9059089593404297,
+            "annualized": 12.288827134953987
+          },
+          "note": "treasury buys LIT daily; an equal count is burned quarterly",
+          "bucket": "burn",
+          "haircut": 0,
+          "recipientBase": "all",
+          "valuedPer": null,
+          "captureRule": "discretionary",
+          "paidMetric": null,
+          "gross": 53902781.80191177,
+          "net": 53902781.80191177,
+          "yield": 0.026889962318771898
+        }
+      ],
+      "byBucket": {
+        "burn": {
+          "annualized": 53902781.80191177
+        },
+        "hold": null,
+        "cash": null
+      }
+    },
+    "protocol": {
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": 640664.9579610031,
+        "change": null,
+        "annualized": null,
+        "note": "needs 182 complete days of every flow"
+      },
+      "remainder": true,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "remainder",
+          "label": null,
+          "of": null,
+          "share": 1,
+          "method": "derived",
+          "sourceTypes": [],
+          "priceBasis": "usd_native",
+          "annualized": null,
+          "growth": {
+            "current": null,
+            "prior": 640664.9579610031,
+            "change": null,
+            "annualized": null,
+            "note": "needs 182 complete days of every flow"
+          },
+          "note": "revenue less the rest"
+        }
+      ]
+    },
+    "operatingCosts": {
+      "annualized": 0,
+      "growth": {
+        "current": 0,
+        "prior": 0,
+        "change": null,
+        "annualized": null,
+        "note": "no lines"
+      },
+      "remainder": false,
+      "notMeasured": [],
+      "lines": []
+    },
+    "unreconciled": {
+      "annualized": null,
+      "pct": null,
+      "basis": "revenue"
+    },
+    "belowLine": {
+      "toHolders": 0,
+      "toProtocol": 0,
+      "notMeasured": [],
+      "lines": []
+    },
+    "holderFlow": {
+      "gross": 53902781.80191177,
+      "net": 53902781.80191177,
+      "netOfDilution": -257993221.21788,
+      "growth": {
+        "current": 13438775.73691499,
+        "prior": 7051111.057038996,
+        "change": 0.9059089593404297,
+        "annualized": 12.288827134953987
+      },
+      "byBucket": {
+        "burn": {
+          "gross": 53902781.80191177,
+          "net": 53902781.80191177,
+          "yield": 0.026889962318771898,
+          "fromRevenue": 53902781.80191177,
+          "fromBelowLine": 0
+        },
+        "hold": null,
+        "cash": null
+      },
+      "fromRevenue": 53902781.80191177,
+      "fromBelowLine": 0,
+      "notMeasured": [],
+      "lines": [
+        {
+          "id": "buyback",
+          "section": "holders",
+          "fromBelowLine": false,
+          "bucket": "burn",
+          "method": "measured",
+          "sourceTypes": [
+            "first_party_api"
+          ],
+          "priceBasis": "usd_native",
+          "metric": "flow_usd.buyback",
+          "haircut": 0,
+          "recipientBase": "all",
+          "gross": 53902781.80191177,
+          "net": 53902781.80191177,
+          "yield": 0.026889962318771898,
+          "growth": {
+            "current": 13438775.73691499,
+            "prior": 7051111.057038996,
+            "change": 0.9059089593404297,
+            "annualized": 12.288827134953987
+          }
+        }
+      ]
+    },
+    "volume": {
+      "metrics": [
+        "flow_usd.fees_core",
+        "flow_usd.fees_rh"
+      ],
+      "annualized": null,
+      "growth": {
+        "current": null,
+        "prior": 8216728.689999997,
+        "change": null,
+        "annualized": null,
+        "note": "needs 182 complete days of every flow"
+      }
+    },
+    "dilution": {
+      "pct": 0.15559255920035484,
+      "tokensPerYear": 152777777.7777778,
+      "emissionsPerYear": 0,
+      "releases": [
+        {
+          "id": "unlocks",
+          "tokensPerYear": 152777777.7777778,
+          "yield": 0.15559255920035484
+        }
+      ],
+      "supply": {
+        "burnedPerYear": 19421749.833516497,
+        "addedPerYear": 152777777.7777778,
+        "netPerYear": 133356027.9442613,
+        "netPct": 0.1358129825845635
+      }
+    },
+    "ratios": {
+      "takeRate": null,
+      "payoutRatio": null,
+      "payoutRatioBasis": "revenue"
+    },
+    "multiples": {
+      "mcapToRevenue": null,
+      "mcapToGrossProfit": null,
+      "mcapToHolderFlow": {
+        "burn": 9.389357273861028,
+        "hold": null,
+        "cash": null,
+        "total": 9.389357273861028
+      }
+    },
+    "yields": {
+      "cash": 0,
+      "buyback": 0.026889962318771898,
+      "shareholder": 0.026889962318771898,
+      "dilution": 0.15559255920035484,
+      "netShareholder": -0.12870259688158295,
+      "multiple": 37.18859804061159,
+      "pegTrailing": 0.03026212154521517,
+      "dilutionLines": [
+        {
+          "id": "unlocks",
+          "tokensPerYear": 152777777.7777778,
+          "yield": 0.15559255920035484
+        }
+      ]
+    },
+    "perToken": {
+      "revenue": null,
+      "grossProfit": null,
+      "holderFlow": {
+        "total": 0.21742714129734125,
+        "netOfDilution": -1.0406648170708455,
+        "byBucket": {
+          "burn": 0.21742714129734125,
+          "hold": null,
+          "cash": null
+        }
+      },
+      "dilution": 1.2580919583681867,
+      "circulatingSupply": 247911928.01545107,
+      "totalSupply": 981909280,
+      "supplyAsOf": "2026-12-13T23:59:59.999Z",
+      "perTokenFdv": {
+        "revenue": null,
+        "grossProfit": null,
+        "holderFlow": {
+          "total": 0.05489588793978174,
+          "netOfDilution": -0.2627464944805084,
+          "byBucket": {
+            "burn": 0.05489588793978174,
+            "hold": null,
+            "cash": null
+          }
+        },
+        "dilution": 0.3176423824202902
+      }
+    },
+    "priceBasis": {
+      "price": 2.0415011106750005,
+      "metric": "price_usd",
+      "sourceType": "first_party_api",
+      "source": "first_party_api:price.token",
+      "day": "2026-12-12",
+      "asOf": "2026-12-13T23:59:59.999Z",
+      "flows": "each flow day's USD from its tokens x the chain/first-party hourly prices where every hour with an amount is priced (hourly), or its day amount x the mean of the day's 24 chain hours (daily_mean), else the stored value (per line: priceBasis)"
+    },
+    "checks": [],
+    "provenance": {
+      "methods": {
+        "measured": null,
+        "derived": null,
+        "disclosed": null
+      },
+      "thirdParty": [],
+      "sources": [
+        "first_party_api:lit.app_fee_share",
+        "first_party_api:lit.exchange_fees_daily",
+        "first_party_api:lit.treasury_buys_daily"
+      ],
+      "basis": "observations"
+    },
+    "flags": []
+  },
+  "notes": []
+}
