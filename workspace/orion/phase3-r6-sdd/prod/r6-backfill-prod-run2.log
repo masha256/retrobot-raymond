@@ -17,3 +17,20 @@ window ok (now 03:11 UTC (19:11 PST); next closed: RPC quiet window 05:00-06:30 
 fit ok (flow_usd.mayhem_fees --backfill-days 14: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-14 03:30 UTC)
 no pump backfill job queued or running
 queued job 1816582 (flow_usd.mayhem_fees --backfill-days 14 of 7..58, slot 2026-12-14T03:11:50.512Z); waiting (jobs every 60s, at most 240 polls)
+job 1816582 done (written: flow_usd.mayhem_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily  wrote flow_usd.mayhem_fees
+      note: flow_usd.mayhem_fees: not in the series, skipped: 6 days from 2026-12-07 to 2026-12-12
+window ok (now 03:36 UTC (19:36 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 21: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-14 03:54 UTC)
+no pump backfill job queued or running
+queued job 1817434 (flow_usd.mayhem_fees --backfill-days 21 of 7..58, slot 2026-12-14T03:36:34.251Z); waiting (jobs every 60s, at most 240 polls)
+job 1817434 done (written: flow_usd.mayhem_fees 7)
+  PUMP fetch ok
+    ok       adapter:pump.mayhem_fees_daily  wrote flow_usd.mayhem_fees
+      note: flow_usd.mayhem_fees: not in the series, skipped: 13 days from 2026-11-30 to 2026-12-12
+window ok (now 04:02 UTC (20:02 PST); next closed: RPC quiet window 05:00-06:30 PT from 13:00 UTC (05:00 PST))
+fit ok (flow_usd.mayhem_fees --backfill-days 28: 8 day(s) x ~1100 calls at 8/s = ~0.3 h, ends ~2026-12-14 04:20 UTC)
+no pump backfill job queued or running
+queued job 1818302 (flow_usd.mayhem_fees --backfill-days 28 of 7..58, slot 2026-12-14T04:02:19.493Z); waiting (jobs every 60s, at most 240 polls)
+STOP: backfill job 1818302 (flow_usd.mayhem_fees --backfill-days 28 of 7..58) failed: fetch_failed: adapter:pump.mayhem_fees_daily: flow_usd.mayhem_fees: adapter pump.mayhem_fees_daily: solana getTransaction at https://solana-mainnet.g.alchemy.com: https://solana-mainnet.g.alchemy.com: HTTP 429 (after backing off 1, 2, 4, 8 s) (this step stored none of its days; the completed steps are stored: fix the cause, then rerun this script, which queues the line again from 7 days)
