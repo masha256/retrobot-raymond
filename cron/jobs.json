@@ -191,15 +191,15 @@
       "schedule_display": "15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 2390
+        "completed": 2391
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-06T08:57:25.404654-07:00",
-      "next_run_at": "2026-12-14T21:15:00-08:00",
-      "last_run_at": "2026-12-14T19:15:46.119712-08:00",
+      "next_run_at": "2026-12-14T22:15:00-08:00",
+      "last_run_at": "2026-12-14T20:15:58.257520-08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -219,17 +219,17 @@
       ],
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-14T20:15:34.934405-08:00",
-        "by": "uranus:2446890:3a4143cc43184e59848f26cefa7c07de"
+        "at": "2026-12-14T21:15:34.855900-08:00",
+        "by": "uranus:2446890:97d8733d5fac41df898bca0cfcf26af9"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T20:15:00-08:00",
-        "dispatched_at": "2026-12-14T20:15:33.312942-08:00",
+        "scheduled_at": "2026-12-14T21:15:00-08:00",
+        "dispatched_at": "2026-12-14T21:15:33.310259-08:00",
         "lateness_seconds": 33.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "055cef2d908e46cc846e850502e63134"
+        "7dfe95b2ceb441b2abbfda0e9092cf75"
       ],
       "last_failure": {
         "at": "2026-12-02T22:32:50.415878-08:00",
@@ -306,64 +306,6 @@
         "65cc3c644d424316b92acab7b0c9af17"
       ],
       "catch_up": false
-    },
-    {
-      "id": "ad0e2b855246",
-      "name": "orion-ret274-stage-soak",
-      "prompt": "One-shot READ-ONLY soak check for Orion release orion-2026.12.07.1 (Linear RET-274: HYPE flow_usd.af_fee_buys / flow_usd.af_fee_inflow were written as 0 by nightly re-reads). Never write anything: no deploys, no run-now, no ack/approve/resolve, no data set, no merges, no git pushes. The old SQLite DB /home/hermes/git/orion/orion.db is retired: never read it.\n\nThe script output above is scripts/orion-stage-soak.py (stage-vs-prod parity). Also run these read-only checks yourself:\n1. `ssh -i ~/.ssh/orion-stage_ed25519 -o IdentitiesOnly=yes orion-stage@192.168.0.12 status` : confirm `current: releases/orion-2026.12.07.1` and that the last nightly (02:45Z on 2026-12-08) ran on orion-2026.12.07.1 and is done with no failed sources. If the nightly is not done yet, say so plainly; do not wait more than ~5 minutes.\n2. `ssh -i ~/.ssh/orion-stage_ed25519 -o IdentitiesOnly=yes orion-stage@192.168.0.12 data show hype flow_usd.af_fee_buys` and the same for flow_usd.af_fee_inflow. Expected on stage after the fix (USD, obs date = covered day + 1): obs 2026-12-02 ~2.56M, 12-03 ~1.40M, 12-04 ~7.74M, 12-05 ~5.64M, 12-06 ~4.40M, 12-07 ~1.96M, plus a new non-zero 12-08 row; inflow within ~10% of buys. Obs 11-28..12-01 may still be 0 on stage (outside the 7-day re-read; the restore backfill comes later on prod). Any 0 among obs 12-02..12-08 is a FAIL. Also confirm the new rows' source_detail no longer lists 90 days of 'no fee buys' and, if present, a note like 'reserve payment of ... not netted: its UTC day has no known buys' is acceptable.\n3. Same `data show hype flow_usd.af_fee_buys` against prod (`ssh -i ~/.ssh/orion-prod_ed25519 -o IdentitiesOnly=yes orion-prod@192.168.0.12 ...`) for contrast: prod (still on orion-2026.12.01.1) is expected to show the bug (zeros on older days).\n\nExpected parity diffs (not the release): HYPE's and PUMP's prod one closed day behind stage, CRV vote_incentives price-timing ~2%, small AERO drift. HYPE af_fee_buys/af_fee_inflow/trading/af_buyback differing (stage higher) is the INTENDED change of this release. Anything else is a stop.\n\nFinal reply (it is posted to the Linear ticket RET-274 for Mike): a verdict line `SOAK OK` or `SOAK STOP: <reason>`, a small table of stage vs prod af_fee_buys for obs 12-02..12-08, and the explained parity diffs. Then the prod ask: on Mike's go, (a) fast-forward GitHub main to the tag commit 6066d48 (PR https://github.com/masha256/orion/pull/3), (b) `deploy.sh prod orion-2026.12.07.1`, (c) `job run-now backfill hype --metrics flow_usd.af_fee_buys,flow_usd.af_fee_inflow --backfill-days 14` on prod to restore obs 11-25..12-07. Do NOT perform any of these. Do not @mention anyone.",
-      "skills": [
-        "orion"
-      ],
-      "skill": "orion",
-      "model": null,
-      "provider": null,
-      "base_url": null,
-      "script": "orion-stage-soak.py",
-      "no_agent": false,
-      "monitor_script": null,
-      "monitor_url": null,
-      "monitor_state": null,
-      "context_from": null,
-      "schedule": {
-        "kind": "once",
-        "run_at": "2026-12-07T20:15:00-08:00",
-        "display": "once at 2026-12-07 20:15"
-      },
-      "schedule_display": "once at 2026-12-07 20:15",
-      "repeat": {
-        "times": 1,
-        "completed": 1
-      },
-      "enabled": false,
-      "state": "completed",
-      "paused_at": null,
-      "paused_reason": null,
-      "created_at": "2026-12-07T11:47:12.566425-08:00",
-      "next_run_at": null,
-      "last_run_at": "2026-12-07T20:17:39.589889-08:00",
-      "last_status": "ok",
-      "last_error": null,
-      "last_delivery_error": null,
-      "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
-      "deliver": "origin",
-      "origin": {
-        "platform": "linear",
-        "chat_id": "184cebb2-3b2f-4fd9-8013-fd341c13fc2d:1",
-        "chat_name": null,
-        "thread_id": null,
-        "user_id": "70e0e80c-c7e9-402c-8937-1d6d69c475d9",
-        "scope_id": null
-      },
-      "enabled_toolsets": null,
-      "workdir": null,
-      "catch_up": true,
-      "run_claim": null,
-      "fire_claim": null,
-      "canonical_completions": [
-        "eb6287a4363c4d0e90611bb0f9e9b273"
-      ]
     },
     {
       "id": "f7a0cf190273",
@@ -589,5 +531,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T20:15:34.935234-08:00"
+  "updated_at": "2026-12-14T21:15:34.856559-08:00"
 }
